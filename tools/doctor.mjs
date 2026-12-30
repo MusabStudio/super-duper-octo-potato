@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright-core';
-import { ROOT, findChromium, GPU_ARGS, SW_ARGS } from './server.mjs';
+import { ROOT, findChromium, GPU_ARGS, GPU_LOW_ARGS, SW_ARGS } from './server.mjs';
 
 const line = (k, v) => console.log(`${String(k).padEnd(22)} ${v}`);
 const tryExec = (cmd, args) => { try { return execFileSync(cmd, args, { encoding: 'utf8' }).trim(); } catch { return ''; } };
@@ -22,7 +22,7 @@ line('ffmpeg', (tryExec('ffmpeg', ['-version']).split('\n')[0] || 'MISSING').sli
 // Check Chromium WebGL (hardware vs software)
 const exe = findChromium();
 line('Chromium', exe);
-for (const [name, args] of [['WebGL (GPU)', GPU_ARGS], ['WebGL (software)', SW_ARGS]]) {
+for (const [name, args] of [['WebGL NVIDIA (high)', GPU_ARGS], ['WebGL Intel (--igpu)', GPU_LOW_ARGS], ['WebGL software', SW_ARGS]]) {
   let browser;
   try {
     browser = await chromium.launch({ executablePath: exe, headless: true, args });

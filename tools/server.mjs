@@ -74,7 +74,8 @@ export function findChromium() {
   throw new Error('No Chromium/Chrome/Edge found. Run `npx playwright install chromium` or set CHROME_PATH.');
 }
 
-export const GPU_ARGS = ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-webgl'];
+export const GPU_ARGS = ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-webgl', '--force_high_performance_gpu']; // NVIDIA Quadro P520
+export const GPU_LOW_ARGS = ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-webgl']; // Intel UHD (default adapter)
 export const SW_ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 
 /**
@@ -85,7 +86,7 @@ export async function launchEngine(o) {
   const server = await startServer();
   const exe = findChromium();
   const args = [
-    ...(o.swiftshader ? SW_ARGS : GPU_ARGS),
+    ...(o.swiftshader ? SW_ARGS : o.gpu === 'low' ? GPU_LOW_ARGS : GPU_ARGS),
     '--hide-scrollbars', '--mute-audio', '--force-device-scale-factor=1',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
     '--disable-backgrounding-occluded-windows',

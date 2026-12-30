@@ -9,3 +9,4 @@ episodes/**/audio/job.json
 episodes/**/timeline.json
 *.log
 .DS_Store
+episodes/_lab/

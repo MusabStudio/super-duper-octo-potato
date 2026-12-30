@@ -5,6 +5,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createThirteenthMinute } from './scene/cityfilm.js';
+import { createAnimeVeyrDemo } from './scene/anime_demo.js';
 
 const q = new URLSearchParams(location.search);
 const EP = (q.get('ep') || '').replace(/^\/+|\/+$/g, '');
@@ -54,7 +55,9 @@ const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.8, 0.6, 0.8);
 if (q.get('bloom') !== '0') composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 
-const film = createThirteenthMinute({ episode, timeline, scene, camera, bloomPass, height: H });
+const film = episode.film === 'anime_veyr_demo'
+  ? createAnimeVeyrDemo({ episode, timeline, scene, camera, bloomPass, height: H })
+  : createThirteenthMinute({ episode, timeline, scene, camera, bloomPass, height: H });
 
 function apply(t) {
   t = Math.max(0, Math.min(timeline.duration, t));

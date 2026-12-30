@@ -10,7 +10,7 @@ import { ROOT, launchEngine } from './server.mjs';
 
 function parseArgs(argv) {
   const out = { _: [], flags: {} };
-  const bools = new Set(['swiftshader', 'jpeg', 'png', 'no-cdp', 'no-audio', 'no-bloom', 'no-shadows', 'pcf', 'cdp', 'help']);
+  const bools = new Set(['swiftshader', 'igpu', 'jpeg', 'png', 'no-cdp', 'no-audio', 'no-bloom', 'no-shadows', 'pcf', 'cdp', 'help']);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith('--')) {
@@ -26,6 +26,8 @@ const { _, flags } = parseArgs(process.argv.slice(2));
 if (flags.help || !_[0]) {
   console.log('Usage: node tools/render.mjs <episodeDir> [--out file.mp4] [--scale 1] [--fps 24] [--from 0] [--to N] [--crf 18] [--preset fast] [--png] [--msaa 4] [--no-bloom] [--no-shadows] [--pcf] [--swiftshader] [--bench N]');
   console.log('  Frames are captured as JPEG (quality 95) by default for speed; pass --png for lossless (slow).');
+  console.log('  GPU: NVIDIA Quadro P520 by default (--force_high_performance_gpu); --igpu uses Intel UHD; --swiftshader = software.');
+  console.log('  Quality profiles: --profile preview (0.5x, msaa 0, crf 22) | production (default) | high (crf 15, jpeg q96, preset medium).');
   process.exit(0);
 }
 
@@ -39,11 +41,16 @@ const tl = JSON.parse(fs.readFileSync(tlPath, 'utf8').replace(/^\uFEFF/, ''));
 
 const W = tl.width || 1080;
 const H = tl.height || 1920;
-const scale = Number(flags.scale || 1);
+// Quality profiles (Phase 1): preview | production | high. Explicit flags always win.
+const profile = String(flags.profile || 'production');
+const PROF = profile === 'preview' ? { scale: 0.5, msaa: '0', crf: '22', preset: 'veryfast', jq: 88 }
+  : profile === 'high' ? { scale: 1, msaa: '4', crf: '15', preset: 'medium', jq: 96 }
+  : { scale: 1, msaa: '4', crf: '18', preset: 'fast', jq: 92 };
+const scale = Number(flags.scale || PROF.scale);
 const vw = Math.round(W * scale), vh = Math.round(H * scale);
 const fps = Number(flags.fps || tl.fps || 24);
-const crf = String(flags.crf || 18);
-const preset = String(flags.preset || 'fast');
+const crf = String(flags.crf || PROF.crf);
+const preset = String(flags.preset || PROF.preset);
 const jpeg = !flags.png;
 const frameOpts = jpeg ? { type: 'jpeg', quality: flags.quality ? Number(flags.quality) : 95 } : { type: 'png' };
 const duration = tl.duration;
@@ -63,18 +70,18 @@ const useAudio = full && !flags['no-audio'] && fs.existsSync(mixPath);
 
 const t0 = Date.now();
 const extra = [
-  flags.msaa !== undefined ? `msaa=${encodeURIComponent(flags.msaa)}` : '',
+  `msaa=${encodeURIComponent(flags.msaa !== undefined ? flags.msaa : PROF.msaa)}`,
   flags.pcf ? 'shadowtype=pcfs' : '',
   flags['no-bloom'] ? 'bloom=0' : '',
   flags['no-shadows'] ? 'shadows=0' : '',
 ].filter(Boolean).join('&');
-const eng = await launchEngine({ ep: epRel, width: vw, height: vh, swiftshader: !!flags.swiftshader, extra, page: pageName });
+const eng = await launchEngine({ ep: epRel, width: vw, height: vh, swiftshader: !!flags.swiftshader, extra, page: pageName, gpu: flags.igpu ? 'low' : 'high' });
 const dur = await eng.page.evaluate(() => window.__duration);
-console.log(`[engine] ${epRel} | ${vw}x${vh}@${fps} | timeline ${dur.toFixed(2)}s | rendering ${bench ? `${bench} bench frames` : `${totalFrames} frames (${from.toFixed(2)}s → ${to.toFixed(2)}s)`}`);
+console.log(`[engine] ${epRel} | ${vw}x${vh}@${fps} | profile ${profile} | timeline ${dur.toFixed(2)}s | rendering ${bench ? `${bench} bench frames` : `${totalFrames} frames (${from.toFixed(2)}s → ${to.toFixed(2)}s)`}`);
 
 // Fast capture path (default): raw CDP JPEG screenshot (skips Playwright's screenshot wrapper).
 // Disable with --no-cdp; lossless PNG capture with --png (slow).
-const qJpeg = flags.quality ? Number(flags.quality) : 92;
+const qJpeg = flags.quality ? Number(flags.quality) : PROF.jq;
 let cdp = null;
 if (!flags['no-cdp'] && jpeg) {
   cdp = await eng.page.context().newCDPSession(eng.page);

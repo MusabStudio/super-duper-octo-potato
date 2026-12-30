@@ -115,8 +115,23 @@ Target **60–90 s**, ~180–240 words, fast (1.05–1.15 speed). Structure:
 - Music is synthesized locally (original, license-free). TTS is local Kokoro (Apache-2.0) or Edge; don't clone real people's voices.
 - No reposting other people's animations. No misleading "earn money fast" claims in content or docs.
 
-## Cinematic films (`"mode": "cinematic"`)
+## Project Zero 3.0 — anime layer
 
+Purpose: procedural **anime-style** characters & cel-shaded rendering, kept separate from the R6 episode rig and the EP01 cityfilm (both untouched, both still working).
+
+- **Shader layer** — `engine/anime/toon.js`: `animeMaterial({color, ramp:'skin|hard|soft|hair|cloth|metal', rim, rimStrength, rimPower, spec, specStrength, specPower, specCut, side, transparent, alphaTest, emissive})`; `addOutline(mesh, {thickness, color})` adds an inverted-hull child (thickness is a view fraction: 0.0026–0.0036 typical); `setAnimeKeyLight(x,y,z)` (shared uniform; call whenever the scene key light direction changes); `SHARED.uKeyDir`.
+- **Character layer** — `engine/anime/character/`:
+  - `builder.js`: `CharacterBuilder.create(def)` → `{ group, rig, bones, head, hair, mats, watch, update(t, state), setFace(state) }`.
+  - `head.js` (HeadBuilder: parametric anime head, ears, nose, 3D brows, mouth decal `drawMouth`, `drawMouthState`), `eyes.js` (EyeBuilder + `EYE_PRESETS`: narrow/sharp/soft/round/mysterious/aggressive; `makeIrisTexture`; `createEyePair`), `hair.js` (HairBuilder: `hairClumps(style, {length, streakSide})`, `buildHair`, styles 'messy'/'spiked', lengths 'short'/'long'), `body.js` (BodyBuilder), `clothing.js` (ClothingBuilder + `buildWatch`, `coatFrontZ`), `geom.js` (loftRings, limbGeometry, tubeGeometry, solidifyGrid, bez, mergeGeos), `materials.js` (`makeCharacterMaterials`, `DEFAULT_PALETTE`), `rig.js` (REST positions, 30 bones, `createRig`, `solveTwoBoneIK` utility — untested), `animation.js` (CLIPS idle/walk/run/watch/lookup/alert, `CLIP_SPEEDS`, EXPRESSIONS ×11, `applyFace`, `updateCharacter`), `presets/veyr.js` (`VEYR_DEF`, `KIRA_DEF`).
+  - Definition: `{ name, skin, face:{jawTaper,jawDepth,chinPush,cheek}, eyes:{preset,color,glow,overrides}, hair:{style,color,streak,streakSide,length}, browThickness, outfit:{ palette:{coat,lapel,shirt,trousers,boots,sole,gloves,belt,silver,skin} } }`.
+  - `ch.update(t, state)`: `{ clip, blendFrom, blend, sway, rootX, rootY, rootZ, rootYaw (deg), expression, exprFrom, exprBlend, blink (0..1 closed), gaze:[x,y], mouthOpen, watch }` — pure function of `t`; no state carried.
+- **Anime demo film** — `engine/scene/anime_demo.js` (`createAnimeVeyrDemo`, film id `anime_veyr_demo`, selected in `cinematic.js` when `episode.film === 'anime_veyr_demo'`). Episode: `episodes/anime-demo/veyr-demo/` (20 s, cues walkStart/walkEnd/revealAt/eyesAt/watchAt/watchEnd/lookupAt/pushAt/fadeOut/endCardAt). Run: `npm run film:voice -- episodes/anime-demo/veyr-demo` → `stills` → `render`.
+- **Labs & tools** — Character Lab: `engine/anime/labs/lab_character.html/.js` (params: char, view=front|threeq|threeqR|side|back|bust|closeup|eyes|lower, expr, clip, t, blink, mouth, gaze, blendFrom, blend, exprFrom, exprBlend, yaw, pitch, dist, ty, tx, outline, bg=studio|night, shot=1). Headless shots: `node tools/lab_shot.mjs char --out <dir> --scale 0.5 --cols 4 "name|query" ...` (contact sheets `sheet.png`, `sheet_big.png`).
+- **Quality profiles** — `render.mjs --profile preview|production|high` (preview: 0.5×, msaa 0, crf 22, veryfast; high: crf 15, jpeg 96, medium). `--igpu` uses Intel UHD; default is NVIDIA Quadro P520 (`--force_high_performance_gpu`).
+- **Gotchas learned:** toon skin blows out white if total irradiance × skin albedo pushes past the bloom threshold — keep character key ≈1.5–2.6, few point lights near the character, bloom threshold 0.88–0.97 in bright/studio setups; the hair cap must sit behind the face plane (`(0,0.02,-0.024)`, rz 0.088) or it hides the eyes; eye groups sit at z≈0.076, yaw ±0.36 to follow the face curve; coat skirt panels are **local to their bone pivots** (`local: true` in attachParts); face parts must be parented inside `head.group` (its position is head bone + 0.108 in y).
+- **Honest limits:** segmented rigid rig (no SkinnedMesh/vertex weights), no finger bones, IK helper untested, no generic env/anim labs yet, hair sway per-group. See `docs/PROJECT_ZERO_3_ARCHITECTURE.md` §8.
+
+## Cinematic films (`"mode": "cinematic"`)
 Series/short films with scripted cameras & set-pieces live in their own folder:
 `episodes/<series>/series.json` (bible: premise, characters, chapters) + `episodes/<series>/<epNN-slug>/`
 with `story.md`, `episode.json`, `timeline.json`, `audio/`, `out/`.

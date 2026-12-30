@@ -30,6 +30,28 @@ npm run stills -- episodes/ep02-my-story
 npm run render -- episodes/ep02-my-story
 ```
 
+## Project Zero 3.0 — anime layer (NEW)
+
+On top of the v2 episode/cinematic engines there is now a **code-driven anime character & cel-shading layer**:
+
+- **GPU:** headless Chromium now selects the **NVIDIA Quadro P520** by default (`--force_high_performance_gpu`) — ~2× faster than Intel UHD (demo01 bench 58–62 ms/frame vs 119; EP01 56–60 vs 130). `--igpu` restores Intel.
+- **Toon rendering** (`engine/anime/toon.js`): `animeMaterial()` (MeshToonMaterial + nearest ramp + injected rim light & hard specular glints), inverted-hull outlines (`addOutline`), shared key-light uniform (`setAnimeKeyLight`).
+- **Procedural anime character** (`engine/anime/character/`): `CharacterBuilder.create(def)` assembling **HeadBuilder, EyeBuilder, HairBuilder, BodyBuilder, ClothingBuilder** on a **30-bone skeleton** (rig.js) with clips (idle / walk / run / watch / lookup / alert), timestamp blending, secondary coat + hair sway, 11 blendable facial expressions, blink, gaze and lip-sync mouth decal.
+  Presets: `VEYR_DEF` (Veyr 3.0) and `KIRA_DEF` in `engine/anime/character/presets/veyr.js`.
+- **Character Lab:** `engine/anime/labs/lab_character.html` (live) and headless contact sheets via `node tools/lab_shot.mjs char --out episodes/_lab/x --shots "bust|view=bust&expr=smirk" ...`.
+- **Anime demo film** `episodes/anime-demo/veyr-demo/` (film id `anime_veyr_demo`, built by `engine/scene/anime_demo.js`): 20 s, 7 camera beats, rainy neon street, wet shader, rain parting around Veyr, clock tower at 11:59, lip-synced "Again.". Rendered `out/veyr-demo.mp4` in ~39 s (53–81 ms/frame).
+- **Quality profiles:** `render.mjs --profile preview|production|high` (preview = 0.5×/msaa 0/crf 22; high = crf 15/jpeg 96/medium).
+- Architecture, benchmark baseline and honest phase status: **`docs/PROJECT_ZERO_3_ARCHITECTURE.md`**.
+
+### Anime layer commands
+
+```powershell
+node tools/doctor.mjs                                     # now reports NVIDIA (high) + Intel (--igpu) WebGL paths
+node tools/lab_shot.mjs char --out episodes/_lab/char --scale 0.5 --cols 4 "front|view=front" "bust|view=bust&expr=calm" "eyes|view=eyes&expr=alert"
+node tools/render.mjs episodes/anime-demo/veyr-demo        # anime demo film (NVIDIA default)
+node tools/render.mjs episodes/anime-demo/veyr-demo --profile preview   # fast 0.5x draft
+```
+
 ## What's in the box
 
 | Path | What it does |
