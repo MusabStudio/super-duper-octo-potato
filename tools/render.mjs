@@ -10,7 +10,7 @@ import { ROOT, launchEngine } from './server.mjs';
 
 function parseArgs(argv) {
   const out = { _: [], flags: {} };
-  const bools = new Set(['swiftshader', 'jpeg', 'no-audio', 'help']);
+  const bools = new Set(['swiftshader', 'jpeg', 'png', 'no-cdp', 'no-audio', 'no-bloom', 'no-shadows', 'pcf', 'cdp', 'help']);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith('--')) {
@@ -24,7 +24,8 @@ function parseArgs(argv) {
 
 const { _, flags } = parseArgs(process.argv.slice(2));
 if (flags.help || !_[0]) {
-  console.log('Usage: node tools/render.mjs <episodeDir> [--out file.mp4] [--scale 1] [--fps 24] [--from 0] [--to N] [--crf 18] [--preset medium] [--jpeg] [--swiftshader] [--bench N]');
+  console.log('Usage: node tools/render.mjs <episodeDir> [--out file.mp4] [--scale 1] [--fps 24] [--from 0] [--to N] [--crf 18] [--preset fast] [--png] [--msaa 4] [--no-bloom] [--no-shadows] [--pcf] [--swiftshader] [--bench N]');
+  console.log('  Frames are captured as JPEG (quality 95) by default for speed; pass --png for lossless (slow).');
   process.exit(0);
 }
 
@@ -40,8 +41,9 @@ const scale = Number(flags.scale || 1);
 const vw = Math.round(W * scale), vh = Math.round(H * scale);
 const fps = Number(flags.fps || tl.fps || 24);
 const crf = String(flags.crf || 18);
-const preset = String(flags.preset || 'medium');
-const jpeg = !!flags.jpeg;
+const preset = String(flags.preset || 'fast');
+const jpeg = !flags.png;
+const frameOpts = jpeg ? { type: 'jpeg', quality: flags.quality ? Number(flags.quality) : 95 } : { type: 'png' };
 const duration = tl.duration;
 
 let from = Number(flags.from || 0), to = Number(flags.to || duration);
@@ -58,22 +60,46 @@ const mixPath = path.join(epAbs, 'audio', 'mix.wav');
 const useAudio = full && !flags['no-audio'] && fs.existsSync(mixPath);
 
 const t0 = Date.now();
-const eng = await launchEngine({ ep: epRel, width: vw, height: vh, swiftshader: !!flags.swiftshader });
+const extra = [
+  flags.msaa !== undefined ? `msaa=${encodeURIComponent(flags.msaa)}` : '',
+  flags.pcf ? 'shadowtype=pcfs' : '',
+  flags['no-bloom'] ? 'bloom=0' : '',
+  flags['no-shadows'] ? 'shadows=0' : '',
+].filter(Boolean).join('&');
+const eng = await launchEngine({ ep: epRel, width: vw, height: vh, swiftshader: !!flags.swiftshader, extra });
 const dur = await eng.page.evaluate(() => window.__duration);
 console.log(`[engine] ${epRel} | ${vw}x${vh}@${fps} | timeline ${dur.toFixed(2)}s | rendering ${bench ? `${bench} bench frames` : `${totalFrames} frames (${from.toFixed(2)}s → ${to.toFixed(2)}s)`}`);
 
+// Fast capture path (default): raw CDP JPEG screenshot (skips Playwright's screenshot wrapper).
+// Disable with --no-cdp; lossless PNG capture with --png (slow).
+const qJpeg = flags.quality ? Number(flags.quality) : 92;
+let cdp = null;
+if (!flags['no-cdp'] && jpeg) {
+  cdp = await eng.page.context().newCDPSession(eng.page);
+}
+const capture = async () => {
+  if (cdp) {
+    const r = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: qJpeg, optimizeForSpeed: true, captureBeyondViewport: false });
+    return Buffer.from(r.data, 'base64');
+  }
+  return eng.page.screenshot(frameOpts);
+};
+
 if (bench) {
-  // Warm-up, then measure pure seek+screenshot throughput.
-  await eng.page.evaluate((t) => window.__seek(t), 0);
+  // Warm-up (shaders, shadow maps, compositor), then measure pure seek+screenshot throughput.
+  for (const tt of [0, from + (to - from) * 0.35, from + (to - from) * 0.7]) {
+    await eng.page.evaluate((t) => window.__seek(t), tt);
+    await capture();
+  }
   const t1 = Date.now();
   const n = bench;
   for (let i = 0; i < n; i++) {
     const tt = from + ((to - from) * i) / n;
     await eng.page.evaluate((t) => window.__seek(t), tt);
-    await eng.page.screenshot(jpeg ? { type: 'jpeg', quality: 95 } : { type: 'png' });
+    await capture();
   }
   const dt = (Date.now() - t1) / 1000;
-  console.log(`[bench] ${n} frames in ${dt.toFixed(2)}s → ${(dt / n * 1000).toFixed(0)} ms/frame → est. full render ≈ ${(dt / n * totalFrames / 60).toFixed(1)} min (${jpeg ? 'jpeg' : 'png'})`);
+  console.log(`[bench] ${n} frames in ${dt.toFixed(2)}s → ${(dt / n * 1000).toFixed(0)} ms/frame → est. full render ≈ ${(dt / n * totalFrames / 60).toFixed(1)} min (${cdp ? `cdp-jpeg q${qJpeg}` : jpeg ? 'jpeg' : 'png'})`);
   await eng.close();
   process.exit(0);
 }
@@ -95,7 +121,7 @@ let lastLog = 0;
 for (let i = 0; i < totalFrames; i++) {
   const t = from + i / fps;
   await eng.page.evaluate((tt) => window.__seek(tt), t);
-  const buf = await eng.page.screenshot(jpeg ? { type: 'jpeg', quality: 95 } : { type: 'png' });
+  const buf = await capture();
   if (!ff.stdin.write(buf)) await once(ff.stdin, 'drain');
   if (i === lastLog || i === totalFrames - 1) {
     const el = (Date.now() - t1) / 1000;

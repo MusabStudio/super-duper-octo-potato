@@ -1,6 +1,10 @@
 // Project Zero — runtime. Loads an episode + generated timeline, builds the world,
 // and exposes window.__seek(t) so a headless browser can render deterministic frames.
 import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createTown } from './scene/world.js';
 import { buildCast } from './scene/characters.js';
 import { autoShot, cameraForShot } from './scene/camera.js';
@@ -39,16 +43,27 @@ document.documentElement.style.setProperty('--u', String(cssH / 1920));
 
 // ---------- Renderer / scene ----------
 const canvas = document.getElementById('stage');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
-renderer.shadowMap.enabled = episode.shadows !== false;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = episode.shadows !== false && q.get('shadows') !== '0';
+renderer.shadowMap.type = q.get('shadowtype') === 'pcfs' ? THREE.PCFSoftShadowMap : THREE.VSMShadowMap; // soft (blurred variance) shadows
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 320);
 scene.add(camera);
+
+// Post-processing chain: MSAA HDR render → bloom → sRGB output.
+const useBloom = q.get('bloom') !== '0';
+const msaa = q.get('msaa') !== null ? Number(q.get('msaa')) : (episode.msaa ?? 4);
+const composerTarget = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: msaa });
+const composer = new EffectComposer(renderer, composerTarget);
+composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.5, 0.6, 0.8);
+if (useBloom) composer.addPass(bloomPass);
+composer.addPass(new OutputPass());
 
 // ---------- Worlds ----------
 const worldDefs = [];
@@ -199,6 +214,11 @@ function apply(t) {
   for (const w of worlds) w.group.visible = w === world;
   scene.background = world.background;
   scene.fog = world.fogObj;
+  if (world.bloom) {
+    bloomPass.strength = world.bloom.strength;
+    bloomPass.radius = world.bloom.radius;
+    bloomPass.threshold = world.bloom.threshold;
+  }
 
   const stageIdx = stageIndexAt(t);
   const stage = stageIdx >= 0 ? lines[stageIdx] : null;
@@ -237,7 +257,7 @@ function apply(t) {
 
   world.update(t);
   captions.update(t);
-  renderer.render(scene, camera);
+  composer.render();
 }
 
 // ---------- Init ----------
@@ -246,7 +266,7 @@ window.__seek = (t) => { apply(t); return true; };
 window.__duration = timeline.duration;
 window.__fps = FPS;
 window.__size = [W, H];
-window.__info = { lines: lines.length, worlds: worlds.map((w) => w.key), cast: castNames };
+window.__info = { lines: lines.length, worlds: worlds.map((w) => w.key), cast: castNames, merge: worlds.map((w) => w.stats) };
 window.__ready = true;
 
 // ---------- Realtime preview (only with ?play=1) ----------

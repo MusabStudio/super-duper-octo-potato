@@ -99,7 +99,8 @@ export async function launchEngine(o) {
   const logs = [];
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') logs.push(`[${m.type()}] ${m.text()}`); });
   page.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
-  const qs = `ep=${encodeURIComponent(o.ep)}&h=${o.height}${o.play ? '&play=1' : ''}`;
+  const extra = o.extra ? `&${o.extra.replace(/^&/, '')}` : '';
+  const qs = `ep=${encodeURIComponent(o.ep)}&h=${o.height}${o.play ? '&play=1' : ''}${extra}`;
   await page.goto(`${server.url}/engine/index.html?${qs}`, { waitUntil: 'load', timeout: 60000 });
   try {
     await page.waitForFunction('window.__ready === true', null, { timeout: 60000 });

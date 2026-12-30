@@ -15,7 +15,9 @@ When the user gives a story, your job: write `episodes/<slug>/episode.json`, the
 | New episode skeleton | `npm run new -- episodes/ep02-slug` |
 | Voice + timeline + music mix | `npm run voice -- episodes/ep02-slug` (`--force` to regenerate speech) |
 | Preview stills + contact sheet (fast QA) | `npm run stills -- episodes/ep02-slug` (or `-- --times 1.0,4.5,9 --scale 0.5`) |
-| Full render | `npm run render -- episodes/ep02-slug` |
+| Full render | `npm run render -- episodes/ep02-slug` (default: CDP JPEG q92 + `-preset fast`, fastest) |
+| Lossless render (slow) | `npm run render -- episodes/ep02-slug -- --png` |
+| Tune effects for a render | `--msaa 0|2|4`, `--no-bloom`, `--no-shadows`, `--pcf`, `--quality 92` |
 | Fast low-res preview video | `npm run render -- episodes/ep02-slug -- --scale 0.5 --out episodes/ep02-slug/out/preview.mp4` |
 | Live browser preview with audio | `npm run preview -- episodes/ep02-slug` |
 | Speed benchmark | `npm run render -- episodes/ep02-slug -- --bench 24` |
@@ -30,13 +32,17 @@ Outputs: `episodes/<slug>/timeline.json`, `audio/mix.wav`, `out/<slug>.mp4`, `ou
    Kokoro-82M fp32; or `edge_tts_runner.py` when `"tts": "edge"`) → word timings → `timeline.json` →
    `tools/audio_mix.py` places narration + synthesizes the music bed → `audio/mix.wav`.
 2. `engine/index.html` + `engine/main.js` load `episode.json` + `timeline.json` in headless Chromium
-   (Three.js r182). `window.__seek(t)` is a pure function of time: characters, camera, captions, clouds.
-3. `tools/render.mjs` screenshots each frame (PNG) at `t = frame / fps` and pipes it into ffmpeg
-   (H.264 + AAC, yuv420p, +faststart).
+   (Three.js r182). `window.__seek(t)` is a pure function of time: characters, camera, captions, clouds,
+   particles, foliage wind. Render path: MSAA half-float target → UnrealBloom → OutputPass (sRGB).
+3. `tools/render.mjs` captures each frame at `t = frame / fps` (raw CDP JPEG q92 by default, `--png` for
+   lossless) and pipes it into ffmpeg (H.264/AAC, yuv420p, +faststart).
 
-On this PC (i7-10610U, 32 GB, Intel UHD via ANGLE D3D11, no render GPU needed): ~150–160 ms/frame at
-1080×1920 PNG → a 21.5 s short ≈ 90 s render; a 60 s short ≈ 4–5 min. Use `--scale 0.5` for quick
-motion previews (≈3× faster). `--swiftshader` exists only as a fallback.
+On this PC (i7-10610U, 32 GB, Intel UHD via ANGLE D3D11, no render GPU needed): v2 stack ≈ 100–120 ms/frame
+(CDP-JPEG) → 21.5 s short ≈ 65–70 s; 60 s short ≈ 3–3.5 min. Lossless `--png` is ~580 ms/frame — only for
+archival masters. Use `--scale 0.5` for quick motion previews. `--swiftshader` exists only as a fallback.
+Worlds are built per `set|time`, and static meshes are merged per material at build time (the town goes from
+277 meshes to 49 draw calls); keep new static props as plain `Mesh`es so the merge catches them, and set
+`userData.noMerge = true` on anything that moves (clouds are added after the merge for that reason).
 
 ## episode.json schema
 
@@ -47,6 +53,8 @@ motion previews (≈3× faster). `--swiftshader` exists only as a fallback.
   "tag": "PART 1",                  // small pill at top; omit to hide
   "fps": 24,                        // 24 recommended; 30 also fine
   "size": [1080, 1920],
+  "msaa": 4,                        // optional: 4 default, 2 or 0 for speed
+  "shadows": true,                  // optional: false disables shadows
   "tts": "kokoro",                  // "kokoro" (offline, default) | "edge" (online, exact word timing)
   "voice": "am_michael",            // narrator voice (kokoro) or e.g. "en-US-GuyNeural" (edge)
   "voiceSpeed": 1.08,               // kokoro speed; for edge converted to +8% rate
@@ -108,12 +116,20 @@ Target **60–90 s**, ~180–240 words, fast (1.05–1.15 speed). Structure:
 - No reposting other people's animations. No misleading "earn money fast" claims in content or docs.
 
 ## Engine files (edit carefully; keep deterministic)
-- `engine/main.js` — loading, staging, per-frame state, `window.__seek`, preview mode.
+- `engine/main.js` — loading, staging, per-frame state, `window.__seek`, preview mode, post chain (MSAA HDR target → UnrealBloomPass → OutputPass), URL tuning params (`msaa`, `bloom=0`, `shadows=0`, `shadowtype=pcfs`).
 - `engine/scene/characters.js` — R6 rig + `POSES` library (degrees).
-- `engine/scene/world.js` — procedural town + `TIMES` palettes; `createTown({time})`.
+- `engine/scene/world.js` — procedural town + `TOWN` palettes (sky, fog, lights, bloom strength/radius/threshold, sky sprite, particle set per time), procedural materials `M(pattern, color, rx, ry)`, `mergeStatic` (draw-call merge), fractal trees/bushes, glow sprites, particles. `createTown({time})` returns `{group, background, fog, bloom, update(t)}`.
+- `engine/scene/foliage.js` — `makeTreeParts(seed,{height,levels})` recursive tree geometry, `makeBushCards`, `makeLeafMaterial` (alphaTest 0.5, DoubleSide, wind sway via onBeforeCompile + `userData.uTime`), `mulberry32`.
+- `engine/scene/particles.js` — `makeParticles({kind:'fireflies'|'dust'|'mist', count, box, color, size, opacity, speed, seed})`; returns `{points, material}` with uniform `uTime`.
 - `engine/scene/camera.js` — `autoShot`, `cameraForShot` (pure functions of progress `p`).
 - `engine/scene/captions.js` — chunking (max 3 words / 14 chars, pause-aware) + karaoke DOM.
-- `engine/scene/textures.js` — procedural faces, sky, windows, glow.
-- `engine/index.html` — canvas, `#tag`, `#captions` styling (uses unitless `--u = viewportHeight/1920`).
+- `engine/scene/textures.js` — procedural faces, tileable pattern textures (`makePatternTexture`: plaster, brick, roof, wood, bark, grass, pavement, asphalt), alpha foliage cards (`makeLeafTexture`: cluster, bush, fern), sky, windows, glow.
+- `engine/index.html` — canvas, `#tag`, `#captions` styling (uses unitless `--u = viewportHeight/1920`); import map exposes `three` and `three/addons/`.
+
+Visual tuning notes: bloom threshold must stay high in daylight (1.0) so white eyes/UI don't glow; HDR
+emissives (lamp bulbs, lit windows ~1.2–2.6 linear, fireflies) are what bloom at dusk/night. Keep night
+point lights modest (≈18) and lamp glow sprites small (1.15) — bigger values blow out faces. VSM is the
+default shadow map (`renderer.shadowMap.type`), `--pcf` switches to PCFSoft; shadow radius/blurSamples are
+set in `world.js`.
 
 After editing engine files: run `npm run stills -- episodes/demo01` and inspect the sheet; then re-render.
