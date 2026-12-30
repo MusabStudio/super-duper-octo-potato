@@ -1,0 +1,91 @@
+# Project Zero
+
+A code-driven **blocky Roblox-style animation shorts engine** that runs on this PC with zero paid tools.
+You write a story as JSON; the engine generates the voiceover, music, captions, camera work, character
+animation and renders a 1080×1920 MP4 ready for Instagram / Facebook / YouTube Shorts.
+
+Built and benchmarked on this machine: Intel i7-10610U (4c/8t), 32 GB RAM, Intel UHD Graphics (ANGLE D3D11)
+— **~150–160 ms per 1080×1920 frame → a 21.5 s short renders in ~90 s.**
+
+## Quick start
+
+```powershell
+npm run doctor                              # check everything is installed
+npm run voice  -- episodes/demo01           # TTS + timeline + music mix
+npm run stills -- episodes/demo01           # 9-frame contact sheet for visual QA (fast)
+npm run render -- episodes/demo01           # full 1080x1920 MP4  -> episodes/demo01/out/demo01.mp4
+npm run preview -- episodes/demo01          # realtime preview with audio in your browser
+```
+
+Making a new episode from the user's story:
+
+```powershell
+npm run new -- episodes/ep02-my-story       # creates episodes/ep02-my-story/episode.json
+# edit episode.json (or let the agent write it), then:
+npm run voice  -- episodes/ep02-my-story
+npm run stills -- episodes/ep02-my-story
+npm run render -- episodes/ep02-my-story
+```
+
+## What's in the box
+
+| Path | What it does |
+|---|---|
+| `engine/index.html`, `engine/main.js` | WebGL stage + deterministic `window.__seek(t)` frame function (Three.js r182) |
+| `engine/scene/world.js` | Procedural **town** set built from code (houses, town hall + clock tower, shops, road, lamps, trees, clouds, hills) in `day` / `dusk` / `night` |
+| `engine/scene/characters.js` | **R6 blocky avatars** (6 boxes + face texture), 12-pose library, procedural talk/wave/cheer/walk/run motion |
+| `engine/scene/camera.js` | 9 camera shots: `wide mid closeup two low high orbit pushin pullout`, auto-sequenced per line + handheld noise |
+| `engine/scene/captions.js` | Word-by-word karaoke captions (3-word chunks, yellow active word, black stroke) |
+| `engine/scene/textures.js` | All textures drawn in code (7 facial emotions + mouth shapes + blink, sky gradients, windows) |
+| `tools/voice.mjs` | Episode → TTS per line → word timings → `timeline.json` → music + mix (`audio/mix.wav`) |
+| `tools/tts/kokoro_tts.py` | Local offline TTS — Kokoro-82M fp32, Apache-2.0 (default, no internet needed after model download) |
+| `tools/tts/edge_tts_runner.py` | Optional online TTS with exact word boundaries (`"tts": "edge"`) |
+| `tools/audio_mix.py` | Places narration on timeline + synthesizes original license-free music (`soft` / `tense` / `uplift`) |
+| `tools/render.mjs` | Headless Chromium frame capture → ffmpeg H.264/AAC; `--scale`, `--from/--to`, `--bench`, `--jpeg` |
+| `tools/stills.mjs` | Preview stills + contact sheet (`out/stills/sheet.png`) |
+| `tools/new-episode.mjs`, `tools/preview.mjs`, `tools/doctor.mjs` | Scaffold / live preview / environment check |
+
+## Episode JSON (short version)
+
+```json
+{
+  "id": "ep02", "tag": "PART 1", "fps": 24, "size": [1080, 1920],
+  "tts": "kokoro", "voice": "am_michael", "voiceSpeed": 1.08,
+  "music": { "style": "soft", "gain": 0.17 },
+  "cast": {
+    "bolt":  { "shirt": "#2d6cdf", "pants": "#232733", "skin": "#f4c94a", "hair": "#1b1b22", "voice": "am_puck", "speed": 1.1 },
+    "mayor": { "shirt": "#7a2e2e", "pants": "#2a2a2a", "skin": "#e8b98a", "hair": "#d8d8d8", "hat": true, "scale": 1.18, "voice": "am_adam", "speed": 1.0 }
+  },
+  "scenes": [
+    { "set": "town", "time": "day", "lines": [
+      { "say": "In this town, nobody is allowed to sleep. Not even the mayor.", "who": "narrator", "shot": "wide" },
+      { "say": "Wait. So when does anyone sleep?", "who": "bolt", "emotion": "shocked", "shot": "closeup", "pose": "shocked" },
+      { "say": "Sleep is for the weak, kid. We nap standing up.", "who": "mayor", "emotion": "determined", "shot": "mid", "pose": "point", "action": "walk:left" }
+    ] }
+  ]
+}
+```
+
+Line fields: `say`, `who` (cast id or `narrator`), `emotion` (`neutral happy sad angry shocked determined scared`),
+`pose` (`talk point wave cheer shocked sad angry determined cross think look`),
+`shot` (`auto wide mid closeup two low high orbit pushin pullout`),
+`action` (`walk:left|right`, `run:left|right`).
+Full reference and writing rules: **`AGENTS.md`**.
+
+## Verified demo (pipeline smoke test)
+
+`episodes/demo01` — 8 lines, 21.5 s placeholder story ("In this town, nobody is allowed to sleep…"):
+
+- TTS: 8 lines generated in ~14 s (Kokoro fp32, ~0.8× real-time on this CPU)
+- Render: 517 frames @ 24 fps, 1080×1920, **~73–90 s** (140–173 ms/frame), H.264 + AAC, 6.7–6.8 MB
+- Output: `episodes/demo01/out/demo01.mp4` · stills: `episodes/demo01/out/stills/sheet.png`
+
+This demo story is only a test — the real storylines come from the user.
+
+## Notes
+
+- The demo/final episode's `episode.json` is the single source of truth. `timeline.json` and `audio/` are regenerated by `npm run voice`.
+- Add `--force` to `npm run voice` after editing TTS lines (otherwise existing line WAVs are reused).
+- Rendering uses hardware WebGL (Intel UHD via ANGLE D3D11). `--swiftshader` forces software rendering (slower).
+- Kokoro int8 model is much slower on this CPU than fp32 — keep `kokoro-v1.0.onnx` (fp32).
+- Roadmap ideas: more sets (`room`, `vault`, `school`), more poses, subtitle styles, multi-part series helpers, thumbnail export, Edge TTS for exact caption sync.

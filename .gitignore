@@ -1,0 +1,12 @@
+node_modules/
+assets/models/
+assets/audio/
+episodes/*/out/
+episodes/*/audio/lines/
+episodes/*/audio/mix.wav
+episodes/*/audio/mixjob.json
+episodes/*/audio/job.json
+episodes/*/timeline.json
+assets/audio/
+*.log
+.DS_Store

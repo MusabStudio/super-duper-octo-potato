@@ -1,0 +1,19 @@
+{
+  "name": "project-zero",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Project Zero — code-driven blocky animation shorts engine (Three.js + headless Chromium + ffmpeg + local TTS)",
+  "scripts": {
+    "render": "node tools/render.mjs",
+    "stills": "node tools/stills.mjs",
+    "voice": "node tools/voice.mjs",
+    "new": "node tools/new-episode.mjs",
+    "preview": "node tools/preview.mjs",
+    "doctor": "node tools/doctor.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.57.0",
+    "three": "^0.182.0"
+  }
+}

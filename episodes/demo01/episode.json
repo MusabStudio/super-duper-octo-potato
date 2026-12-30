@@ -1,0 +1,44 @@
+{
+  "id": "demo01",
+  "title": "Nobody Sleeps Here (pipeline demo)",
+  "tag": "PART 1",
+  "fps": 24,
+  "size": [1080, 1920],
+  "tts": "kokoro",
+  "voice": "am_michael",
+  "voiceSpeed": 1.08,
+  "music": { "style": "soft", "gain": 0.17 },
+  "cast": {
+    "bolt": {
+      "shirt": "#2d6cdf", "pants": "#232733", "skin": "#f4c94a", "hair": "#1b1b22",
+      "voice": "am_puck", "speed": 1.1
+    },
+    "mayor": {
+      "shirt": "#7a2e2e", "pants": "#2a2a2a", "skin": "#e8b98a", "hair": "#d8d8d8",
+      "hat": true, "hatColor": "#1b1b22", "scale": 1.18,
+      "voice": "am_adam", "speed": 1.0
+    }
+  },
+  "scenes": [
+    {
+      "set": "town",
+      "time": "day",
+      "lines": [
+        { "say": "In this town, nobody is allowed to sleep. Not even the mayor.", "who": "narrator", "shot": "wide" },
+        { "say": "Wait. So when does anyone sleep?", "who": "bolt", "emotion": "shocked", "shot": "closeup", "pose": "shocked" },
+        { "say": "Sleep is for the weak, kid. We nap standing up.", "who": "mayor", "emotion": "determined", "shot": "mid", "pose": "point", "action": "walk:left" },
+        { "say": "That explains the traffic.", "who": "bolt", "emotion": "neutral", "shot": "closeup", "pose": "think" },
+        { "say": "Every night, the whole town gathers in the square, and waits for the signal.", "who": "narrator", "shot": "two" }
+      ]
+    },
+    {
+      "set": "town",
+      "time": "night",
+      "lines": [
+        { "say": "Ready. Set. Snore!", "who": "mayor", "emotion": "happy", "shot": "low", "pose": "wave" },
+        { "say": "And by midnight, every single person is asleep, standing up.", "who": "narrator", "shot": "wide" },
+        { "say": "Best town ever.", "who": "bolt", "emotion": "happy", "shot": "pushin", "pose": "cheer" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Zero — Engine</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root { --u: 1; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.28) 100%);
+    }
+    #tag {
+      position: absolute; top: calc(var(--u) * 92px); left: 50%; transform: translateX(-50%);
+      padding: calc(var(--u) * 14px) calc(var(--u) * 34px);
+      border-radius: calc(var(--u) * 999px);
+      background: rgba(10, 12, 20, 0.62);
+      border: calc(var(--u) * 3px) solid rgba(255,255,255,0.22);
+      color: #fff; font-family: 'Arial Black', 'Segoe UI Black', Impact, sans-serif;
+      font-weight: 900; font-size: calc(var(--u) * 34px); letter-spacing: 0.12em;
+      text-transform: uppercase; white-space: nowrap; display: none;
+    }
+    #captions {
+      position: absolute; left: 4%; right: 4%; bottom: calc(var(--u) * 300px);
+      text-align: center; pointer-events: none;
+      font-family: 'Arial Black', 'Segoe UI Black', Impact, sans-serif;
+      font-weight: 900; font-size: calc(var(--u) * 80px); line-height: 1.05;
+      color: #ffffff; letter-spacing: -0.005em;
+      -webkit-text-stroke: calc(var(--u) * 10px) #0a0a0e;
+      paint-order: stroke fill;
+      text-shadow: 0 calc(var(--u) * 7px) 0 rgba(0, 0, 0, 0.55);
+    }
+    .cap-chunk { display: none; transform-origin: 50% 60%; white-space: nowrap; }
+    .cap-word { display: inline-block; transition: color 60ms linear; }
+    .cap-word.cur { color: #ffd84a; }
+    .cap-word.done { color: #ffffff; }
+    #play {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.55); cursor: pointer; z-index: 10;
+      color: #fff; font: 900 calc(var(--u) * 56px) 'Arial Black', sans-serif; letter-spacing: 0.06em;
+    }
+    #err {
+      position: absolute; left: 0; top: 0; right: 0; z-index: 99; display: none;
+      padding: 16px; background: #7a0b0b; color: #fff; font: 16px/1.4 monospace; white-space: pre-wrap;
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "/node_modules/three/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="vignette"></div>
+  <div id="tag"></div>
+  <div id="captions"></div>
+  <div id="play">TAP TO PLAY</div>
+  <div id="err"></div>
+  <script type="module">
+    window.addEventListener('error', (e) => {
+      const el = document.getElementById('err');
+      el.style.display = 'block';
+      el.textContent = 'ERROR: ' + (e.message || e.error) + '\n' + (e.filename || '') + ':' + (e.lineno || '');
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      const el = document.getElementById('err');
+      el.style.display = 'block';
+      el.textContent = 'ERROR: ' + (e.reason && (e.reason.stack || e.reason.message || e.reason));
+    });
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
