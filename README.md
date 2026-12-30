@@ -1,233 +1,324 @@
-# Project Zero
+<div align="center">
 
-A code-driven **blocky Roblox-style animation shorts engine** that runs on this PC with zero paid tools.
-You write a story as JSON; the engine generates the voiceover, music, captions, camera work, character
-animation and renders a 1080×1920 MP4 ready for Instagram / Facebook / YouTube Shorts.
+# PROJECT ZERO
 
-Built and benchmarked on this machine: Intel i7-10610U (4c/8t), 32 GB RAM, Intel UHD Graphics (ANGLE D3D11).
-**v2 render stack:** procedural textures, fractal trees + alpha-masked foliage with wind sway, VSM soft
-shadows, HDR bloom with glowing lanterns/windows, sun/moon glow, GPU fireflies & dust particles, merged
-static geometry, and a faster CDP-JPEG capture path. A 21.5 s short renders in **~65–70 s** — faster than
-v1 despite looking much richer.
+### Write a story. Get an animated short — entirely from code.
 
-## Quick start
+![Project Zero — story to animated short](docs/media/hero.jpg)
 
-```powershell
-npm run doctor                              # check everything is installed
-npm run voice  -- episodes/demo01           # TTS + timeline + music mix
-npm run stills -- episodes/demo01           # 9-frame contact sheet for visual QA (fast)
-npm run render -- episodes/demo01           # full 1080x1920 MP4  -> episodes/demo01/out/demo01.mp4
-npm run preview -- episodes/demo01          # realtime preview with audio in your browser
-```
+**A local, code-driven animation studio for vertical 9:16 shorts.**  
+Write a story as Markdown (or just type a prompt) and Project Zero compiles it into a **1080×1920, 24 fps** short with
+voice-over, original music & SFX, karaoke captions, camera direction, character animation and rendering — powered by
+Three.js in headless Chromium, local Kokoro TTS and ffmpeg.
 
-Making a new episode from the user's story:
+`1080×1920 · 24 fps · H.264/AAC` &nbsp;·&nbsp; `50 Node tests` &nbsp;·&nbsp; `deterministic window.__seek(t)` &nbsp;·&nbsp; `no Blender · no Roblox Studio · no paid APIs`
 
-```powershell
-npm run new -- episodes/ep02-my-story       # creates episodes/ep02-my-story/episode.json
-# edit episode.json (or let the agent write it), then:
-npm run voice  -- episodes/ep02-my-story
-npm run stills -- episodes/ep02-my-story
-npm run render -- episodes/ep02-my-story
-```
+</div>
 
-## Project Zero 3.0 — anime layer (NEW)
+---
 
-On top of the v2 episode/cinematic engines there is now a **code-driven anime character & cel-shading layer**:
+## ✨ Highlights
 
-- **GPU:** headless Chromium now selects the **NVIDIA Quadro P520** by default (`--force_high_performance_gpu`) — ~2× faster than Intel UHD (demo01 bench 58–62 ms/frame vs 119; EP01 56–60 vs 130). `--igpu` restores Intel.
-- **Toon rendering** (`engine/anime/toon.js`): `animeMaterial()` (MeshToonMaterial + nearest ramp + injected rim light & hard specular glints), inverted-hull outlines (`addOutline`), shared key-light uniform (`setAnimeKeyLight`).
-- **Procedural anime character** (`engine/anime/character/`): `CharacterBuilder.create(def)` assembling **HeadBuilder, EyeBuilder, HairBuilder, BodyBuilder, ClothingBuilder** on a **30-bone skeleton** (rig.js) with clips (idle / walk / run / watch / lookup / alert), timestamp blending, secondary coat + hair sway, 11 blendable facial expressions, blink, gaze and lip-sync mouth decal.
-  Presets: `VEYR_DEF` (Veyr 3.0) and `KIRA_DEF` in `engine/anime/character/presets/veyr.js`.
-- **Character Lab:** `engine/anime/labs/lab_character.html` (live) and headless contact sheets via `node tools/lab_shot.mjs char --out episodes/_lab/x --shots "bust|view=bust&expr=smirk" ...`.
-- **Anime demo film** `episodes/anime-demo/veyr-demo/` (film id `anime_veyr_demo`, built by `engine/scene/anime_demo.js`): 20 s, 7 camera beats, rainy neon street, wet shader, rain parting around Veyr, clock tower at 11:59, lip-synced "Again.". Rendered `out/veyr-demo.mp4` in ~39 s (53–81 ms/frame).
-- **Quality profiles:** `render.mjs --profile preview|production|high` (preview = 0.5×/msaa 0/crf 22; high = crf 15/jpeg 96/medium).
-- Architecture, benchmark baseline and honest phase status: **`docs/PROJECT_ZERO_3_ARCHITECTURE.md`**.
+- **📝 Story compiler (PZ 4.0).** A plain Markdown story (cast, scenes, settings, beats, dialogue, narrator lines, camera & sound directives) is compiled into a Story IR → scene plan → choreography → camera plan → deterministic multi-track timeline → MP4. Three varied test stories + a three-scene Episode 1 ship in the repo, all compiling with **0 errors / 0 warnings / 0 unknown** lines.
+- **🤖 AI authoring CLI (`npm run pz`).** Describe an idea in one line; a chat model **you** configure writes the script, the CLI validates it with the *real* compiler, asks the model to repair lines it could not understand, compiles it and renders — local servers (Ollama, LM Studio, llama.cpp) or any custom OpenAI-compatible API (base URL + API key + model id), including OpenCode Go.
+- **🎭 Procedural anime layer (PZ 3.0).** One `CharacterBuilder` generates every avatar from code: parametric head, layered eyes, hair clumps, outfit + accessories, 30-bone rig, toon ramp + inverted-hull outlines, clips (idle / walk / run / sit / kneel / point / reach / wave / guard / jump…), 11 blendable expressions, blinks, gaze, lip-sync and listener reactions. **11 presets.**
+- **🌍 Eight procedural sets:** ancient temple, interior room, train station, rainy city street, forest clearing, underground chamber (with optional artificial sun & stone stair), sunless kingdom square and a throne hall — each with anchors, camera presets, feature flags and day / dusk / night moods.
+- **🗣 Audio, fully local.** Kokoro-82M voice-over, music beds (`soft / tense / uplift / drone / none`), synthesized SFX (bell, rumble, horn, steps, roar, whisper, whoosh…) and word-by-word karaoke captions.
+- **⚙️ Deterministic by construction.** `window.__seek(t)` is a pure function of time — verified in a real browser (`tools/determinism.mjs`) and by Node tests. `npm test` runs **50 tests** (compiler + authoring CLI, all offline).
 
-### Anime layer commands
+---
 
-```powershell
-node tools/doctor.mjs                                     # now reports NVIDIA (high) + Intel (--igpu) WebGL paths
-node tools/lab_shot.mjs char --out episodes/_lab/char --scale 0.5 --cols 4 "front|view=front" "bust|view=bust&expr=calm" "eyes|view=eyes&expr=alert"
-node tools/render.mjs episodes/anime-demo/veyr-demo        # anime demo film (NVIDIA default)
-node tools/render.mjs episodes/anime-demo/veyr-demo --profile preview   # fast 0.5x draft
-```
+## 🎬 Gallery
 
-## Project Zero 4.0 — story-to-animation director (NEW)
+*Every screenshot below is frames extracted from the rendered MP4s (or real headless engine / CLI output). Rendered videos are written locally to `episodes/<slug>/out/` and are git-ignored — only sources, compiled timelines and these screenshots are in the repo.*
 
-PZ4.0 turns a **plain Markdown / text (or JSON) story** into a finished short with a generic, data-driven
-compiler — no story-specific director code, no cloud, no paid APIs:
+### Episode 1 — The Kingdom Without a Sun
 
-```powershell
-# episodes/<slug>/story.md  (+ optional story.json: id, music, options, tail)
-npm run story:validate -- episodes/story-temple          # IR validation + capability audit
-npm run story:plan     -- episodes/story-temple          # offline plan (no TTS)
-npm run story:compile  -- episodes/story-temple          # → story-ir.json, scene-plan.json, capabilities-report.json, timeline.json, audio/mix.wav
-npm run story:stills   -- episodes/story-temple --times 2,9,15.4,17.9,20.4 --scale 0.4   # contact sheet QA
-npm run story:render   -- episodes/story-temple          # → episodes/story-temple/out/story-temple.mp4 (1080×1920 @ 24, H.264/AAC)
-npm run story:report   -- episodes/story-temple          # measured report → out/report.md (bench, ffprobe, GPU probe)
-npm run story:preview  -- episodes/story-temple          # play compiled story in the browser with audio
-npm test                                                  # 50 Node tests: compiler (30) + AI authoring CLI (20)
-npm run test:determinism -- episodes/story-temple        # browser check: identical state at identical t in any order
-```
+[![Episode 1 — The Kingdom Without a Sun](docs/media/ep1-kingdom-without-a-sun.jpg)](episodes/story-sunless-kingdom/story.md)
 
-- **Pipeline:** `story-interpreter → Story IR → validator → cast/env resolvers → scene planner → choreography → camera director → timeline compiler → film_voice.mjs (Kokoro + mix) → engine/story.html → render`. Pure modules live in `engine/director/**` (Node + browser, no `three` in the compiler).
-- **Actions:** 60-action vocabulary; unsupported ones (`PICK_UP, DROP, HOLD, PLACE, OPEN, CLOSE, TOUCH, INTERACT_WITH, EVADE, ENERGY_CHARGE, ENERGY_RELEASE, IMPACT_REACTION, FALL, RECOVERY`) are dropped by the planner **with a warning + reason + suggestion**, never faked.
-- **Environments (8):** `city_street`, `interior_room`, `forest_clearing`, `temple`, `underground_chamber` (+ opt-in `artificial_sun`, `stone_stairs`), `train_station`, `sunless_kingdom`, `throne_hall` — procedural sets with anchors, props, feature registry, day/dusk/night presets.
-- **Presets:** `veyr, kira, kael, elian, ren, traveler, king, keeper, stranger, creature, warden` (all via `CharacterBuilder`; accessories in `extras.js`: cape, scarf, pauldrons, horns, crown, beard, blindfold; Character Lab accepts all of them via `char=`).
-- **Multi-scene episodes & narrator VO:** several `## Scene` sections per story, one environment per scene (fade-to-black transitions), `Narrator: "..."` voice-over lines, `options.endHold` to hold the final close-up, OTS framing that lowers for seated speakers.
-- **Three shipped test stories** (same generic pipeline, 0 errors / 0 warnings / 0 unknown):
-  - `episodes/story-temple` — *The Abandoned Temple* (mystery/fantasy, 27.15 s, 652 frames, 20.5 MB, 60.4 s render)
-  - `episodes/story-last-message` — *The Last Message* (emotional drama, 10 TTS lines, 45.04 s, 1081 frames, 31.5 MB, 101.2 s render)
-  - `episodes/story-final-train` — *The Final Train* (suspense, 21.76 s, 523 frames, 14.7 MB, 58.5 s render)
-- **Episode 1 — *The Kingdom Without a Sun*** (`episodes/story-sunless-kingdom`, 3 scenes, 4 characters, 18 spoken lines incl. 3 narrator VO, 93.25 s, 2238 frames, 73.41 MB, 237.9 s render): Tarin the wanderer enters a kingdom without a sun → meets the blind old king and the Keeper who hides a secret → goes underground and finds the Sun Warden guarding an artificial sun; the episode ends as the Warden opens its eyes (eyes close-up held 2.2 s, fade, end card). Environments: `sunless_kingdom` → `throne_hall` → `underground_chamber` (+ `artificial_sun`, `stone_stairs`); presets: `traveler`, `king`, `keeper`, `warden`. 0 errors / 0 warnings / 0 unknown / 0 unsupported; determinism PASS.
-  All three pass the browser determinism check (5 sampling orders of `0,5,10,3,8,1`). Architecture, module map, benchmarks and honest limits: **`docs/PROJECT_ZERO_4_ARCHITECTURE.md`**.
-- **Honest limits:** segmented rig without hand IK/fingers/foot IK; performance `personality` is stored but not yet applied as timing/camera profiles; one generic reveal family; Kokoro word timings inside a line are interpolated from the real line duration.
+> A young traveller enters a kingdom where the sun vanished a hundred years ago, meets a blind old king and a Keeper hiding an oath, travels underground and finds a giant creature guarding an artificial sun. **Ends as the Sun Warden opens its eyes.**
+> **3 scenes · 4 characters · 39 beats / 39 shots · 18 spoken lines (15 dialogue + 3 narrator) · 93.25 s · 2238 frames · 73.41 MB** — [story.md](episodes/story-sunless-kingdom/story.md)
 
-## AI authoring CLI — prompt to episode (`npm run pz`)
+### Three test stories, one generic pipeline
 
-Write an idea in plain language; a chat model you configure (a **local** server — Ollama, LM Studio,
-llama.cpp — or **any custom OpenAI-compatible API**: base URL + API key + model id) drafts the story
-script, the CLI validates it with the real compiler and asks the model to repair lines it could not
-understand, then compiles it with the local engine and optionally renders stills / the MP4. Only the
-story text comes from the model — TTS, music, SFX, animation and rendering stay 100% local.
+| | |
+|---|---|
+| [![Test A — The Abandoned Temple](docs/media/test-a-abandoned-temple.jpg)](episodes/story-temple/story.md) | [![Test B — The Last Message](docs/media/test-b-last-message.jpg)](episodes/story-last-message/story.md) |
+| **TEST A · The Abandoned Temple** — mystery / fantasy. Kael approaches a foggy temple, enters, hears a sound, turns… and the hidden Hollow Guardian opens its eyes. `27.17 s · 652 frames · 19.57 MB` · [story.md](episodes/story-temple/story.md) | **TEST B · The Last Message** — emotional drama. Elian comes home, Kira is by the window, 10 TTS dialogue lines, the letter on the table becomes the focus, Kira's final reveal. `45.04 s · 1081 frames · 30.06 MB` · [story.md](episodes/story-last-message/story.md) |
+| [![Test C — The Final Train](docs/media/test-c-final-train.jpg)](episodes/story-final-train/story.md) | [![Characters — one CharacterBuilder, eleven presets](docs/media/characters.jpg)](engine/anime/labs/lab_character.html) |
+| **TEST C · The Final Train** — suspense. Ren runs onto a deserted platform, slows down, hears a train horn and a rumble, turns toward the rails — the Stranger is already waiting at the far end. `21.76 s · 523 frames · 14.05 MB` · [story.md](episodes/story-final-train/story.md) | **Characters** — Veyr, Kira, Kael, Warden from the Character Lab (headless shots). Presets: `veyr, kira, kael, elian, ren, traveler, king, keeper, stranger, creature, warden`. |
+
+### Earlier layers (still working, still rendered)
+
+| | |
+|---|---|
+| [![Veyr 3.0 — anime character demo](docs/media/veyr-3-anime-demo.jpg)](episodes/anime-demo/veyr-demo/) | [![The Thirteenth Minute EP01 — The City Stopped](docs/media/ep01-the-city-stopped.jpg)](episodes/thirteenth-minute/ep01-the-city-stopped/) |
+| **PZ 3.0 — Veyr anime demo** (`20.0 s`). Rainy neon street, wet shader, clock tower at 11:59, lip-synced *“Again.”* — the anime toon/outline layer + 30-bone character. | **The Thirteenth Minute · EP 01 — The City Stopped** (`50.0 s`). Cinematic series film with scripted cameras, rainy city set, Veyr hero rig, water/rain shaders and film audio FX. |
+| [![Original R6 blocky engine — Demo 01](docs/media/demo01-blocky-short.jpg)](episodes/demo01/) | **Demo 01 — Town** (`21.5 s`). The original JSON-episode engine: blocky R6 avatars, procedural town, VSM soft shadows, bloom, fireflies, karaoke captions, TTS + music. |
+
+### AI authoring CLI
+
+| | |
+|---|---|
+| [![npm run pz — interactive studio](docs/media/cli-studio.jpg)](docs/PROJECT_ZERO_AI_CLI.md) | [![npm run pz create — prompt to compiled episode](docs/media/cli-create.jpg)](docs/PROJECT_ZERO_AI_CLI.md) |
+| **`npm run pz`** — interactive studio: create from a prompt, manage providers & settings, compile / stills / render existing episodes. | **`npm run pz -- create --prompt "…"`** — a real run: OpenCode Go (`deepseek-v4.1-flash`) wrote the script in one pass, 0 preflight problems, compiled locally. |
+
+---
+
+## 🚀 Quick start
+
+Requirements: **Node.js 24+**, **ffmpeg** on `PATH`, Chromium/Chrome for Playwright, Python with `kokoro-onnx`, `soundfile`, `numpy`, and the Kokoro-82M v1.0 model files in `assets/models/kokoro/` (`kokoro-v1.0.onnx` + `voices-v1.0.bin`, ~350 MB, not in git). `npm run doctor` checks every dependency and prints what is missing.
 
 ```powershell
-npm run pz                                                # interactive studio: create / providers & settings / episodes
+npm install
+npm run doctor                    # checks Node, ffmpeg, Chromium/GPU, TTS assets
+
+# ── 1) from a prompt (AI authoring CLI) ─────────────────────────────────────────
+npm run pz                        # interactive studio → 1) Create a story from a prompt
+# or one-shot:
 npm run pz -- provider add --type local --preset ollama --id ollama --model qwen2.5:7b --default
-npm run pz -- provider add --type custom --id my-api --base-url https://api.example.com/v1 --model <model-id> --api-key <key>
-npm run pz -- provider models / test / list [--json] / set <id> --model <id> / default <id> / remove <id>
-npm run pz -- settings [show|path] | settings set music soft
-npm run pz -- "A lighthouse keeper hears a knock from below the sea."
-npm run pz -- create --prompt "..." --scenes 2 --seconds 50 --style "suspense" --music tense --stills --render
+npm run pz -- "A lighthouse keeper hears a knock from below the sea." --scenes 2 --seconds 50 --stills
+
+# ── 2) from a Markdown story (story compiler, PZ 4.0) ───────────────────────────
+npm run story:validate -- episodes/story-temple     # IR validation + capability audit
+npm run story:plan     -- episodes/story-temple     # offline plan (no TTS)
+npm run story:compile  -- episodes/story-temple     # story-ir.json, scene-plan.json, capabilities-report.json, timeline.json, audio/mix.wav
+npm run story:stills   -- episodes/story-temple --scale 0.4      # contact sheet QA (out/stills/sheet.png)
+npm run story:render   -- episodes/story-temple     # → episodes/story-temple/out/story-temple.mp4  (1080×1920 @ 24, H.264/AAC)
+npm run story:report   -- episodes/story-temple     # measured report → out/report.md (bench, ffprobe, GPU probe)
+npm run story:preview  -- episodes/story-temple     # play the compiled story in the browser with audio
+
+# ── 3) classic JSON episodes (blocky engine, PZ 1–2) ────────────────────────────
+npm run voice  -- episodes/demo01                   # TTS + timeline + music mix
+npm run stills -- episodes/demo01                   # 8-frame contact sheet
+npm run render -- episodes/demo01                   # → episodes/demo01/out/demo01.mp4
+npm run preview -- episodes/demo01                  # realtime preview in the browser with audio
 ```
 
-- **Settings:** `config/providers.json` (git-ignored; override with `--config` or `PZ_CONFIG`), template in
-  `config/providers.example.json`. Providers: `type: local|custom`, `baseUrl`, `model`, `apiKey` or
-  `apiKeyEnv` (env var wins), `flavor: openai|ollama|auto`, `headers`, `temperature`, `maxTokens`, `timeoutMs`.
-  Presets: `ollama`, `lmstudio`, `llamacpp`, `opencode-go` (OpenCode Go `https://opencode.ai/inference/go/v1`;
-  sends a per-conversation `x-opencode-session` header + `project-zero-ai` User-Agent automatically), `custom`.
-  Extra headers: `--header "Name: Value"` (repeatable) / `--headers '{"Name":"Value"}'`; `Authorization`
-  and `Content-Type` stay CLI-managed. Keys are never printed (masked in lists, `apiKeySet` in JSON); a
-  key-like string typed as a label is replaced by the default label. Defaults: music, scenes, seconds,
-  stills, render, attempts.
-- **Flow:** prompt → system prompt built from the live registries (environments, presets, voices, action
-  grammar, example) → chat model → extract Markdown → preflight through `interpretStory → validator →
-  cast/env resolvers → planner` → repair passes (max 2 by default, `--no-repair` to skip) → write
-  `episodes/<slug>/{story.md, story.json, generation.json}` → `story:compile` → optional stills → optional MP4.
-- **Flags:** `--episode`, `--title`, `--tag`, `--music`, `--tail`, `--end-hold`, `--cast-hints`,
-  `--setting-hints`, `--ending`, `--avoid`, `--attempts`, `--temperature`, `--max-tokens`, `--provider`,
-  `--model`, `--base-url`, `--api-key`, `--prompt-file`, `--stills`, `--render`, `--no-compile`, `--force`,
-  `--yes`, `--out-dir`.
-- **Files:** `tools/pz.mjs`; `engine/director/authoring/{providers,prompt,draft}.js`; `tests/authoring-cli.test.mjs`
-  (20 tests incl. mock local HTTP servers, OpenCode Go session headers, header/label secret hygiene and a
-  full `create --compile` run). Verified against the real OpenCode Go endpoint (`deepseek-v4.1-flash`).
-  Full guide with
-  troubleshooting: **`docs/PROJECT_ZERO_AI_CLI.md`**.
+---
 
-## What's in the box
+## 🧭 Three ways to make an episode
 
-| Path | What it does |
-|---|---|
-| `tools/pz.mjs` | AI authoring CLI: interactive studio, prompt → story, provider/settings management, compile/stills/render |
-| `engine/director/authoring/*` | provider settings + request building (OpenAI-compatible & native Ollama), prompt builder, Markdown extraction, draft preflight/repair problems |
-| `config/providers.example.json` | provider settings template (copy to `config/providers.json` or use `npm run pz` → Providers & settings) |
-| `engine/index.html`, `engine/main.js` | WebGL stage + deterministic `window.__seek(t)`; post chain: MSAA half-float target → UnrealBloom → sRGB output |
-| `engine/scene/world.js` | Procedural **town** set from code: textured brick/plaster houses, town hall + clock tower, shops, road, fence, lamps with glow sprites + point lights, clouds, hills, particles in `day` / `dusk` / `night`; builds geometry then **merges static meshes** into a few draw calls |
-| `engine/scene/foliage.js` | **Fractal trees** (recursive branching, merged geometry), bush/fern card clumps, alpha-masked leaf material with vertex-shader **wind sway** |
-| `engine/scene/particles.js` | GPU **particles**: pulsing fireflies, drifting dust motes (additive points, pure function of time) |
-| `engine/scene/textures.js` | Procedural canvas textures: faces/emotions, 8 tileable patterns (plaster, brick, roof, wood, bark, grass, pavement, asphalt), leaf/fern alpha cards, sky gradients, windows, glow |
-| `engine/scene/characters.js` | **R6 blocky avatars** (6 boxes + face texture), 12-pose library, procedural talk/wave/cheer/walk/run motion |
-| `engine/scene/camera.js` | 9 camera shots: `wide mid closeup two low high orbit pushin pullout`, auto-sequenced per line + handheld noise |
-| `engine/scene/captions.js` | Word-by-word karaoke captions (3-word chunks, yellow active word, black stroke) |
-| `tools/voice.mjs` | Episode → TTS per line → word timings → `timeline.json` → music + mix (`audio/mix.wav`) |
-| `tools/tts/kokoro_tts.py` | Local offline TTS — Kokoro-82M fp32, Apache-2.0 (default, no internet needed after model download) |
-| `tools/tts/edge_tts_runner.py` | Optional online TTS with exact word boundaries (`"tts": "edge"`) |
-| `tools/audio_mix.py` | Places narration on timeline + synthesizes original license-free music (`soft` / `tense` / `uplift`) |
-| `tools/render.mjs` | Headless Chromium frame capture → ffmpeg H.264/AAC. Default: JPEG q92 via raw CDP + `-preset fast` (fastest). Flags: `--png` (lossless, ~4× slower), `--quality`, `--msaa`, `--no-bloom`, `--no-shadows`, `--pcf`, `--no-cdp`, `--scale`, `--from/--to`, `--crf`, `--preset`, `--bench` |
-| `tools/stills.mjs` | Preview stills + contact sheet (`out/stills/sheet.png`) |
-| `tools/new-episode.mjs`, `tools/preview.mjs`, `tools/doctor.mjs` | Scaffold / live preview / environment check |
-
-### Cinematic films (`mode: "cinematic"`)
-
-Scripted story films with their own set, cameras, set-pieces and synthesized sound design use a second runtime:
-
-| Path | What it does |
-|---|---|
-| `engine/cinematic.html`, `engine/cinematic.js` | Cinematic runtime: same `__seek(t)` contract + post chain, captions, fade-to-black overlay, end card, `?play=1` preview |
-| `engine/scene/cityfilm.js` | **THE THIRTEENTH MINUTE** film set: rainy midnight city + skyline facades, clock tower with 11:59 dial / ticking second hand / crack / opening dial-doors / emerging hand with silver ring, flooded street water shader (flowing ripple detail, lantern + dial reflections, footstep ripple rings), GPU rain that freezes mid-air and parts around Veyr, flickering lights-out, Veyr (coat, clasp, gloves, pocket watch, ring, hair streak, golden eyes, calm/alert faces) |
-| `tools/film_voice.mjs` | Cinematic audio builder: TTS for sparse dialogue lines placed at fixed `at` times (Kokoro, echo repeats for the unknown voice) + timeline.json (cues, lines) + `audio/mix.wav` with fx (rain, ticking, bell, glass crack, stone door, boom) and `drone` music |
-| `episodes/thirteenth-minute/` | Series folder: `series.json` (bible), `ep01-the-city-stopped/` (story.md, episode.json, timeline.json, audio/, out/) |
-
-Commands for the film:
+### 1) Prompt → episode with the AI authoring CLI
 
 ```powershell
-npm run film:voice -- episodes/thirteenth-minute/ep01-the-city-stopped
-npm run stills     -- episodes/thirteenth-minute/ep01-the-city-stopped -- --times 1.5,6,9.2,11.8,14.7,21,26.5,32.2,35.6,38.9,45.6,49.6 --scale 0.5
-npm run render     -- episodes/thirteenth-minute/ep01-the-city-stopped
+npm run pz                                                                   # interactive studio
+npm run pz -- "A masked courier crosses a rainy city at night to deliver one last letter."
+
+# local servers
+npm run pz -- provider add --type local --preset ollama   --id ollama   --model qwen2.5:7b --default
+npm run pz -- provider add --type local --preset lmstudio --id lmstudio --model <model-id>
+npm run pz -- provider add --type local --preset llamacpp --id llamacpp --model <model-id>
+# custom OpenAI-compatible API (base URL + API key + model id) — or OpenCode Go
+npm run pz -- provider add --type custom --preset opencode-go --id opencode-go --model deepseek-v4.1-flash --api-key <key> --default
+npm run pz -- provider add --type custom --id my-api --base-url https://api.example.com/v1 --model <model-id> --api-key <key>
+npm run pz -- provider test                          # tiny request → latency or a friendly error
+npm run pz -- provider models                        # list model ids offered by the endpoint
+npm run pz -- settings set music soft                # defaults: music, scenes, seconds, stills, render, attempts
 ```
 
-Timing lives in `episode.json` → `cues` (freeze, lightsOut, tickTimes, crackStart/End, doorStart/End, veyrLookStart/End, handStart/End, fadeOut, endCardAt/Text/Sub), `lines[].at`, and `fx[].at` — the film and the sound both read the same values (stills/render auto-pick `cinematic.html` when `mode === "cinematic"`).
-
-## Episode JSON (short version)
-
-```json
-{
-  "id": "ep02", "tag": "PART 1", "fps": 24, "size": [1080, 1920],
-  "tts": "kokoro", "voice": "am_michael", "voiceSpeed": 1.08,
-  "music": { "style": "soft", "gain": 0.17 },
-  "cast": {
-    "bolt":  { "shirt": "#2d6cdf", "pants": "#232733", "skin": "#f4c94a", "hair": "#1b1b22", "voice": "am_puck", "speed": 1.1 },
-    "mayor": { "shirt": "#7a2e2e", "pants": "#2a2a2a", "skin": "#e8b98a", "hair": "#d8d8d8", "hat": true, "scale": 1.18, "voice": "am_adam", "speed": 1.0 }
-  },
-  "scenes": [
-    { "set": "town", "time": "day", "lines": [
-      { "say": "In this town, nobody is allowed to sleep. Not even the mayor.", "who": "narrator", "shot": "wide" },
-      { "say": "Wait. So when does anyone sleep?", "who": "bolt", "emotion": "shocked", "shot": "closeup", "pose": "shocked" },
-      { "say": "Sleep is for the weak, kid. We nap standing up.", "who": "mayor", "emotion": "determined", "shot": "mid", "pose": "point", "action": "walk:left" }
-    ] }
-  ]
-}
+```
+prompt ─▶ system prompt built from the live registries ─▶ chat model ─▶ extract Markdown
+       ─▶ preflight (real interpreter → validator → cast/env resolvers → planner)
+       ─▶ repair passes for unknown sentences / unsupported actions (max 2 by default)
+       ─▶ episodes/<slug>/{story.md, story.json, generation.json}
+       ─▶ story:compile ─▶ (stills) ─▶ (render)
 ```
 
-Line fields: `say`, `who` (cast id or `narrator`), `emotion` (`neutral happy sad angry shocked determined scared`),
-`pose` (`talk point wave cheer shocked sad angry determined cross think look`),
-`shot` (`auto wide mid closeup two low high orbit pushin pullout`),
-`action` (`walk:left|right`, `run:left|right`).
-Full reference and writing rules: **`AGENTS.md`**.
+- **Providers live in `config/providers.json`** (git-ignored; override with `--config` or `PZ_CONFIG`; template in [`config/providers.example.json`](config/providers.example.json)). Fields: `type: local|custom`, `baseUrl`, `model`, `apiKey` or `apiKeyEnv` (env var wins), `flavor: openai|ollama|auto`, `headers`, `temperature`, `maxTokens`, `timeoutMs`.
+- **OpenCode Go** (`…/inference/go/v1`) is supported out of the box: a per-conversation `x-opencode-session` header (shared by draft + repair passes) and a `project-zero-ai` User-Agent are sent automatically. Other gateways that need extra headers: `--header "Name: Value"` (repeatable) or `--headers '{"Name":"Value"}'`.
+- **Only the story text comes from the model** — TTS, music, SFX, animation and rendering stay 100% local. Keys are never printed (masked listings; `apiKeySet` in JSON) and a key-like string typed as a label is replaced by the default label.
+- **Repair loop:** any bullet the interpreter cannot match, or any unsupported action the planner would drop, is sent back to the model with the exact sentence and a suggested rewrite; the final `generation.json` records passes, timings, token usage and remaining problems.
 
-## Episode 1 — THE THIRTEENTH MINUTE: "The City Stopped" (cinematic film)
+📖 Full guide + troubleshooting: **[docs/PROJECT_ZERO_AI_CLI.md](docs/PROJECT_ZERO_AI_CLI.md)**
 
-`episodes/thirteenth-minute/ep01-the-city-stopped/` — 50 s, 4 scenes per the brief in `story.md`:
+### 2) Markdown story → compiled short (PZ 4.0 story director)
 
-- 1200 frames @ 24 fps, 1080×1920, rendered in **133 s** (~111 ms/frame), H.264 + AAC, 25.7 MB
-- Output: `episodes/thirteenth-minute/ep01-the-city-stopped/out/ep01-the-city-stopped.mp4`
-- Audio: Kokoro voices (Veyr = `am_onyx` 0.9; Unknown voice = `am_fenrir` 0.86 with echo), 16 synthesized fx events (rain, 11 clock ticks, tower bell, glass crack, stone door, final boom), `drone` music bed; peak 0.86, mean −22 dB
-- Verified frames from the final MP4: aerial skyline → clock reads 11:59 with second-hand ticks → lights flicker out & rain freezes → flooded street with Veyr's boots, ripple rings & reflections → tilt up to Veyr → "Again." with pocket watch → tower bell shot → Veyr looks up → crack spreads → dial doors open into darkness → "You're early." → ringed hand emerges → "You finally remembered me." → cut to black + "WHO IS INSIDE THE CLOCK?" end card
+```markdown
+# The Lantern in the Woods
 
-## Verified demo (pipeline smoke test)
+Cast:
+- Mira: a young wanderer with a green coat, a warm scarf and a leather satchel (preset: traveler, voice: af_nicole)
+- The Watcher: a tall hooded stranger with a black cloak and glowing amber eyes (preset: stranger, voice: am_onyx)
 
-`episodes/demo01` — 8 lines, 21.5 s placeholder story ("In this town, nobody is allowed to sleep…"):
+## The Dark Clearing
 
-- TTS: 8 lines generated in ~14 s (Kokoro fp32, ~0.8× real-time on this CPU)
-- Render (v2 default): 517 frames @ 24 fps, 1080×1920, **~65–70 s** (~110–130 ms/frame incl. warm-up), H.264 + AAC, ~15.6 MB
-- Render (v1 before v2): 73–90 s for the same short
-- Bench: 1080×1920 CDP-JPEG ≈ 100–120 ms/frame; lossless PNG ≈ 580 ms/frame (avoid for full renders)
-- Output: `episodes/demo01/out/demo01.mp4` · stills: `episodes/demo01/out/stills/sheet.png`
+Setting: a misty forest clearing at dusk, with trees, rocks, grass, bushes, fog and mist. Eerie and quiet.
 
-This demo story is only a test — the real storylines come from the user.
+- A small lantern rests on the rock.
+- Mira enters the clearing.
+- Mira walks forward.
+- The Watcher waits in the shadows at the far end.
+- Mira hears a low rumble behind her.
+- The camera slowly reveals the Watcher.
+- Mira: "Who is hiding there?"
+- The Watcher: "Keep your lantern lit, traveller. The dark is listening."
+- Mira looks frightened.
+- The Watcher backs away.
+- The camera focuses on the lantern on the rock.
+```
 
-## Visual effects — done vs planned
+Scenes (`## `) each get their own `Setting:` (environment, time, features, mood). Beats are one bullet each: **staging** (`waits at the throne`, `lurks in the shadows at the far end`), **movement** (`enters`, `walks forward`, `approaches …`, `backs away`, `turns toward …`), **body** (`sits`, `kneels`, `points at …`, `looks up at the sky`, `opens its eyes`), **reactions** (`looks frightened`, `reacts with fear`, `'s expression changes to …`), **sounds** (`A distant bell tolls…`, `Name hears a low rumble…`), **camera** (`The camera slowly reveals …`, `The camera focuses on the letter on the table.`), **dialogue** (`Name: "…"`) and **narrator voice-over** (`Narrator: "…"`). Unsupported or unrecognised lines are reported honestly — never faked.
 
-**Done in v2:** procedural textures (brick, plaster, roof shingles, wood, bark, grass, pavement, asphalt), fractal branching trees, alpha-masked leaf/fern/bush cards with wind sway, VSM soft shadows, HDR bloom (lanterns, lit windows, fireflies, moon/sun glow), GPU particles (fireflies, dust motes), static geometry merge, MSAA 4× HDR pipeline, CDP-JPEG fast capture.
+📖 Architecture, action registry, environments, limits: **[docs/PROJECT_ZERO_4_ARCHITECTURE.md](docs/PROJECT_ZERO_4_ARCHITECTURE.md)**
 
-**Planned (wave 2, needs a new "canyon/falls" set):** displacement-mapped cliffs, water with flow-map normals + foam, planar reflection, PCSS shadow upgrade, SSAO, volumetric light-shaft god rays, mist/spray particles.
+### 3) Classic JSON episodes & cinematic films (PZ 1–3)
 
-## Notes
+```powershell
+npm run new -- episodes/ep02-my-story        # JSON episode skeleton (blocky R6 engine, 1080×1920 @ 24)
+npm run voice  -- episodes/ep02-my-story     # TTS + word timings + music mix
+npm run stills -- episodes/ep02-my-story
+npm run render -- episodes/ep02-my-story --profile production   # preview | production | high
+npm run film:voice -- episodes/thirteenth-minute/ep01-the-city-stopped   # cinematic film (scripted cameras, cues, fx)
+```
 
-- The demo/final episode's `episode.json` is the single source of truth. `timeline.json` and `audio/` are regenerated by `npm run voice`.
-- Add `--force` to `npm run voice` after editing TTS lines (otherwise existing line WAVs are reused).
-- Rendering uses hardware WebGL (Intel UHD via ANGLE D3D11). `--swiftshader` forces software rendering (slower).
-- Speed tips: keep the default CDP-JPEG capture; use `--scale 0.5` for motion previews; use `stills.mjs` for visual QA; `--msaa 2` or `--no-bloom` shave a little more; `--png` is only for final archival masters.
-- Episode JSON can override renderer defaults: `"msaa": 2` (or 0), `"shadows": false`.
-- Kokoro int8 model is much slower on this CPU than fp32 — keep `kokoro-v1.0.onnx` (fp32).
-- Roadmap ideas: more sets (`room`, `vault`, `school`), more poses, subtitle styles, multi-part series helpers, thumbnail export, Edge TTS for exact caption sync.
+The R6 engine ([`engine/main.js`](engine/main.js), [`engine/scene/`](engine/scene)) renders `demo01`-style episodes: json lines with `say / who / emotion / pose / shot`, auto-sequenced cameras, blocking captions and procedural town. The **anime layer** ([`engine/anime/`](engine/anime)) adds `CharacterBuilder`, toon/outline rendering and the Character Lab (`node tools/lab_shot.mjs char --out episodes/_lab/char --shots "bust|view=bust&expr=calm"`). See [docs/PROJECT_ZERO_3_ARCHITECTURE.md](docs/PROJECT_ZERO_3_ARCHITECTURE.md).
+
+---
+
+## 🔧 How it works
+
+```mermaid
+flowchart LR
+  subgraph Authoring
+    A1[story.md / .json] --> I
+    A2["prompt → chat model<br/>(local or custom API)"] --> R[preflight + repair] --> I
+  end
+  subgraph Compiler["engine/director (pure ESM, no three)"]
+    I[story interpreter] --> IR[Story IR + validator] --> RS[cast & env resolvers] --> P[scene planner] --> C[choreography] --> CD[camera director] --> TL[timeline compiler]
+  end
+  TL --> V["film_voice.mjs<br/>Kokoro TTS + audio mix + SFX"]
+  V --> RT["engine/story.html<br/>Three.js runtime · pure __seek(t)"]
+  RT --> RD["render.mjs<br/>CDP-JPEG → ffmpeg H.264/AAC"]
+  RD --> MP4["episodes/&lt;slug&gt;/out/&lt;slug&gt;.mp4"]
+```
+
+- **Story IR** carries `project, cast, environments, props, scenes, events, audio, directorialStyle, diagnostics`. Every beat keeps its source sentence.
+- **Planner → choreography → camera → timeline** produce per-character tracks (`transform`, `clips`, `expressions`, `eyes`, `looks`, `freezes`, `visible`), camera shots (establishing, tracking, medium, reaction, reveal, eyes, propFocus, two-shot, over-the-shoulder, tension, look), VFX/props/SFX cues, dialogue with word timings, captions, lighting and overlays.
+- **Camera director rules:** 9:16 safe framing, 180° rule for dialogue, face-aware reaction framing, seated-speaker height correction for OTS shots, deterministic hand-held shake.
+- **Audio** is generated by `tools/film_voice.mjs` + `tools/audio_mix.py`: Kokoro-82M lines (cached in `audio/lines/`), music bed, SFX; dialogue starts are converged with the timeline (fixed-point recompile) so lip-sync and captions match the real audio.
+- **Determinism:** `window.__seek(t)` / `window.__probe(t)` resolve all state from `t` alone — hidden actors, inactive VFX, captions, overlays and camera all included in the fingerprint. `npm run test:determinism -- episodes/story-temple` checks 5 sampling orders of `0,5,10,3,8,1` in a headless browser.
+
+---
+
+## 🧩 What's inside
+
+| Area | Files | What it does |
+|---|---|---|
+| **Story director** | `engine/director/**` | Interpreter, validator, action registry (60 actions: 46 supported / 14 reported unsupported), cast & environment resolvers, planner, choreographer, camera director, timeline compiler, VFX registry (12 presets), runtime VFX |
+| **Story runtime** | `engine/story.html`, `engine/story.js` | Loads `episode.json` + `timeline.json`, builds actors/sets/VFX, MSAA HDR → UnrealBloom → OutputPass, captions, overlays, `__seek/__probe/__sceneStats` |
+| **AI authoring** | `tools/pz.mjs`, `engine/director/authoring/*` | Provider settings + requests (OpenAI-compatible & native Ollama), prompt builder from the live registries, Markdown extraction, preflight + repair, interactive studio |
+| **Anime layer** | `engine/anime/**` | Toon shader + outlines, `CharacterBuilder` (head, eyes, hair, body, clothing, accessories), 30-bone rig, clips, 11 expressions, Character Lab + `tools/lab_shot.mjs` |
+| **Blocky R6 engine** | `engine/main.js`, `engine/scene/**` | Procedural town (day/dusk/night), R6 avatars, 9 camera shots, VSM shadows, bloom, particles, captions, `window.__seek(t)` |
+| **Cinematic film** | `engine/scene/cityfilm.js` | The Thirteenth Minute: scripted cameras/set-pieces, clock state machine, rain/water shaders, lights-out, end card |
+| **Audio** | `tools/film_voice.mjs`, `tools/voice.mjs`, `tools/tts/*`, `tools/audio_mix.py` | Kokoro-82M local TTS (offline; optional Edge TTS), music synthesis, SFX synth, mixing |
+| **Render & QA** | `tools/render.mjs`, `tools/stills.mjs`, `tools/preview.mjs`, `tools/determinism.mjs`, `tools/story.mjs`, `tools/report` | CDP-JPEG frame capture → ffmpeg, quality profiles, contact sheets, browser preview, determinism check, reports |
+| **Tests** | `tests/story-director.test.mjs`, `tests/authoring-cli.test.mjs` | 50 Node tests (parsing → planning → camera → timeline → determinism; provider config, mock HTTP servers, CLI, repair loop, full compile run) |
+
+---
+
+## 🌍 Environments · 👤 Presets · 🎬 Actions
+
+**8 procedural environments** (`Setting:` keywords in brackets):
+`temple` (ruins, broken pillars, glyph door, altar, runes) · `interior_room` (window, table, chair, lamp, letter) · `train_station` (tracks, platform, canopy, lamps, sign) · `city_street` (buildings, wet street, clock tower, rain) · `forest_clearing` (trees, rocks, bushes, mist, fireflies) · `underground_chamber` (crystals, stalactites + opt-in `artificial sun`, `stone stair`) · `sunless_kingdom` (citadel gate with hollow sun emblem, broken sundial, houses, banners, braziers) · `throne_hall` (colonnade, tall moonlit windows, stone throne with floating sun ring, banners, candles). Time presets: `day | dusk | night`.
+
+**11 character presets** (all built by the same `CharacterBuilder`):
+`veyr` · `kira` · `kael` · `elian` · `ren` · `traveler` · `king` · `keeper` · `stranger` · `creature` · `warden`
+
+**Action vocabulary (60):** 46 supported — movement (`ENTER EXIT WALK RUN APPROACH RETREAT STOP TURN FOLLOW MOVE_TO LOOK_AT LOOK_AWAY`), body (`STAND SIT CROUCH KNEEL JUMP LAND LEAN POINT REACH WAVE RAISE_HAND LOWER_HAND OPEN_EYES`), interaction (`APPROACH_OBJECT`), reactions (`SURPRISE FEAR ANGER CONFUSION SADNESS RELIEF DETERMINATION CURIOSITY SUSPICION`), cinematic (`DRAMATIC_ENTRANCE SLOW_TURN SLOW_WALK FREEZE_IN_PLACE LOOK_UP LOOK_BEHIND REVEAL APPROACH_CAMERA`), optional (`BLOCK DASH DODGE`).
+**Unsupported & honestly reported** (dropped by the planner with reason + suggestion, never faked): `PICK_UP DROP HOLD PLACE OPEN CLOSE TOUCH INTERACT_WITH EVADE ENERGY_CHARGE ENERGY_RELEASE IMPACT_REACTION FALL RECOVERY`.
+
+**VFX presets (12):** `mist, dust, rain, sparks, glow, energyAura, lightBurst, groundRipple, magicCircle, crack, shockwave, screenFlash` (aura / circle / crack / shockwave flagged as stylised approximations). **SFX:** bell, rumble, train horn / horn, steps, roar, whisper, whoosh, door, crack, boom, rain, tick.
+
+---
+
+## 📊 Measured benchmarks
+
+All numbers below are measured on this machine (Intel i7-10610U, 32 GB RAM, NVIDIA Quadro P520 via ANGLE D3D11, production profile: 1080×1920 @ 24 fps, CDP-JPEG q92, ffmpeg preset fast). Sources: `episodes/*/out/bench.json` and `out/report.md`.
+
+| | **EP 1 — The Kingdom Without a Sun** | **Test A — The Abandoned Temple** | **Test B — The Last Message** | **Test C — The Final Train** |
+|---|---|---|---|---|
+| Scenes / characters | 3 / 4 | 1 / 2 | 1 / 2 | 1 / 2 |
+| Beats / camera shots | 39 / 39 | 11 / 11 | 16 / 16 | 9 / 9 |
+| Dialogue lines (TTS) | 18 (15 + 3 narrator) | 0 | 10 | 0 |
+| SFX / VFX cues | 2 / 2 | 2 / 2 | 0 / 1 | 3 / 1 |
+| Duration | 93.25 s | 27.17 s | 45.04 s | 21.76 s |
+| Frames rendered | 2238 | 652 | 1081 | 523 |
+| Capture bench (24 frames) | 91 ms/frame | 56 ms/frame | 54 ms/frame | 57 ms/frame |
+| Full render wall time | 237.9 s (106 ms/frame avg) | 60.4 s (93 ms/frame) | 101.2 s (94 ms/frame) | 58.5 s (112 ms/frame) |
+| MP4 size | 73.41 MB | 19.57 MB | 30.06 MB | 14.05 MB |
+| Peak draw calls / triangles* | 121 / 32,552 | 276 / 62,696 | 237 / 58,240 | 276 / 60,174 |
+| Diagnostics | 0 errors · 0 warnings · 0 unknown · 0 unsupported | same | same | same |
+| Browser determinism | PASS | PASS | PASS | PASS |
+
+<sub>* main scene colour pass only (shadow maps and post passes excluded), probed at 540×960 msaa 0 via `window.__sceneStats(t)`. Earlier films: demo01 21.5 s · The Thirteenth Minute EP01 50.0 s · Veyr 3.0 anime demo 20.0 s.</sub>
+
+---
+
+## 🧪 Testing & determinism
+
+```powershell
+npm test                                              # 50 Node tests: compiler (30) + AI authoring CLI (20)
+npm run test:determinism -- episodes/story-temple     # browser: identical state at identical t in any order
+npm run test:determinism -- episodes/story-sunless-kingdom
+```
+
+- **Compiler tests** cover parsing, cast/preset/voice extraction, dialogue & narration → action vocabulary, IR validation, capability audit, environment registry, planner staging & beats for all stories, choreography/eye timelines, track samplers, camera continuity/180° rule/OTS framing, timeline shape & captions, determinism, and Episode 1's three scenes.
+- **Authoring CLI tests** cover provider config/masking/secret hygiene, OpenAI-compatible & native Ollama request building, response extraction, prompt content + example validity, preflight problem reporting, mock local HTTP servers (success, 401/404/400, empty, non-JSON, connection refused, timeout, `/models` + Ollama `/api/tags`), OpenCode Go session headers, `--header` merging, CLI provider/settings commands, the create → repair loop, `--no-repair`, overwrite protection, secret-leak checks and a full `create --compile` run through the real engine.
+- **Zero external services** are needed for tests; the authoring tests use local mock HTTP servers on `127.0.0.1`.
+
+---
+
+## 📚 Docs
+
+| Document | Contents |
+|---|---|
+| [docs/PROJECT_ZERO_4_ARCHITECTURE.md](docs/PROJECT_ZERO_4_ARCHITECTURE.md) | PZ 4.0 story-to-animation director: pipeline, Story IR, interpreter grammar, action registry, environments, planner, camera rules, timeline, runtime, determinism, Episode 1 & test story details, benchmarks, limitations |
+| [docs/PROJECT_ZERO_AI_CLI.md](docs/PROJECT_ZERO_AI_CLI.md) | AI authoring CLI guide: quick start, interactive studio, provider settings (local / custom / OpenCode Go), headers, create flags, how generation + repair works, privacy, troubleshooting |
+| [docs/PROJECT_ZERO_3_ARCHITECTURE.md](docs/PROJECT_ZERO_3_ARCHITECTURE.md) | PZ 3.0 anime layer: toon/outline shaders, `CharacterBuilder` anatomy, rig & clips, expressions, Character Lab, anime demo film, quality profiles |
+| [docs/ENGINE_REPORT.md](docs/ENGINE_REPORT.md) | Engine v2 report: procedural town, foliage, particles, VSM shadows, bloom, merge optimisations, benchmarks |
+| [AGENTS.md](AGENTS.md) | Working guide for coding agents: commands, schema, rules, gotchas |
+
+---
+
+## ⚠️ Honest limits
+
+- **Rig:** segmented rigid 30-bone rig — no skinned mesh, no finger bones, no hand-target or foot IK, no ragdoll. Expressions are eye/brow/mouth blends; "pick up / place / hold / open a door" are **not** supported and are reported as such.
+- **Performance profiles & reveal patterns are partial:** `personality` is parsed and stored but does not yet drive separate timing/camera tables; reveals are one generic family (push-in / tilt / eyes close-up / prop focus).
+- **AI authoring depends on the chosen model:** small local models may leave unknown sentences after repair passes — they are printed and stored in `generation.json`, and the episode still compiles with those beats dropped/reported like a hand-written draft. Only chat-completions endpoints are supported (no streaming, no tool calling, no image models). Reasoning models spend tokens thinking — raise `--max-tokens` if needed.
+- **Multi-scene stories** cut between sets with a fade to black; all sets of an episode are built up front (memory / shader programs grow with the number of distinct sets).
+- **`story:preview`** is a local browser playback page with audio, not a timeline scrubbing editor. Character Lab / `lab_shot.mjs` covers character presets, not a generic scene editor.
+- **Kokoro** provides real line durations only; word-highlight timings inside a line are interpolated (`voiceWordTimingsEstimated: true`).
+- **GPU probe** in reports counts the main scene colour pass without shadow/post passes — a scene-complexity indicator, not a GPU capture benchmark. Benchmark numbers are for this laptop's hardware.
+- **Not in git:** rendered MP4s, stills, audio caches, TTS models and `config/providers.json` (provider keys) are git-ignored; they are produced locally by the commands above.
+
+---
+
+## 🗂 Project layout
+
+```
+engine/
+  director/          PZ 4.0 pure compiler: story-interpreter, story-ir, actions, characters, environments,
+                     scene-planner, choreography, camera-director, timeline, vfx, core, runtime, authoring
+  anime/             PZ 3.0 character layer: character/ (builder, head, eyes, hair, body, clothing, rig, animation,
+                     extras, presets), toon.js, labs/ (Character Lab)
+  scene/             world.js, foliage.js, particles.js, characters.js, camera.js, captions.js, textures.js, cityfilm.js, anime_demo.js
+  story.html/.js     PZ 4.0 story runtime          index.html / main.js — R6 blocky runtime          cinematic.html / .js — films
+episodes/
+  story-sunless-kingdom/   Episode 1 (3 scenes) — story.md, story.json, compiled IR/plan/timeline, audio/, out/ (local)
+  story-temple/ story-last-message/ story-final-train/   the three test stories
+  demo01/  thirteenth-minute/ep01-the-city-stopped/  anime-demo/veyr-demo/   earlier layers
+tools/               pz.mjs (AI authoring CLI), story.mjs (PZ 4.0 CLI), render.mjs, stills.mjs, preview.mjs, determinism.mjs,
+                     film_voice.mjs, voice.mjs, audio_mix.py, tts/ (kokoro_tts.py), lab_shot.mjs, server.mjs, doctor.mjs
+tests/               story-director.test.mjs (30), authoring-cli.test.mjs (20)
+docs/                architecture docs, AI CLI guide, media/ (README screenshots)
+config/              providers.example.json (copy to providers.json or use `npm run pz` → Providers & settings)
+```
+
+<div align="center">
+
+**Built with** [Three.js](https://threejs.org) · [Playwright](https://playwright.dev) headless Chromium · [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0) · ffmpeg · Node.js
+
+*Repo: [github.com/MusabStudio/super-duper-octo-potato](https://github.com/MusabStudio/super-duper-octo-potato)*
+
+</div>
