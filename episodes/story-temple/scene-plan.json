@@ -1,0 +1,746 @@
+{
+ "version": "4.0",
+ "title": "The Abandoned Temple",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 27.146,
+ "contentEnd": 23.746,
+ "overlays": {
+  "fadeOut": {
+   "start": 23.896,
+   "duration": 0.6
+  },
+  "endCard": {
+   "at": 24.546,
+   "hold": 2.25,
+   "out": 0.35
+  }
+ },
+ "cast": [
+  {
+   "id": "kael",
+   "name": "Kael",
+   "presetId": "kael",
+   "generated": false,
+   "voice": "am_fenrir",
+   "personality": "brave",
+   "defaultExpression": "serious",
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "scale": 1,
+   "def": {
+    "name": "kael",
+    "skin": "#e6c3a1",
+    "face": {
+     "jawTaper": 0.58,
+     "jawDepth": 0.41,
+     "chinPush": 0.012,
+     "cheek": 0.001
+    },
+    "eyes": {
+     "preset": "sharp",
+     "color": "#f0a43a",
+     "glow": 0.38
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#2a1c16",
+     "streak": "#c98d4e",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0038,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#5a2b24",
+     "pauldrons": true,
+     "palette": {
+      "coat": "#4a3324",
+      "lapel": "#b58a4c",
+      "shirt": "#e2d5ba",
+      "trousers": "#2a2830",
+      "boots": "#4a3324",
+      "sole": "#14110f",
+      "gloves": "#2d2119",
+      "belt": "#3a2a1e",
+      "silver": "#e0bc6e"
+     }
+    },
+    "scale": 1
+   }
+  },
+  {
+   "id": "the-hollow-guardian",
+   "name": "The Hollow Guardian",
+   "presetId": "creature",
+   "generated": false,
+   "voice": "am_onyx",
+   "personality": "ancient",
+   "defaultExpression": "serious",
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "scale": 1.7,
+   "def": {
+    "name": "the-hollow-guardian",
+    "skin": "#9fb0a2",
+    "face": {
+     "jawTaper": 0.48,
+     "jawDepth": 0.46,
+     "chinPush": 0.016,
+     "cheek": -0.004
+    },
+    "eyes": {
+     "preset": "aggressive",
+     "color": "#67ffd6",
+     "glow": 0.5,
+     "overrides": {
+      "w": 0.05,
+      "top": 0.62,
+      "bot": 0.36,
+      "tilt": 0.16
+     }
+    },
+    "hair": {
+     "style": "spiked",
+     "color": "#101615",
+     "streak": "#2b3a33",
+     "streakSide": -1,
+     "length": "short"
+    },
+    "browThickness": 0.0048,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#1d2a24",
+     "pauldrons": true,
+     "hornColor": "#2a2f2a",
+     "palette": {
+      "coat": "#1d2a24",
+      "lapel": "#3c5a4a",
+      "shirt": "#101614",
+      "trousers": "#151d1a",
+      "boots": "#242e28",
+      "sole": "#0a0d0c",
+      "gloves": "#121815",
+      "belt": "#1a231f",
+      "silver": "#7d9c86"
+     }
+    },
+    "scale": 1.7
+   }
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "temple",
+   "label": "Ancient Temple",
+   "time": "night",
+   "features": [
+    "broken_pillars",
+    "large_entrance",
+    "stone_floor",
+    "runes",
+    "altar",
+    "fog",
+    "dust",
+    "pillars"
+   ],
+   "atmosphere": [
+    "fog",
+    "dust"
+   ],
+   "lighting": {
+    "mood": "eerie",
+    "primaryColor": "#6f9cff"
+   },
+   "anchors": {
+    "spawn": {
+     "x": 0,
+     "z": -10.4
+    },
+    "approach": {
+     "x": 0,
+     "z": -7.1
+    },
+    "entrance": {
+     "x": 0,
+     "z": -5.2
+    },
+    "inside": {
+     "x": 0,
+     "z": -2.6
+    },
+    "slot0": {
+     "x": 0,
+     "z": 1.25
+    },
+    "far": {
+     "x": 0,
+     "z": -5
+    },
+    "door": {
+     "x": 0,
+     "z": -5.2
+    },
+    "altar": {
+     "x": 0,
+     "z": -3.7
+    },
+    "center": {
+     "x": 0,
+     "z": -1.6
+    },
+    "spawnFacing": -180,
+    "approachFacing": -180,
+    "insideFacing": 0
+   },
+   "stage": {
+    "slots": [
+     "slot0",
+     "far"
+    ],
+    "entry": {
+     "spawn": "spawn",
+     "threshold": "entrance",
+     "inside": "inside"
+    },
+    "approach": "approach",
+    "far": "far",
+    "defaultFacing": {
+     "slot0": 0,
+     "far": 0
+    }
+   },
+   "camera": {
+    "establish": {
+     "posFrom": [
+      -2.5,
+      2.5,
+      10.6
+     ],
+     "posTo": [
+      -1.2,
+      2.05,
+      8.4
+     ],
+     "look": [
+      0,
+      2.35,
+      -2
+     ],
+     "lookTo": [
+      0,
+      2.2,
+      -2.6
+     ],
+     "fov": [
+      41,
+      37
+     ]
+    },
+    "interaction": {
+     "slot0": {
+      "x": 0,
+      "z": 1.25
+     },
+     "facingTarget": "far"
+    }
+   },
+   "envIntent": "ancient stone temple interior / doorway at the back, colonnade and fog",
+   "props": [],
+   "guessed": false
+  }
+ ],
+ "props": [],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "index": 0,
+   "title": "The Temple At Night",
+   "environmentId": "env_1",
+   "envType": "temple",
+   "time": "night",
+   "start": 0.55,
+   "end": 23.746,
+   "duration": 23.196,
+   "characters": [
+    "kael",
+    "the-hollow-guardian"
+   ],
+   "cameraCharacters": [
+    "the-hollow-guardian"
+   ],
+   "staging": {
+    "actors": {
+     "kael": {
+      "slot": "slot0",
+      "hint": null,
+      "initial": {
+       "x": 0,
+       "z": -10.4,
+       "yaw": 0,
+       "visible": true,
+       "hidden": false
+      },
+      "spawn": {
+       "x": 0,
+       "z": -10.4
+      }
+     },
+     "the-hollow-guardian": {
+      "slot": "anchor",
+      "hint": "far end",
+      "initial": {
+       "x": 0,
+       "z": -5,
+       "yaw": 0,
+       "visible": false,
+       "hidden": true
+      },
+      "spawn": {
+       "x": 0,
+       "z": -10.4
+      }
+     }
+    }
+   },
+   "beats": [
+    {
+     "id": "scene_1_b001",
+     "eventId": "ev_1_001",
+     "type": "move",
+     "action": "APPROACH",
+     "actorId": "kael",
+     "start": 0.55,
+     "end": 3.395,
+     "duration": 2.845,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 0,
+       "z": -10.4,
+       "yaw": 0
+      },
+      "to": {
+       "x": 0,
+       "z": -7.1,
+       "yaw": 0
+      },
+      "moveYaw": 0,
+      "arrivalYaw": 0,
+      "moveDuration": 2.845,
+      "distance": 3.3,
+      "targetId": null,
+      "destKind": "anchor:approach",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [],
+     "sourceText": "Kael approaches the temple."
+    },
+    {
+     "id": "scene_1_b002",
+     "eventId": "ev_1_003",
+     "type": "move",
+     "action": "ENTER",
+     "actorId": "kael",
+     "start": 3.495,
+     "end": 7.374,
+     "duration": 3.879,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 0,
+       "z": -7.1,
+       "yaw": 0
+      },
+      "to": {
+       "x": 0,
+       "z": -2.6,
+       "yaw": 0
+      },
+      "moveYaw": 0,
+      "arrivalYaw": 0,
+      "moveDuration": 3.879,
+      "distance": 4.5,
+      "targetId": null,
+      "destKind": "enter",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": true,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b001"
+     ],
+     "sourceText": "Kael enters the temple."
+    },
+    {
+     "id": "scene_1_b003",
+     "eventId": "ev_1_004",
+     "type": "move",
+     "action": "WALK",
+     "actorId": "kael",
+     "start": 7.474,
+     "end": 10.793,
+     "duration": 3.319,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 0,
+       "z": -2.6,
+       "yaw": 0
+      },
+      "to": {
+       "x": 0,
+       "z": 1.25,
+       "yaw": 0
+      },
+      "moveYaw": 0,
+      "arrivalYaw": 0,
+      "moveDuration": 3.319,
+      "distance": 3.85,
+      "targetId": null,
+      "destKind": "slot",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b002"
+     ],
+     "sourceText": "He walks forward."
+    },
+    {
+     "id": "scene_1_b004",
+     "eventId": "ev_1_005",
+     "type": "sound",
+     "action": "SOUND_MYSTERIOUS",
+     "actorId": "kael",
+     "start": 10.893,
+     "end": 12.793,
+     "duration": 1.9,
+     "params": {
+      "soundKind": "mysterious",
+      "fx": "whoosh",
+      "gain": 0.36,
+      "listenerId": "kael",
+      "origin": "behind",
+      "originAnchor": "spawn",
+      "label": "Mysterious swell",
+      "slow": false
+     },
+     "dependsOn": [
+      "scene_1_b003"
+     ],
+     "sourceText": "A mysterious sound echoes behind him."
+    },
+    {
+     "id": "scene_1_b005",
+     "eventId": "ev_1_006",
+     "type": "state",
+     "action": "STOP",
+     "actorId": "kael",
+     "start": 12.913,
+     "end": 13.363,
+     "duration": 0.45,
+     "params": {
+      "decelerate": true,
+      "slow": false,
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_1_b004"
+     ],
+     "sourceText": "He stops."
+    },
+    {
+     "id": "scene_1_b006",
+     "eventId": "ev_1_007",
+     "type": "state",
+     "action": "TURN",
+     "actorId": "kael",
+     "start": 13.463,
+     "end": 14.413,
+     "duration": 0.95,
+     "params": {
+      "turn": {
+       "fromYaw": 0,
+       "toYaw": 180,
+       "delta": 180,
+       "deltaDeg": 180,
+       "slow": true,
+       "lookTarget": "entrance",
+       "lookKind": "anchor"
+      },
+      "slow": true,
+      "lookTarget": "entrance",
+      "lookKind": "anchor",
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_1_b005"
+     ],
+     "sourceText": "He turns toward the entrance."
+    },
+    {
+     "id": "scene_1_b007",
+     "eventId": "ev_1_008",
+     "type": "camera",
+     "action": "CAMERA_REVEAL",
+     "actorId": "the-hollow-guardian",
+     "start": 14.513,
+     "end": 17.313,
+     "duration": 2.8,
+     "params": {
+      "directive": "reveal",
+      "subjectType": "character",
+      "subjectId": "the-hollow-guardian",
+      "propKind": null,
+      "anchorKey": null,
+      "subjectRef": "the Hollow Guardian.",
+      "slow": true,
+      "pace": "slow",
+      "revealId": "the-hollow-guardian"
+     },
+     "dependsOn": [
+      "scene_1_b006"
+     ],
+     "sourceText": "The camera slowly reveals the Hollow Guardian."
+    },
+    {
+     "id": "scene_1_b008",
+     "eventId": "ev_1_009",
+     "type": "state",
+     "action": "OPEN_EYES",
+     "actorId": "the-hollow-guardian",
+     "start": 17.433,
+     "end": 18.183,
+     "duration": 0.75,
+     "params": {
+      "eyes": "open",
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_1_b007"
+     ],
+     "sourceText": "The Hollow Guardian opens its eyes."
+    },
+    {
+     "id": "scene_1_b009",
+     "eventId": "ev_1_010",
+     "type": "move",
+     "action": "RETREAT",
+     "actorId": "kael",
+     "start": 18.283,
+     "end": 19.916,
+     "duration": 1.633,
+     "params": {
+      "clip": "walk",
+      "speed": 0.766,
+      "speedScale": 0.66,
+      "from": {
+       "x": 0,
+       "z": 1.25,
+       "yaw": 180
+      },
+      "to": {
+       "x": 0,
+       "z": 2.5,
+       "yaw": 0
+      },
+      "moveYaw": 0,
+      "arrivalYaw": 0,
+      "moveDuration": 1.633,
+      "distance": 1.25,
+      "targetId": null,
+      "destKind": "retreat",
+      "pace": "slow",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b008"
+     ],
+     "sourceText": "Kael backs away slowly."
+    },
+    {
+     "id": "scene_1_b010",
+     "eventId": "ev_1_011",
+     "type": "emotion",
+     "action": "EMOTION",
+     "actorId": "kael",
+     "start": 20.016,
+     "end": 20.866,
+     "duration": 0.85,
+     "params": {
+      "expression": "fear",
+      "word": "frightened",
+      "intensity": 0.95,
+      "from": "serious",
+      "flinch": 0.45,
+      "appearId": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b009"
+     ],
+     "sourceText": "Kael looks frightened."
+    },
+    {
+     "id": "scene_1_b011",
+     "eventId": "ev_1_012",
+     "type": "sound",
+     "action": "SOUND_RUMBLE",
+     "actorId": "kael",
+     "start": 20.946,
+     "end": 23.746,
+     "duration": 2.8,
+     "params": {
+      "soundKind": "rumble",
+      "fx": "rumble",
+      "gain": 0.52,
+      "listenerId": "kael",
+      "origin": "behind",
+      "originAnchor": "spawn",
+      "label": "Low rumble",
+      "slow": false
+     },
+     "dependsOn": [
+      "scene_1_b010"
+     ],
+     "sourceText": "A low rumble echoes behind him."
+    }
+   ],
+   "transitions": {
+    "in": {
+     "type": "fadeIn",
+     "duration": 0.7,
+     "at": 0.35
+    },
+    "out": {
+     "type": "fadeOut",
+     "duration": 0.5,
+     "at": 23.746
+    }
+   },
+   "environmentRequest": {
+    "type": "temple",
+    "time": "night",
+    "features": [
+     "broken_pillars",
+     "large_entrance",
+     "stone_floor",
+     "runes",
+     "altar",
+     "fog",
+     "dust",
+     "pillars"
+    ],
+    "atmosphere": [
+     "fog",
+     "dust"
+    ],
+    "lighting": {
+     "mood": "eerie",
+     "primaryColor": "#6f9cff"
+    }
+   }
+  }
+ ],
+ "dialogue": [],
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 10.893,
+   "gain": 0.36,
+   "dur": 1.9,
+   "beatId": "scene_1_b004",
+   "kind": "mysterious",
+   "label": "Mysterious swell"
+  },
+  {
+   "type": "rumble",
+   "at": 20.946,
+   "gain": 0.52,
+   "dur": 2.8,
+   "beatId": "scene_1_b011",
+   "kind": "rumble",
+   "label": "Low rumble"
+  }
+ ],
+ "unsupported": [],
+ "diagnostics": []
+}

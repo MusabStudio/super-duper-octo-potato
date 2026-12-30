@@ -1,0 +1,855 @@
+{
+ "version": "4.0",
+ "project": {
+  "title": "The Kingdom Without a Sun",
+  "duration": null,
+  "style": "anime",
+  "fps": 24,
+  "aspectRatio": "9:16",
+  "tag": "EPISODE 1 - THE KINGDOM WITHOUT A SUN",
+  "source": "The Kingdom Without a Sun",
+  "format": "markdown",
+  "id": "story-sunless-kingdom",
+  "tts": "kokoro",
+  "voice": "am_michael",
+  "voiceSpeed": 1.04,
+  "lang": "en-us",
+  "options": {
+   "tail": 3.6,
+   "endHold": 2.2
+  }
+ },
+ "cast": [
+  {
+   "id": "tarin",
+   "name": "Tarin",
+   "description": "a young wanderer with a sand-colored coat, a warm scarf and a travel cloak (preset: traveler, voice: am_puck)",
+   "archetype": null,
+   "preset": null,
+   "voice": null,
+   "defaultExpression": null,
+   "personality": null,
+   "appearance": {},
+   "implicit": false
+  },
+  {
+   "id": "the-blind-king",
+   "name": "The Blind King",
+   "description": "an old blind king with a gold crown, a long white beard and a blindfold (preset: king, voice: am_adam)",
+   "archetype": null,
+   "preset": null,
+   "voice": null,
+   "defaultExpression": null,
+   "personality": null,
+   "appearance": {},
+   "implicit": false
+  },
+  {
+   "id": "the-keeper",
+   "name": "The Keeper",
+   "description": "a silent keeper with a lantern and a dark green coat (preset: keeper, voice: am_onyx)",
+   "archetype": null,
+   "preset": null,
+   "voice": null,
+   "defaultExpression": null,
+   "personality": null,
+   "appearance": {},
+   "implicit": false
+  },
+  {
+   "id": "the-sun-warden",
+   "name": "The Sun Warden",
+   "description": "a colossal ancient guardian with obsidian skin, golden horns and burning amber eyes (preset: warden, voice: am_fenrir)",
+   "archetype": null,
+   "preset": null,
+   "voice": null,
+   "defaultExpression": null,
+   "personality": null,
+   "appearance": {},
+   "implicit": false
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "sunless_kingdom",
+   "time": null,
+   "features": [
+    "houses",
+    "banners",
+    "braziers",
+    "mist",
+    "fog",
+    "citadel_gate",
+    "sun_monument"
+   ],
+   "atmosphere": [
+    "fog",
+    "mist"
+   ],
+   "lighting": {
+    "mood": "eerie",
+    "primaryColor": "#6f9cff"
+   },
+   "props": [],
+   "sourceText": "a dark kingdom square where the sun vanished a hundred years ago, with a great gate, a broken sundial, old houses, faded banners, braziers, fog and mist. Cold blue moonlight, eerie and melancholic."
+  },
+  {
+   "id": "env_2",
+   "type": "throne_hall",
+   "time": "night",
+   "features": [
+    "window",
+    "banners",
+    "pillars",
+    "tall_windows",
+    "throne",
+    "dust"
+   ],
+   "atmosphere": [
+    "dust"
+   ],
+   "lighting": {
+    "mood": "ominous",
+    "primaryColor": "#6f9cff"
+   },
+   "props": [],
+   "sourceText": "the old throne hall of the palace at night, with tall windows, stone pillars, a stone throne, faded banners and dust in the air. Cold moonlight through the windows, quiet and ominous."
+  },
+  {
+   "id": "env_3",
+   "type": "underground_chamber",
+   "time": "night",
+   "features": [
+    "crystals",
+    "stalactites",
+    "artificial_sun",
+    "mist",
+    "stone_stairs"
+   ],
+   "atmosphere": [
+    "mist"
+   ],
+   "lighting": {
+    "mood": "ominous",
+    "primaryColor": "#ffb070"
+   },
+   "props": [],
+   "sourceText": "an underground chamber beneath the palace at night, with glowing crystals, stalactites, a stone stair, mist and a giant golden artificial sun on a stone pedestal. Ominous, golden light against cold blue."
+  }
+ ],
+ "props": [],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "The Sunless Kingdom",
+   "environmentId": "env_1",
+   "characters": [
+    "tarin",
+    "the-keeper"
+   ],
+   "events": [
+    {
+     "type": "voiceover",
+     "text": "A hundred years ago, the sun vanished from this kingdom.",
+     "speakerRef": "Narrator",
+     "sourceText": "Narrator: \"A hundred years ago, the sun vanished from this kingdom.\"",
+     "id": "ev_1_001",
+     "order": 1
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "ENTER",
+     "targetRef": "the kingdom square",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Tarin enters the kingdom square.",
+     "id": "ev_1_002",
+     "order": 2
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "WALK",
+     "targetRef": "forward",
+     "targetType": "direction",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false,
+      "direction": "forward"
+     },
+     "sourceText": "Tarin walks forward.",
+     "id": "ev_1_003",
+     "order": 3
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "LOOK_UP",
+     "targetRef": null,
+     "targetType": "none",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Tarin looks up at the dark sky.",
+     "id": "ev_1_004",
+     "order": 4
+    },
+    {
+     "type": "sound",
+     "soundKind": "bell",
+     "listenerId": null,
+     "origin": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "A distant bell tolls across the silent kingdom.",
+     "id": "ev_1_005",
+     "order": 5
+    },
+    {
+     "type": "presence",
+     "actorId": "the-keeper",
+     "targetRef": "gate",
+     "at": false,
+     "anchorOnly": true,
+     "hidden": true,
+     "sourceText": "The Keeper waits in the shadows at the gate.",
+     "id": "ev_1_006",
+     "order": 6
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "LOOK_AT",
+     "targetRef": "the great gate",
+     "targetType": "prop",
+     "targetId": null,
+     "targetProp": "gate",
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Tarin looks toward the great gate.",
+     "id": "ev_1_007",
+     "order": 7
+    },
+    {
+     "type": "action",
+     "actorId": "the-keeper",
+     "action": "DRAMATIC_ENTRANCE",
+     "targetRef": "the shadows",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The Keeper emerges from the shadows.",
+     "id": "ev_1_008",
+     "order": 8
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "APPROACH",
+     "targetRef": "the Keeper",
+     "targetType": "character",
+     "targetId": "the-keeper",
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Tarin approaches the Keeper.",
+     "id": "ev_1_009",
+     "order": 9
+    },
+    {
+     "type": "dialogue",
+     "actorId": "tarin",
+     "speakerRef": "Tarin",
+     "text": "Who are you?",
+     "sourceText": "Tarin: \"Who are you?\"",
+     "id": "ev_1_010",
+     "order": 10
+    },
+    {
+     "type": "dialogue",
+     "actorId": "the-keeper",
+     "speakerRef": "the Keeper",
+     "text": "Go back, outsider. The sun is gone.",
+     "sourceText": "The Keeper: \"Go back, outsider. The sun is gone.\"",
+     "id": "ev_1_011",
+     "order": 11
+    },
+    {
+     "type": "dialogue",
+     "actorId": "tarin",
+     "speakerRef": "Tarin",
+     "text": "Gone where?",
+     "sourceText": "Tarin: \"Gone where?\"",
+     "id": "ev_1_012",
+     "order": 12
+    },
+    {
+     "type": "dialogue",
+     "actorId": "the-keeper",
+     "speakerRef": "the Keeper",
+     "text": "Ask the blind king. He remembers the light.",
+     "sourceText": "The Keeper: \"Ask the blind king. He remembers the light.\"",
+     "id": "ev_1_013",
+     "order": 13
+    },
+    {
+     "type": "dialogue",
+     "actorId": "tarin",
+     "speakerRef": "Tarin",
+     "text": "Then I will find him.",
+     "sourceText": "Tarin: \"Then I will find him.\"",
+     "id": "ev_1_014",
+     "order": 14
+    },
+    {
+     "type": "action",
+     "actorId": "the-keeper",
+     "action": "RETREAT",
+     "targetRef": null,
+     "targetType": "none",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The Keeper backs away.",
+     "id": "ev_1_015",
+     "order": 15
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "TURN",
+     "targetRef": "the gate",
+     "targetType": "prop",
+     "targetId": null,
+     "targetProp": "gate",
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Tarin turns toward the gate.",
+     "id": "ev_1_016",
+     "order": 16
+    }
+   ],
+   "dialogue": [
+    "ev_1_010",
+    "ev_1_011",
+    "ev_1_012",
+    "ev_1_013",
+    "ev_1_014"
+   ],
+   "cameraRequirements": [],
+   "lighting": {
+    "mood": "eerie",
+    "primaryColor": "#6f9cff"
+   },
+   "transitions": {
+    "in": {
+     "type": "fade",
+     "duration": 0.5
+    },
+    "out": {
+     "type": "fade",
+     "duration": 0.8
+    }
+   },
+   "source": {
+    "settingText": "a dark kingdom square where the sun vanished a hundred years ago, with a great gate, a broken sundial, old houses, faded banners, braziers, fog and mist. Cold blue moonlight, eerie and melancholic."
+   }
+  },
+  {
+   "id": "scene_2",
+   "title": "The Blind King",
+   "environmentId": "env_2",
+   "characters": [
+    "the-blind-king",
+    "the-keeper",
+    "tarin"
+   ],
+   "events": [
+    {
+     "type": "presence",
+     "actorId": "the-blind-king",
+     "targetRef": "throne in the old hall",
+     "at": true,
+     "anchorOnly": false,
+     "hidden": false,
+     "sourceText": "The Blind King sits on the throne in the old hall.",
+     "id": "ev_2_001",
+     "order": 1
+    },
+    {
+     "type": "action",
+     "actorId": "the-blind-king",
+     "action": "SIT",
+     "targetRef": null,
+     "targetType": "none",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The Blind King sits.",
+     "id": "ev_2_002",
+     "order": 2
+    },
+    {
+     "type": "presence",
+     "actorId": "the-keeper",
+     "targetRef": "a pillar",
+     "at": false,
+     "anchorOnly": true,
+     "hidden": true,
+     "sourceText": "The Keeper waits in the shadows by a pillar.",
+     "id": "ev_2_003",
+     "order": 3
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "ENTER",
+     "targetRef": "the hall",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Tarin enters the hall.",
+     "id": "ev_2_004",
+     "order": 4
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "APPROACH",
+     "targetRef": "the Blind King",
+     "targetType": "character",
+     "targetId": "the-blind-king",
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Tarin approaches the Blind King.",
+     "id": "ev_2_005",
+     "order": 5
+    },
+    {
+     "type": "dialogue",
+     "actorId": "the-blind-king",
+     "speakerRef": "the Blind King",
+     "text": "You walk like someone who still remembers the sun.",
+     "sourceText": "The Blind King: \"You walk like someone who still remembers the sun.\"",
+     "id": "ev_2_006",
+     "order": 6
+    },
+    {
+     "type": "dialogue",
+     "actorId": "tarin",
+     "speakerRef": "Tarin",
+     "text": "Why is your kingdom dark?",
+     "sourceText": "Tarin: \"Why is your kingdom dark?\"",
+     "id": "ev_2_007",
+     "order": 7
+    },
+    {
+     "type": "dialogue",
+     "actorId": "the-blind-king",
+     "speakerRef": "the Blind King",
+     "text": "A hundred years ago, the sun fell beneath this palace.",
+     "sourceText": "The Blind King: \"A hundred years ago, the sun fell beneath this palace.\"",
+     "id": "ev_2_008",
+     "order": 8
+    },
+    {
+     "type": "dialogue",
+     "actorId": "the-blind-king",
+     "speakerRef": "the Blind King",
+     "text": "My people swore an oath never to speak of it.",
+     "sourceText": "The Blind King: \"My people swore an oath never to speak of it.\"",
+     "id": "ev_2_009",
+     "order": 9
+    },
+    {
+     "type": "dialogue",
+     "actorId": "tarin",
+     "speakerRef": "Tarin",
+     "text": "What are they hiding?",
+     "sourceText": "Tarin: \"What are they hiding?\"",
+     "id": "ev_2_010",
+     "order": 10
+    },
+    {
+     "type": "dialogue",
+     "actorId": "the-blind-king",
+     "speakerRef": "the Blind King",
+     "text": "Ask the Keeper. He guards the stair below.",
+     "sourceText": "The Blind King: \"Ask the Keeper. He guards the stair below.\"",
+     "id": "ev_2_011",
+     "order": 11
+    },
+    {
+     "type": "action",
+     "actorId": "the-keeper",
+     "action": "DRAMATIC_ENTRANCE",
+     "targetRef": "behind the pillar",
+     "targetType": "prop",
+     "targetId": null,
+     "targetProp": "pillar",
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The Keeper emerges from behind the pillar.",
+     "id": "ev_2_012",
+     "order": 12
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "LOOK_AT",
+     "targetRef": "the Keeper",
+     "targetType": "character",
+     "targetId": "the-keeper",
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false,
+      "notice": true
+     },
+     "sourceText": "Tarin notices the Keeper.",
+     "id": "ev_2_013",
+     "order": 13
+    },
+    {
+     "type": "action",
+     "actorId": "the-keeper",
+     "action": "APPROACH",
+     "targetRef": "Tarin",
+     "targetType": "character",
+     "targetId": "tarin",
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The Keeper approaches Tarin.",
+     "id": "ev_2_014",
+     "order": 14
+    },
+    {
+     "type": "dialogue",
+     "actorId": "the-keeper",
+     "speakerRef": "the Keeper",
+     "text": "Traveller, the people swore silence.",
+     "sourceText": "The Keeper: \"Traveller, the people swore silence.\"",
+     "id": "ev_2_015",
+     "order": 15
+    },
+    {
+     "type": "dialogue",
+     "actorId": "the-blind-king",
+     "speakerRef": "the Blind King",
+     "text": "Let him pass. He carries the sun in his voice.",
+     "sourceText": "The Blind King: \"Let him pass. He carries the sun in his voice.\"",
+     "id": "ev_2_016",
+     "order": 16
+    },
+    {
+     "type": "dialogue",
+     "actorId": "the-blind-king",
+     "speakerRef": "the Blind King",
+     "text": "Behind my throne, the old stair opens. Take it.",
+     "sourceText": "The Blind King: \"Behind my throne, the old stair opens. Take it.\"",
+     "id": "ev_2_017",
+     "order": 17
+    },
+    {
+     "type": "dialogue",
+     "actorId": "tarin",
+     "speakerRef": "Tarin",
+     "text": "Then I will find what you hid.",
+     "sourceText": "Tarin: \"Then I will find what you hid.\"",
+     "id": "ev_2_018",
+     "order": 18
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "TURN",
+     "targetRef": "the entrance",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Tarin turns toward the entrance.",
+     "id": "ev_2_019",
+     "order": 19
+    }
+   ],
+   "dialogue": [
+    "ev_2_006",
+    "ev_2_007",
+    "ev_2_008",
+    "ev_2_009",
+    "ev_2_010",
+    "ev_2_011",
+    "ev_2_015",
+    "ev_2_016",
+    "ev_2_017",
+    "ev_2_018"
+   ],
+   "cameraRequirements": [],
+   "lighting": {
+    "mood": "ominous",
+    "primaryColor": "#6f9cff"
+   },
+   "transitions": {
+    "in": {
+     "type": "fade",
+     "duration": 0.5
+    },
+    "out": {
+     "type": "fade",
+     "duration": 0.8
+    }
+   },
+   "source": {
+    "settingText": "the old throne hall of the palace at night, with tall windows, stone pillars, a stone throne, faded banners and dust in the air. Cold moonlight through the windows, quiet and ominous."
+   }
+  },
+  {
+   "id": "scene_3",
+   "title": "The Chamber Below",
+   "environmentId": "env_3",
+   "characters": [
+    "tarin",
+    "the-sun-warden"
+   ],
+   "events": [
+    {
+     "type": "voiceover",
+     "text": "Below the palace, the old stair leads into the deep dark.",
+     "speakerRef": "Narrator",
+     "sourceText": "Narrator: \"Below the palace, the old stair leads into the deep dark.\"",
+     "id": "ev_3_001",
+     "order": 1
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "ENTER",
+     "targetRef": "the chamber",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Tarin enters the chamber.",
+     "id": "ev_3_002",
+     "order": 2
+    },
+    {
+     "type": "action",
+     "actorId": "tarin",
+     "action": "WALK",
+     "targetRef": "forward",
+     "targetType": "direction",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false,
+      "direction": "forward"
+     },
+     "sourceText": "Tarin walks forward.",
+     "id": "ev_3_003",
+     "order": 3
+    },
+    {
+     "type": "presence",
+     "actorId": "the-sun-warden",
+     "targetRef": "far end",
+     "at": false,
+     "anchorOnly": true,
+     "hidden": true,
+     "sourceText": "The Sun Warden lurks in the shadows at the far end.",
+     "id": "ev_3_004",
+     "order": 4
+    },
+    {
+     "type": "sound",
+     "soundKind": "rumble",
+     "listenerId": "tarin",
+     "origin": "through",
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Tarin hears a low rumble echo through the chamber.",
+     "id": "ev_3_005",
+     "order": 5
+    },
+    {
+     "type": "camera",
+     "directive": "reveal",
+     "subjectType": "character",
+     "subjectId": "the-sun-warden",
+     "propKind": null,
+     "anchorRef": null,
+     "subjectRef": "the Sun Warden.",
+     "modifiers": {
+      "pace": "slow",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The camera slowly reveals the Sun Warden.",
+     "id": "ev_3_006",
+     "order": 6
+    },
+    {
+     "type": "voiceover",
+     "text": "A colossal guardian stands before the artificial sun.",
+     "speakerRef": "Narrator",
+     "sourceText": "Narrator: \"A colossal guardian stands before the artificial sun.\"",
+     "id": "ev_3_007",
+     "order": 7
+    },
+    {
+     "type": "action",
+     "actorId": "the-sun-warden",
+     "action": "OPEN_EYES",
+     "targetRef": null,
+     "targetType": "none",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The Sun Warden opens its eyes.",
+     "id": "ev_3_008",
+     "order": 8
+    }
+   ],
+   "dialogue": [],
+   "cameraRequirements": [
+    "ev_3_006"
+   ],
+   "lighting": {
+    "mood": "ominous",
+    "primaryColor": "#ffb070"
+   },
+   "transitions": {
+    "in": {
+     "type": "fade",
+     "duration": 0.5
+    },
+    "out": {
+     "type": "fade",
+     "duration": 0.8
+    }
+   },
+   "source": {
+    "settingText": "an underground chamber beneath the palace at night, with glowing crystals, stalactites, a stone stair, mist and a giant golden artificial sun on a stone pedestal. Ominous, golden light against cold blue."
+   }
+  }
+ ],
+ "audio": {
+  "music": {
+   "style": "tense",
+   "gain": 0.24
+  }
+ },
+ "directorialStyle": {
+  "cameraRules": "context-sensitive",
+  "continuity": "180-degree",
+  "framing": "9:16 safe margins",
+  "pacing": "cinematic"
+ },
+ "diagnostics": {
+  "notes": [],
+  "ambiguities": [],
+  "unknown": [],
+  "unsupportedInterpretations": [],
+  "validation": {
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "suggestions": [],
+   "info": [],
+   "diagnostics": []
+  }
+ }
+}

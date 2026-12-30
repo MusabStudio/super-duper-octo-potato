@@ -52,10 +52,85 @@ node tools/render.mjs episodes/anime-demo/veyr-demo        # anime demo film (NV
 node tools/render.mjs episodes/anime-demo/veyr-demo --profile preview   # fast 0.5x draft
 ```
 
+## Project Zero 4.0 — story-to-animation director (NEW)
+
+PZ4.0 turns a **plain Markdown / text (or JSON) story** into a finished short with a generic, data-driven
+compiler — no story-specific director code, no cloud, no paid APIs:
+
+```powershell
+# episodes/<slug>/story.md  (+ optional story.json: id, music, options, tail)
+npm run story:validate -- episodes/story-temple          # IR validation + capability audit
+npm run story:plan     -- episodes/story-temple          # offline plan (no TTS)
+npm run story:compile  -- episodes/story-temple          # → story-ir.json, scene-plan.json, capabilities-report.json, timeline.json, audio/mix.wav
+npm run story:stills   -- episodes/story-temple --times 2,9,15.4,17.9,20.4 --scale 0.4   # contact sheet QA
+npm run story:render   -- episodes/story-temple          # → episodes/story-temple/out/story-temple.mp4 (1080×1920 @ 24, H.264/AAC)
+npm run story:report   -- episodes/story-temple          # measured report → out/report.md (bench, ffprobe, GPU probe)
+npm run story:preview  -- episodes/story-temple          # play compiled story in the browser with audio
+npm test                                                  # 50 Node tests: compiler (30) + AI authoring CLI (20)
+npm run test:determinism -- episodes/story-temple        # browser check: identical state at identical t in any order
+```
+
+- **Pipeline:** `story-interpreter → Story IR → validator → cast/env resolvers → scene planner → choreography → camera director → timeline compiler → film_voice.mjs (Kokoro + mix) → engine/story.html → render`. Pure modules live in `engine/director/**` (Node + browser, no `three` in the compiler).
+- **Actions:** 60-action vocabulary; unsupported ones (`PICK_UP, DROP, HOLD, PLACE, OPEN, CLOSE, TOUCH, INTERACT_WITH, EVADE, ENERGY_CHARGE, ENERGY_RELEASE, IMPACT_REACTION, FALL, RECOVERY`) are dropped by the planner **with a warning + reason + suggestion**, never faked.
+- **Environments (8):** `city_street`, `interior_room`, `forest_clearing`, `temple`, `underground_chamber` (+ opt-in `artificial_sun`, `stone_stairs`), `train_station`, `sunless_kingdom`, `throne_hall` — procedural sets with anchors, props, feature registry, day/dusk/night presets.
+- **Presets:** `veyr, kira, kael, elian, ren, traveler, king, keeper, stranger, creature, warden` (all via `CharacterBuilder`; accessories in `extras.js`: cape, scarf, pauldrons, horns, crown, beard, blindfold; Character Lab accepts all of them via `char=`).
+- **Multi-scene episodes & narrator VO:** several `## Scene` sections per story, one environment per scene (fade-to-black transitions), `Narrator: "..."` voice-over lines, `options.endHold` to hold the final close-up, OTS framing that lowers for seated speakers.
+- **Three shipped test stories** (same generic pipeline, 0 errors / 0 warnings / 0 unknown):
+  - `episodes/story-temple` — *The Abandoned Temple* (mystery/fantasy, 27.15 s, 652 frames, 20.5 MB, 60.4 s render)
+  - `episodes/story-last-message` — *The Last Message* (emotional drama, 10 TTS lines, 45.04 s, 1081 frames, 31.5 MB, 101.2 s render)
+  - `episodes/story-final-train` — *The Final Train* (suspense, 21.76 s, 523 frames, 14.7 MB, 58.5 s render)
+- **Episode 1 — *The Kingdom Without a Sun*** (`episodes/story-sunless-kingdom`, 3 scenes, 4 characters, 18 spoken lines incl. 3 narrator VO, 93.25 s, 2238 frames, 73.41 MB, 237.9 s render): Tarin the wanderer enters a kingdom without a sun → meets the blind old king and the Keeper who hides a secret → goes underground and finds the Sun Warden guarding an artificial sun; the episode ends as the Warden opens its eyes (eyes close-up held 2.2 s, fade, end card). Environments: `sunless_kingdom` → `throne_hall` → `underground_chamber` (+ `artificial_sun`, `stone_stairs`); presets: `traveler`, `king`, `keeper`, `warden`. 0 errors / 0 warnings / 0 unknown / 0 unsupported; determinism PASS.
+  All three pass the browser determinism check (5 sampling orders of `0,5,10,3,8,1`). Architecture, module map, benchmarks and honest limits: **`docs/PROJECT_ZERO_4_ARCHITECTURE.md`**.
+- **Honest limits:** segmented rig without hand IK/fingers/foot IK; performance `personality` is stored but not yet applied as timing/camera profiles; one generic reveal family; Kokoro word timings inside a line are interpolated from the real line duration.
+
+## AI authoring CLI — prompt to episode (`npm run pz`)
+
+Write an idea in plain language; a chat model you configure (a **local** server — Ollama, LM Studio,
+llama.cpp — or **any custom OpenAI-compatible API**: base URL + API key + model id) drafts the story
+script, the CLI validates it with the real compiler and asks the model to repair lines it could not
+understand, then compiles it with the local engine and optionally renders stills / the MP4. Only the
+story text comes from the model — TTS, music, SFX, animation and rendering stay 100% local.
+
+```powershell
+npm run pz                                                # interactive studio: create / providers & settings / episodes
+npm run pz -- provider add --type local --preset ollama --id ollama --model qwen2.5:7b --default
+npm run pz -- provider add --type custom --id my-api --base-url https://api.example.com/v1 --model <model-id> --api-key <key>
+npm run pz -- provider models / test / list [--json] / set <id> --model <id> / default <id> / remove <id>
+npm run pz -- settings [show|path] | settings set music soft
+npm run pz -- "A lighthouse keeper hears a knock from below the sea."
+npm run pz -- create --prompt "..." --scenes 2 --seconds 50 --style "suspense" --music tense --stills --render
+```
+
+- **Settings:** `config/providers.json` (git-ignored; override with `--config` or `PZ_CONFIG`), template in
+  `config/providers.example.json`. Providers: `type: local|custom`, `baseUrl`, `model`, `apiKey` or
+  `apiKeyEnv` (env var wins), `flavor: openai|ollama|auto`, `headers`, `temperature`, `maxTokens`, `timeoutMs`.
+  Presets: `ollama`, `lmstudio`, `llamacpp`, `opencode-go` (OpenCode Go `https://opencode.ai/inference/go/v1`;
+  sends a per-conversation `x-opencode-session` header + `project-zero-ai` User-Agent automatically), `custom`.
+  Extra headers: `--header "Name: Value"` (repeatable) / `--headers '{"Name":"Value"}'`; `Authorization`
+  and `Content-Type` stay CLI-managed. Keys are never printed (masked in lists, `apiKeySet` in JSON); a
+  key-like string typed as a label is replaced by the default label. Defaults: music, scenes, seconds,
+  stills, render, attempts.
+- **Flow:** prompt → system prompt built from the live registries (environments, presets, voices, action
+  grammar, example) → chat model → extract Markdown → preflight through `interpretStory → validator →
+  cast/env resolvers → planner` → repair passes (max 2 by default, `--no-repair` to skip) → write
+  `episodes/<slug>/{story.md, story.json, generation.json}` → `story:compile` → optional stills → optional MP4.
+- **Flags:** `--episode`, `--title`, `--tag`, `--music`, `--tail`, `--end-hold`, `--cast-hints`,
+  `--setting-hints`, `--ending`, `--avoid`, `--attempts`, `--temperature`, `--max-tokens`, `--provider`,
+  `--model`, `--base-url`, `--api-key`, `--prompt-file`, `--stills`, `--render`, `--no-compile`, `--force`,
+  `--yes`, `--out-dir`.
+- **Files:** `tools/pz.mjs`; `engine/director/authoring/{providers,prompt,draft}.js`; `tests/authoring-cli.test.mjs`
+  (20 tests incl. mock local HTTP servers, OpenCode Go session headers, header/label secret hygiene and a
+  full `create --compile` run). Verified against the real OpenCode Go endpoint (`deepseek-v4.1-flash`).
+  Full guide with
+  troubleshooting: **`docs/PROJECT_ZERO_AI_CLI.md`**.
+
 ## What's in the box
 
 | Path | What it does |
 |---|---|
+| `tools/pz.mjs` | AI authoring CLI: interactive studio, prompt → story, provider/settings management, compile/stills/render |
+| `engine/director/authoring/*` | provider settings + request building (OpenAI-compatible & native Ollama), prompt builder, Markdown extraction, draft preflight/repair problems |
+| `config/providers.example.json` | provider settings template (copy to `config/providers.json` or use `npm run pz` → Providers & settings) |
 | `engine/index.html`, `engine/main.js` | WebGL stage + deterministic `window.__seek(t)`; post chain: MSAA half-float target → UnrealBloom → sRGB output |
 | `engine/scene/world.js` | Procedural **town** set from code: textured brick/plaster houses, town hall + clock tower, shops, road, fence, lamps with glow sprites + point lights, clouds, hills, particles in `day` / `dusk` / `night`; builds geometry then **merges static meshes** into a few draw calls |
 | `engine/scene/foliage.js` | **Fractal trees** (recursive branching, merged geometry), bush/fern card clumps, alpha-masked leaf material with vertex-shader **wind sway** |

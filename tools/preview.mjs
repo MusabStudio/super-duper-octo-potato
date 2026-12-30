@@ -11,6 +11,7 @@ let page = 'engine/index.html';
 try {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, ep, 'episode.json'), 'utf8').replace(/^\uFEFF/, ''));
   if (m.mode === 'cinematic') page = 'engine/cinematic.html';
+  else if (m.mode === 'story') page = 'engine/story.html';
 } catch { /* ignore */ }
 const server = await startServer();
 const url = `${server.url}/${page}?ep=${encodeURIComponent(ep)}&play=1`;

@@ -144,6 +144,87 @@ with `story.md`, `episode.json`, `timeline.json`, `audio/`, `out/`.
 - Veyr's face: emotions `calm` (flat mouth + lowered brows) and `alert` (raised brows, larger eyes) plus `lookUp` (eyes shifted up) in `engine/scene/textures.js`; rig features in `characters.js` (`coat`, `gloves`, `pocketWatch`, `ring`, `boots`, `hairStreak`, `eyeColor`, poses `lookup`, `watch`).
 - `cityfilm.js` gotchas (learned the hard way): the clock block is 4 piers around a hole with a black chamber (no occluder disc in front of the swinging doors); keep water above the ground and don't lay sidewalk slabs across the street; `addBox(parent,w,h,d,colorOrMaterial,...)` accepts a Material; rain is frozen via `uTime = min(t, cues.freeze)`; lights-out uses the `L(t)` flicker schedule.
 
+## Project Zero 4.0 — story-to-animation director
+
+Markdown/plain-text/JSON story → compiled short. Compiler modules are pure ESM in `engine/director/**`
+(no `three` imports outside `runtime/`); the runtime is `engine/story.html` + `engine/story.js`, selected
+when `episode.json` has `"mode": "story"` (old engine/cinematic/anime paths untouched).
+
+- **Commands:** `npm run story:compile -- <dir>` (interpret → resolve → plan → Kokoro/mix → fixed-point
+  recompile → writes `story-ir.json`, `scene-plan.json`, `capabilities-report.json`, `episode.json`,
+  `timeline.json`, `timeline/story-timeline.json`, `characters/cast.json`, `audio/mix.wav`),
+  `story:plan`, `story:validate`, `story:preview`, `story:render -- <dir> [-- --bench N]` (delegates to
+  `tools/render.mjs`; `--bench` writes `out/bench.json`, full render records timing there too),
+  `story:stills`, `story:report` (→ `out/report.md`: counts, ffprobe, bench, GPU probe), `npm test`
+  (30 compiler tests in `tests/story-director.test.mjs` + 20 authoring/CLI tests in
+  `tests/authoring-cli.test.mjs`), `npm run test:determinism -- <dir>`
+  (`tools/determinism.mjs` → `out/determinism.json`).
+- **AI authoring CLI (`tools/pz.mjs`, `engine/director/authoring/*`, `npm run pz`):** prompt → chat model
+  → `story.md` → preflight (real interpreter/validator/planner) → repair passes → `story:compile` →
+  optional stills/render. Commands: `npm run pz` (interactive studio: create / providers & settings /
+  compile-render existing episodes), `npm run pz -- "idea ..."` or `create --prompt "..." [--scenes 2]
+  [--seconds 50] [--style ...] [--title ...] [--episode slug] [--music ...] [--tail 3.4] [--end-hold 2]
+  [--stills] [--render] [--no-compile] [--no-repair] [--attempts 2] [--provider id] [--model id]
+  [--base-url url] [--api-key key] [--out-dir dir] [--force] [--yes]`, `provider list [--json] | add
+  [--type local|custom --preset ollama|lmstudio|llamacpp|opencode-go|custom --id --base-url --model --api-key
+  --api-key-env --flavor auto|openai|ollama --header "Name: Value" --headers '{"Name":"Value"}' --default] |
+  set <id> ... | default <id> | remove <id> |
+  test [id] | models [id] | show <id>`, `settings [show|path|set <key> <value>]`.
+  Providers live in `config/providers.json` (git-ignored; `--config` or `PZ_CONFIG`; template
+  `config/providers.example.json`): `type: local` (Ollama `http://127.0.0.1:11434/v1`, LM Studio
+  `http://127.0.0.1:1234/v1`, llama.cpp `http://127.0.0.1:8080/v1`) or `type: custom` (any
+  OpenAI-compatible API: `baseUrl`, `model`, `apiKey` or `apiKeyEnv` which wins, `headers`). `flavor: openai`
+  posts to `<base>/chat/completions`, `flavor: ollama` to `<base>/api/chat`; `auto` picks ollama only for
+  `:11434` URLs without `/v1`. Every request sends `User-Agent: project-zero-ai/0.2.0`; OpenCode Go URLs
+  (`https://opencode.ai/inference/go/v1`, preset `opencode-go`, host path `/inference/go`) additionally get
+  `x-opencode-session: pz-story-<uuid>` — one stable id per generation conversation (shared by the draft
+  and repair passes), fresh per `provider test` — without it that endpoint answers HTTP 400
+  "missing x-opencode-session". Custom `headers` are merged after the defaults; Authorization,
+  Content-Type, Content-Length, Host, Connection, Accept-Encoding, Transfer-Encoding are reserved. Secret
+  hygiene: keys are never printed (masked in lists, `apiKeySet` in `--json` / `generation.json`), sensitive
+  header names (`key|token|secret|auth|cookie|session`) are masked in `show`/`--json`, and a key-like
+  string typed as `--label`/Label is replaced by the default label (`looksLikeSecret`). Defaults: music, scenes, seconds, stills, render, attempts (2 repair passes).
+  Generated files: `episodes/<slug>/{story.md, story.json, generation.json}` (generation.json has provider
+  info, per-pass timing/usage/problem counts — no keys). The model only writes the script text; rendering
+  stays local. Docs: `docs/PROJECT_ZERO_AI_CLI.md`. Tests: `tests/authoring-cli.test.mjs` (pure config &
+  request building, mock local HTTP servers incl. errors/timeouts, CLI provider/settings, create with
+  repair loop, `--no-repair`, overwrite protection, secret-leak checks, full `create --compile`).
+- **Episode layout:** `episodes/<slug>/{story.md, story.json?, story-ir.json, scene-plan.json,
+  capabilities-report.json, episode.json, timeline.json, timeline/, characters/, audio/, out/}`.
+- **Story.md format:** `# Title`, `Cast:` bullets (`- Name: description (preset: x, voice: y)`),
+  `## Scene`, `Setting: ...`, `- beat` bullets (narration sentences, `Name: "line"` dialogue, camera
+  directives, sounds, props). Unparsed sentences become `unknown` events + validator warnings.
+- **Action registry** `engine/director/actions/registry.js`: 60 actions; unsupported (dropped with
+  warning + reason + suggestion, never faked): PICK_UP, DROP, HOLD, PLACE, OPEN, CLOSE, TOUCH,
+  INTERACT_WITH, EVADE, ENERGY_CHARGE, ENERGY_RELEASE, IMPACT_REACTION, FALL, RECOVERY.
+- **Environments** (`environments/registry.js`, built in `runtime/environments.js`): temple,
+  interior_room, train_station, city_street, forest_clearing, underground_chamber. Presets in
+  `engine/anime/character/presets/characters.js`: veyr, kira, kael, elian, ren, traveler, king, keeper,
+  stranger, creature, warden; accessories in `extras.js`: cape, scarf, pauldrons, horns, crown, beard,
+  blindfold (Character Lab `char=` accepts all; inline `preset: x` in a markdown cast bullet is explicit).
+  `sunless_kingdom` (kingdom square) and `throne_hall` (royal hall) envs; `underground_chamber` also
+  builds `artificial_sun` / `stone_stairs` when the setting text asks for them. VFX registry 12 presets
+  (`runtime/vfx.js`; shockwave etc. marked approximation). SFX in `tools/audio_mix.py`: horn, train_horn,
+  steps, roar, whisper, whoosh, rumble. `Narrator: "..."` markdown lines become voiceover beats. Planner
+  option `endHold` holds the final frame before fade/end card. Multi-scene fade-ins start where the
+  previous scene's fade-out ends (runtime keeps black in between). OTS lowers for seated speakers
+  (pose root drop) — keep throne backrests low so the reverse OTS camera is not blocked.
+- **Gotchas learned:** toon skin blows out when a point light sits within ~1 m of a character at
+  intensity ≥ 5 — keep env lights far/high (temple door light y 5.8, room window 1.4 / lamp 0.95, station
+  canopy 6.5/6). Hidden actors must still be fully sampled in `story.js` (only `group.visible=false`) or
+  they keep stale transforms and break determinism. Inactive VFX must still resolve position; captions
+  must apply full state to every chunk/span each call. OTS cameras: perpendicular offset always on the
+  stage-front side of the actor axis (sideSign only changes offset magnitude). `renderer.info` read after
+  `composer.render()` only counts the OutputPass quad — use `window.__sceneStats(t)` for real scene draw
+  calls. Kokoro has no word timestamps: line duration is real, word highlight times are interpolated
+  (`stats.voiceWordTimingsEstimated`). Test stories: `episodes/story-temple`, `story-last-message`,
+  `story-final-train`; multi-scene Episode 1: `episodes/story-sunless-kingdom` (3 scenes, 93.25 s, ends on
+  OPEN_EYES + 2.2 s `endHold`). Docs: `docs/PROJECT_ZERO_4_ARCHITECTURE.md`.
+- **Honest partials:** `personality` parsed/stored but not yet applied as timing/camera profiles; one
+  generic reveal family; no hand/object IK; multi-scene stories cut between sets with a fade (no walk
+  across sets); all sets of an episode are built up front; two-shots look along the stage-front axis so
+  speakers read best when offset laterally.
+
 ## Engine files (edit carefully; keep deterministic)
 - `engine/main.js` — loading, staging, per-frame state, `window.__seek`, preview mode, post chain (MSAA HDR target → UnrealBloomPass → OutputPass), URL tuning params (`msaa`, `bloom=0`, `shadows=0`, `shadowtype=pcfs`).
 - `engine/scene/characters.js` — R6 rig + `POSES` library (degrees).

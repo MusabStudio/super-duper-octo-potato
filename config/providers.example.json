@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "defaultProvider": "ollama",
+  "providers": {
+    "ollama": {
+      "type": "local",
+      "flavor": "openai",
+      "label": "Ollama (local)",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "model": "qwen2.5:7b",
+      "apiKey": "",
+      "apiKeyEnv": "",
+      "headers": {},
+      "temperature": 0.8,
+      "maxTokens": 2600,
+      "timeoutMs": 180000
+    },
+    "lmstudio": {
+      "type": "local",
+      "flavor": "openai",
+      "label": "LM Studio (local)",
+      "baseUrl": "http://127.0.0.1:1234/v1",
+      "model": "local-model",
+      "apiKey": "",
+      "apiKeyEnv": "",
+      "headers": {},
+      "temperature": 0.8,
+      "maxTokens": 2600,
+      "timeoutMs": 180000
+    },
+    "llamacpp": {
+      "type": "local",
+      "flavor": "openai",
+      "label": "llama.cpp server (local)",
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "model": "local-model",
+      "apiKey": "",
+      "apiKeyEnv": "",
+      "headers": {},
+      "temperature": 0.8,
+      "maxTokens": 2600,
+      "timeoutMs": 180000
+    },
+    "opencode-go": {
+      "type": "custom",
+      "flavor": "openai",
+      "label": "OpenCode Go",
+      "baseUrl": "https://opencode.ai/inference/go/v1",
+      "model": "deepseek-v4.1-flash",
+      "apiKey": "",
+      "apiKeyEnv": "OPENCODE_API_KEY",
+      "headers": {},
+      "temperature": 0.8,
+      "maxTokens": 4000,
+      "timeoutMs": 180000
+    },
+    "custom-api": {
+      "type": "custom",
+      "flavor": "openai",
+      "label": "My OpenAI-compatible API",
+      "baseUrl": "https://api.example.com/v1",
+      "model": "my-model-id",
+      "apiKey": "",
+      "apiKeyEnv": "MY_API_KEY",
+      "headers": { "X-Custom-Header": "value" },
+      "temperature": 0.8,
+      "maxTokens": 2600,
+      "timeoutMs": 180000
+    }
+  },
+  "defaults": {
+    "episodesDir": "episodes",
+    "music": "tense",
+    "scenes": 2,
+    "seconds": 50,
+    "stills": false,
+    "render": false,
+    "attempts": 2
+  }
+}

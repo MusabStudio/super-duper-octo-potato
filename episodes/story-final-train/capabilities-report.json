@@ -1,0 +1,350 @@
+{
+ "version": "4.0",
+ "kind": "capabilities-report",
+ "story": "The Final Train",
+ "storyDir": "episodes/story-final-train",
+ "generatedBy": "tools/story.mjs",
+ "characters": [
+  {
+   "id": "ren",
+   "name": "Ren",
+   "presetId": "ren",
+   "generated": false,
+   "voice": "am_puck",
+   "personality": "anxious",
+   "defaultExpression": "alert",
+   "scale": 1,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "notSupportedByRig": [
+    "handTarget",
+    "objectInteraction",
+    "fingerBones",
+    "skinnedMesh",
+    "footIK"
+   ]
+  },
+  {
+   "id": "the-stranger",
+   "name": "The Stranger",
+   "presetId": "stranger",
+   "generated": false,
+   "voice": "am_onyx",
+   "personality": "menacing",
+   "defaultExpression": "serious",
+   "scale": 1.12,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "notSupportedByRig": [
+    "handTarget",
+    "objectInteraction",
+    "fingerBones",
+    "skinnedMesh",
+    "footIK"
+   ]
+  }
+ ],
+ "rigCapabilities": [
+  "idle",
+  "walk",
+  "run",
+  "watch",
+  "lookup",
+  "alert",
+  "rootMovement",
+  "orientation",
+  "look",
+  "expression",
+  "blink",
+  "gaze",
+  "lipsync",
+  "secondaryMotion",
+  "eyeGlow",
+  "groundPlacement",
+  "positionTarget",
+  "facingTarget"
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "train_station",
+   "label": "Deserted Train Platform",
+   "time": "night",
+   "guessedType": false,
+   "features": [
+    "tracks",
+    "platform",
+    "canopy",
+    "bench",
+    "station_sign",
+    "lamps",
+    "fog",
+    "mist",
+    "lamp"
+   ],
+   "atmosphere": [
+    "fog",
+    "mist"
+   ],
+   "supportedFeatures": [
+    "tracks",
+    "platform",
+    "canopy",
+    "bench",
+    "station_sign",
+    "lamps",
+    "fog",
+    "mist",
+    "dust",
+    "rain",
+    "moon",
+    "stars",
+    "clock_tower"
+   ],
+   "timePresets": [
+    "day",
+    "dusk",
+    "night"
+   ]
+  }
+ ],
+ "actionsUsed": [
+  {
+   "action": "RUN",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_001"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Run toward a target at stride-matched run speed."
+  },
+  {
+   "action": "STOP",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_003"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Decelerate to a stop at the current position (no extra movement)."
+  },
+  {
+   "action": "LOOK_AT",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_006"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Turn head/gaze (and body if behind) toward a character, prop or anchor."
+  },
+  {
+   "action": "RETREAT",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_009"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Step back away from the target/direction."
+  }
+ ],
+ "actionRegistry": {
+  "supported": [
+   "ENTER",
+   "EXIT",
+   "WALK",
+   "RUN",
+   "APPROACH",
+   "RETREAT",
+   "STOP",
+   "TURN",
+   "FOLLOW",
+   "MOVE_TO",
+   "LOOK_AT",
+   "LOOK_AWAY",
+   "STAND",
+   "SIT",
+   "CROUCH",
+   "KNEEL",
+   "JUMP",
+   "LAND",
+   "LEAN",
+   "POINT",
+   "REACH",
+   "WAVE",
+   "RAISE_HAND",
+   "LOWER_HAND",
+   "OPEN_EYES",
+   "APPROACH_OBJECT",
+   "SURPRISE",
+   "FEAR",
+   "ANGER",
+   "CONFUSION",
+   "SADNESS",
+   "RELIEF",
+   "DETERMINATION",
+   "CURIOSITY",
+   "SUSPICION",
+   "DRAMATIC_ENTRANCE",
+   "SLOW_TURN",
+   "SLOW_WALK",
+   "FREEZE_IN_PLACE",
+   "LOOK_UP",
+   "LOOK_BEHIND",
+   "REVEAL",
+   "APPROACH_CAMERA",
+   "BLOCK",
+   "DASH",
+   "DODGE"
+  ],
+  "unsupported": [
+   "PICK_UP",
+   "DROP",
+   "HOLD",
+   "PLACE",
+   "OPEN",
+   "CLOSE",
+   "TOUCH",
+   "INTERACT_WITH",
+   "EVADE",
+   "ENERGY_CHARGE",
+   "ENERGY_RELEASE",
+   "IMPACT_REACTION",
+   "FALL",
+   "RECOVERY"
+  ]
+ },
+ "unsupportedInPlan": [],
+ "vfxPresets": [
+  {
+   "name": "mist",
+   "label": "Mist",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "dust",
+   "label": "Dust",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "rain",
+   "label": "Rain",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "sparks",
+   "label": "Sparks",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "glow",
+   "label": "Glow",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "energyAura",
+   "label": "Energy Aura",
+   "approximation": true,
+   "note": null
+  },
+  {
+   "name": "lightBurst",
+   "label": "Light Burst",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "groundRipple",
+   "label": "Ground Ripple",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "magicCircle",
+   "label": "Magic Circle",
+   "approximation": true,
+   "note": null
+  },
+  {
+   "name": "crack",
+   "label": "Environmental Crack",
+   "approximation": true,
+   "note": null
+  },
+  {
+   "name": "shockwave",
+   "label": "Shockwave",
+   "approximation": true,
+   "note": "Stylised ring + sphere pulse, not a physical simulation."
+  },
+  {
+   "name": "screenFlash",
+   "label": "Screen Flash",
+   "approximation": false,
+   "note": null
+  }
+ ],
+ "limitations": [
+  "Segmented rigid character rig: no hand-target IK, no finger bones, no skinned mesh, no foot IK.",
+  "Object interactions (PICK_UP, DROP, HOLD, PLACE, OPEN, CLOSE, TOUCH, INTERACT_WITH, EVADE, ENERGY_CHARGE, ENERGY_RELEASE, IMPACT_REACTION, FALL, RECOVERY) are reported as unsupported and never executed.",
+  "Shockwave, magicCircle, energyAura and crack VFX are stylised approximations.",
+  "The markdown story interpreter is rule-based (pattern grammar), not a language model; unmatched sentences are reported as unknown events.",
+  "Kokoro TTS provides line durations only; word timings inside each line are estimated proportionally unless the edge engine is used.",
+  "Videos are 1080x1920 at the project fps; all rendering is local (Three.js in headless Chromium + ffmpeg)."
+ ]
+}

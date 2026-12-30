@@ -1,0 +1,8 @@
+{
+  "id": "story-final-train",
+  "title": "The Final Train",
+  "tag": "TEST C - THE FINAL TRAIN",
+  "fps": 24,
+  "music": { "style": "tense", "gain": 0.26 },
+  "options": { "tail": 3.6 }
+}

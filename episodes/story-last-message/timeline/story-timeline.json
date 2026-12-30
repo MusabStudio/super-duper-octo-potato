@@ -1,0 +1,2657 @@
+{
+ "version": "4.0",
+ "kind": "story-timeline",
+ "episode": "story-last-message",
+ "mode": "story",
+ "title": "The Last Message",
+ "project": {
+  "title": "The Last Message",
+  "style": "anime",
+  "aspectRatio": "9:16",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 45.041,
+  "tag": "TEST B - THE LAST MESSAGE"
+ },
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "duration": 45.041,
+ "tag": "TEST B - THE LAST MESSAGE",
+ "contentEnd": 41.441,
+ "cast": [
+  {
+   "id": "elian",
+   "name": "Elian",
+   "presetId": "elian",
+   "voice": "am_michael",
+   "scale": 1,
+   "personality": "reserved",
+   "defaultExpression": "serious",
+   "def": {
+    "name": "elian",
+    "skin": "#e4c8ad",
+    "face": {
+     "jawTaper": 0.6,
+     "jawDepth": 0.39,
+     "chinPush": 0.01,
+     "cheek": 0.004
+    },
+    "eyes": {
+     "preset": "soft",
+     "color": "#6aa88e",
+     "glow": 0.25,
+     "overrides": {
+      "w": 0.046,
+      "top": 0.62,
+      "bot": 0.44,
+      "tilt": 0.04
+     }
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#33261f",
+     "streak": "#33261f",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0034,
+    "outfit": {
+     "type": "long_coat",
+     "scarf": "#9a4a36",
+     "palette": {
+      "coat": "#5a1f24",
+      "lapel": "#8a8f9e",
+      "shirt": "#d7d3c8",
+      "trousers": "#2b2f3a",
+      "boots": "#353035",
+      "sole": "#121216",
+      "gloves": "#3c3838",
+      "belt": "#2d2c31",
+      "silver": "#cfd5e2"
+     }
+    },
+    "scale": 1
+   }
+  },
+  {
+   "id": "kira",
+   "name": "Kira",
+   "presetId": "kira",
+   "voice": "af_nicole",
+   "scale": 1,
+   "personality": "warm",
+   "defaultExpression": "calm",
+   "def": {
+    "name": "kira",
+    "skin": "#f1d4be",
+    "face": {
+     "jawTaper": 0.6,
+     "jawDepth": 0.4,
+     "chinPush": 0.01,
+     "cheek": 0.006
+    },
+    "eyes": {
+     "preset": "round",
+     "color": "#3fa9e8",
+     "glow": 0.3
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#d9dde6",
+     "streak": "#ffd9a0",
+     "streakSide": 1,
+     "length": "long"
+    },
+    "outfit": {
+     "type": "long_coat",
+     "palette": {
+      "coat": "#2a3f66",
+      "lapel": "#dfe6f5",
+      "shirt": "#f2f2f6",
+      "trousers": "#242a3c",
+      "boots": "#20242f",
+      "gloves": "#f2f2f6",
+      "silver": "#e9d38a"
+     }
+    }
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "index": 0,
+   "title": "The Small Room",
+   "start": 0.55,
+   "end": 41.441,
+   "environmentId": "env_1",
+   "envType": "interior_room",
+   "time": "dusk",
+   "characters": [
+    "elian",
+    "kira"
+   ]
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "interior_room",
+   "label": "Small Interior Room",
+   "time": "dusk",
+   "features": [
+    "window",
+    "table",
+    "chair",
+    "lamp",
+    "stone_floor",
+    "dust"
+   ],
+   "atmosphere": [
+    "dust"
+   ],
+   "lighting": {
+    "mood": "intimate",
+    "primaryColor": "#ffb070"
+   },
+   "anchors": {
+    "spawn": {
+     "x": 4.9,
+     "z": 0.9
+    },
+    "entry": {
+     "x": 2.55,
+     "z": 0.75
+    },
+    "slot0": {
+     "x": -0.2,
+     "z": 0.35
+    },
+    "slot1": {
+     "x": 0.95,
+     "z": -1.25
+    },
+    "window": {
+     "x": 0.75,
+     "z": -2.95
+    },
+    "table": {
+     "x": -1.05,
+     "z": -0.75
+    },
+    "chair": {
+     "x": -0.35,
+     "z": -0.28
+    },
+    "letter": {
+     "x": -1.02,
+     "y": 0.93,
+     "z": -0.62
+    },
+    "lamp": {
+     "x": -1.42,
+     "y": 1.28,
+     "z": -0.82
+    },
+    "center": {
+     "x": 0,
+     "z": 0.1
+    },
+    "door": {
+     "x": 3.05,
+     "z": 0.75
+    },
+    "far": {
+     "x": 0.95,
+     "z": -1.25
+    }
+   },
+   "stage": {
+    "slots": [
+     "slot0",
+     "slot1"
+    ],
+    "entry": {
+     "spawn": "spawn",
+     "threshold": "entry",
+     "inside": "slot0"
+    },
+    "approach": "slot1",
+    "far": "slot1",
+    "defaultFacing": {
+     "slot0": 0,
+     "slot1": 180
+    }
+   },
+   "camera": {
+    "establish": {
+     "posFrom": [
+      -2.5,
+      1.95,
+      4.7
+     ],
+     "posTo": [
+      -1.35,
+      1.7,
+      4.05
+     ],
+     "look": [
+      0.05,
+      1.28,
+      -1.15
+     ],
+     "lookTo": [
+      0.05,
+      1.35,
+      -1.2
+     ],
+     "fov": [
+      44,
+      40
+     ]
+    },
+    "propCams": {
+     "letter": {
+      "posFrom": [
+       -0.35,
+       1.22,
+       0.15
+      ],
+      "posTo": [
+       -0.62,
+       1.12,
+       -0.15
+      ],
+      "look": [
+       -1.02,
+       0.92,
+       -0.68
+      ],
+      "lookTo": [
+       -1.02,
+       0.92,
+       -0.7
+      ],
+      "fov": [
+       31,
+       28
+      ]
+     },
+     "table": {
+      "posFrom": [
+       -0.15,
+       1.5,
+       1.25
+      ],
+      "posTo": [
+       -0.55,
+       1.3,
+       0.65
+      ],
+      "look": [
+       -1.05,
+       0.95,
+       -0.75
+      ],
+      "lookTo": [
+       -1.05,
+       0.95,
+       -0.75
+      ],
+      "fov": [
+       36,
+       33
+      ]
+     }
+    },
+    "interaction": {
+     "slot0": {
+      "x": -0.2,
+      "z": 0.35
+     },
+     "facingTarget": "slot1"
+    }
+   },
+   "props": [],
+   "envIntent": "small warm interior room with a window, table, chair, lamp and evening light"
+  }
+ ],
+ "envTrack": [
+  {
+   "t": 0.55,
+   "sceneId": "scene_1",
+   "environmentId": "env_1",
+   "env": {
+    "id": "env_1",
+    "type": "interior_room",
+    "label": "Small Interior Room",
+    "time": "dusk",
+    "features": [
+     "window",
+     "table",
+     "chair",
+     "lamp",
+     "stone_floor",
+     "dust"
+    ],
+    "atmosphere": [
+     "dust"
+    ],
+    "lighting": {
+     "mood": "intimate",
+     "primaryColor": "#ffb070"
+    },
+    "anchors": {
+     "spawn": {
+      "x": 4.9,
+      "z": 0.9
+     },
+     "entry": {
+      "x": 2.55,
+      "z": 0.75
+     },
+     "slot0": {
+      "x": -0.2,
+      "z": 0.35
+     },
+     "slot1": {
+      "x": 0.95,
+      "z": -1.25
+     },
+     "window": {
+      "x": 0.75,
+      "z": -2.95
+     },
+     "table": {
+      "x": -1.05,
+      "z": -0.75
+     },
+     "chair": {
+      "x": -0.35,
+      "z": -0.28
+     },
+     "letter": {
+      "x": -1.02,
+      "y": 0.93,
+      "z": -0.62
+     },
+     "lamp": {
+      "x": -1.42,
+      "y": 1.28,
+      "z": -0.82
+     },
+     "center": {
+      "x": 0,
+      "z": 0.1
+     },
+     "door": {
+      "x": 3.05,
+      "z": 0.75
+     },
+     "far": {
+      "x": 0.95,
+      "z": -1.25
+     }
+    },
+    "stage": {
+     "slots": [
+      "slot0",
+      "slot1"
+     ],
+     "entry": {
+      "spawn": "spawn",
+      "threshold": "entry",
+      "inside": "slot0"
+     },
+     "approach": "slot1",
+     "far": "slot1",
+     "defaultFacing": {
+      "slot0": 0,
+      "slot1": 180
+     }
+    },
+    "camera": {
+     "establish": {
+      "posFrom": [
+       -2.5,
+       1.95,
+       4.7
+      ],
+      "posTo": [
+       -1.35,
+       1.7,
+       4.05
+      ],
+      "look": [
+       0.05,
+       1.28,
+       -1.15
+      ],
+      "lookTo": [
+       0.05,
+       1.35,
+       -1.2
+      ],
+      "fov": [
+       44,
+       40
+      ]
+     },
+     "propCams": {
+      "letter": {
+       "posFrom": [
+        -0.35,
+        1.22,
+        0.15
+       ],
+       "posTo": [
+        -0.62,
+        1.12,
+        -0.15
+       ],
+       "look": [
+        -1.02,
+        0.92,
+        -0.68
+       ],
+       "lookTo": [
+        -1.02,
+        0.92,
+        -0.7
+       ],
+       "fov": [
+        31,
+        28
+       ]
+      },
+      "table": {
+       "posFrom": [
+        -0.15,
+        1.5,
+        1.25
+       ],
+       "posTo": [
+        -0.55,
+        1.3,
+        0.65
+       ],
+       "look": [
+        -1.05,
+        0.95,
+        -0.75
+       ],
+       "lookTo": [
+        -1.05,
+        0.95,
+        -0.75
+       ],
+       "fov": [
+        36,
+        33
+       ]
+      }
+     },
+     "interaction": {
+      "slot0": {
+       "x": -0.2,
+       "z": 0.35
+      },
+      "facingTarget": "slot1"
+     }
+    },
+    "props": [],
+    "envIntent": "small warm interior room with a window, table, chair, lamp and evening light"
+   }
+  }
+ ],
+ "lighting": [
+  {
+   "t0": 0.15,
+   "t1": 41.941,
+   "sceneId": "scene_1",
+   "time": "dusk",
+   "mood": "intimate",
+   "primaryColor": "#ffb070",
+   "bloom": {
+    "strength": 0.42,
+    "radius": 0.55,
+    "threshold": 0.9
+   },
+   "exposure": 1
+  }
+ ],
+ "tracks": {
+  "characters": {
+   "elian": {
+    "id": "elian",
+    "name": "Elian",
+    "scale": 1,
+    "presetId": "elian",
+    "visible": [
+     {
+      "t0": 0.55,
+      "t1": 41.441
+     }
+    ],
+    "transform": [
+     {
+      "t": 0.55,
+      "x": 4.9,
+      "z": 0.9,
+      "y": 0,
+      "yaw": -99.273
+     },
+     {
+      "t": 0.55,
+      "x": 4.9,
+      "z": 0.9,
+      "y": 0,
+      "yaw": -99.273
+     },
+     {
+      "t": 0.77,
+      "x": 4.9,
+      "z": 0.9,
+      "y": 0,
+      "yaw": -93.652
+     },
+     {
+      "t": 2.58,
+      "x": 2.55,
+      "z": 0.75,
+      "y": 0,
+      "yaw": -93.652
+     },
+     {
+      "t": 2.68,
+      "x": 2.55,
+      "z": 0.75,
+      "y": 0,
+      "yaw": -93.652
+     },
+     {
+      "t": 2.9,
+      "x": 2.55,
+      "z": 0.75,
+      "y": 0,
+      "yaw": -147.588
+     },
+     {
+      "t": 4.991,
+      "x": 1.113,
+      "z": -1.514,
+      "y": 0,
+      "yaw": -147.588
+     },
+     {
+      "t": 20.132,
+      "x": 1.113,
+      "z": -1.514,
+      "y": 0,
+      "yaw": -147.588
+     },
+     {
+      "t": 20.532,
+      "x": 1.113,
+      "z": -1.514,
+      "y": 0,
+      "yaw": -67.26
+     },
+     {
+      "t": 23.052,
+      "x": 1.113,
+      "z": -1.514,
+      "y": 0,
+      "yaw": -67.26
+     },
+     {
+      "t": 23.352,
+      "x": 1.113,
+      "z": -1.514,
+      "y": 0,
+      "yaw": -147.566
+     },
+     {
+      "t": 41.441,
+      "x": 1.113,
+      "z": -1.514,
+      "y": 0,
+      "yaw": -147.566
+     }
+    ],
+    "clips": [
+     {
+      "t0": 0.55,
+      "t1": 2.58,
+      "clip": "walk",
+      "fade": 0.2
+     },
+     {
+      "t0": 2.58,
+      "t1": 2.68,
+      "clip": "idle",
+      "fade": 0.24
+     },
+     {
+      "t0": 2.68,
+      "t1": 4.991,
+      "clip": "walk",
+      "fade": 0.2
+     },
+     {
+      "t0": 4.991,
+      "t1": 41.941,
+      "clip": "idle",
+      "fade": 0.24
+     }
+    ],
+    "expressions": [
+     {
+      "t": 0.55,
+      "expression": "serious",
+      "fade": 0.01
+     }
+    ],
+    "eyes": [],
+    "looks": [
+     {
+      "t0": 4.941,
+      "t1": null,
+      "targetId": "kira"
+     },
+     {
+      "t0": 5.091,
+      "t1": 8.12,
+      "targetId": "kira"
+     },
+     {
+      "t0": 8.15,
+      "t1": 9.703,
+      "targetId": "kira"
+     },
+     {
+      "t0": 9.733,
+      "t1": 13.541,
+      "targetId": "kira"
+     },
+     {
+      "t0": 13.571,
+      "t1": 16.49,
+      "targetId": "kira"
+     },
+     {
+      "t0": 17.45,
+      "t1": 20.102,
+      "targetId": "kira"
+     },
+     {
+      "t0": 20.532,
+      "t1": 23.052,
+      "point": [
+       -1.02,
+       -0.62
+      ],
+      "anchor": "letter"
+     },
+     {
+      "t0": 23.052,
+      "t1": 25.273,
+      "targetId": "kira"
+     },
+     {
+      "t0": 25.303,
+      "t1": 27.711,
+      "targetId": "kira"
+     },
+     {
+      "t0": 27.741,
+      "t1": 32.595,
+      "targetId": "kira"
+     },
+     {
+      "t0": 32.625,
+      "t1": 34.781,
+      "targetId": "kira"
+     },
+     {
+      "t0": 37.731,
+      "t1": 41.691,
+      "targetId": "kira"
+     }
+    ],
+    "freezes": [],
+    "scenes": [
+     "scene_1"
+    ]
+   },
+   "kira": {
+    "id": "kira",
+    "name": "Kira",
+    "scale": 1,
+    "presetId": "kira",
+    "visible": [
+     {
+      "t0": 0.55,
+      "t1": 41.441
+     }
+    ],
+    "transform": [
+     {
+      "t": 0.55,
+      "x": 0.55,
+      "z": -2.4,
+      "y": 0,
+      "yaw": -12.407
+     },
+     {
+      "t": 5.091,
+      "x": 0.55,
+      "z": -2.4,
+      "y": 0,
+      "yaw": -12.407
+     },
+     {
+      "t": 5.391,
+      "x": 0.55,
+      "z": -2.4,
+      "y": 0,
+      "yaw": 32.434
+     },
+     {
+      "t": 41.441,
+      "x": 0.55,
+      "z": -2.4,
+      "y": 0,
+      "yaw": 32.434
+     }
+    ],
+    "clips": [
+     {
+      "t0": 0.55,
+      "t1": 41.941,
+      "clip": "idle",
+      "fade": 0
+     }
+    ],
+    "expressions": [
+     {
+      "t": 0.55,
+      "expression": "calm",
+      "fade": 0.01
+     },
+     {
+      "t": 16.52,
+      "expression": "sad",
+      "fade": 0.28
+     }
+    ],
+    "eyes": [],
+    "looks": [
+     {
+      "t0": 5.091,
+      "t1": 8.12,
+      "targetId": "elian"
+     },
+     {
+      "t0": 8.15,
+      "t1": 9.703,
+      "targetId": "elian"
+     },
+     {
+      "t0": 9.733,
+      "t1": 13.541,
+      "targetId": "elian"
+     },
+     {
+      "t0": 13.571,
+      "t1": 16.49,
+      "targetId": "elian"
+     },
+     {
+      "t0": 17.45,
+      "t1": 20.102,
+      "targetId": "elian"
+     },
+     {
+      "t0": 23.052,
+      "t1": 25.273,
+      "targetId": "elian"
+     },
+     {
+      "t0": 25.303,
+      "t1": 27.711,
+      "targetId": "elian"
+     },
+     {
+      "t0": 27.741,
+      "t1": 32.595,
+      "targetId": "elian"
+     },
+     {
+      "t0": 32.625,
+      "t1": 34.781,
+      "targetId": "elian"
+     },
+     {
+      "t0": 37.731,
+      "t1": 41.691,
+      "targetId": "elian"
+     }
+    ],
+    "freezes": [],
+    "scenes": [
+     "scene_1"
+    ]
+   }
+  },
+  "camera": [
+   {
+    "id": "scene_1_s01",
+    "sceneId": "scene_1",
+    "type": "establishing",
+    "targetId": null,
+    "ease": "smooth",
+    "shake": 0.01,
+    "from": {
+     "pos": [
+      -2.5,
+      1.95,
+      4.7
+     ],
+     "look": [
+      0.05,
+      1.28,
+      -1.15
+     ],
+     "fov": 44
+    },
+    "to": {
+     "pos": [
+      -1.35,
+      1.7,
+      4.05
+     ],
+     "look": [
+      0.05,
+      1.35,
+      -1.2
+     ],
+     "fov": 40
+    },
+    "k": 1,
+    "t0": 0.55,
+    "t1": 2.58,
+    "beatIds": [
+     "scene_1_b001"
+    ]
+   },
+   {
+    "id": "scene_1_s02",
+    "sceneId": "scene_1",
+    "type": "tracking",
+    "targetId": "elian",
+    "actorId": "elian",
+    "ease": "linear",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      0.032766428237219536,
+      1.38,
+      3.351096725099667
+     ],
+     "look": [
+      2.55,
+      1.18,
+      0.75
+     ],
+     "fov": 33
+    },
+    "to": {
+     "pos": [
+      -1.4042335717627803,
+      1.38,
+      1.087096725099667
+     ],
+     "look": [
+      1.113,
+      1.18,
+      -1.514
+     ],
+     "fov": 33
+    },
+    "t0": 2.68,
+    "t1": 4.991,
+    "beatIds": [
+     "scene_1_b002"
+    ]
+   },
+   {
+    "id": "scene_1_s03",
+    "sceneId": "scene_1",
+    "type": "twoShot",
+    "targetId": "kira",
+    "actorId": "kira",
+    "listenerId": "elian",
+    "ease": "smooth",
+    "shake": 0.01,
+    "from": {
+     "pos": [
+      -0.23305978505356456,
+      1.62,
+      3.3934644798736184
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 46
+    },
+    "to": {
+     "pos": [
+      -0.10422845977339829,
+      1.58,
+      2.910347010072996
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 44.5
+    },
+    "t0": 5.091,
+    "t1": 7.87,
+    "beatIds": [
+     "scene_1_b003"
+    ]
+   },
+   {
+    "id": "scene_1_s04",
+    "sceneId": "scene_1",
+    "type": "ots",
+    "targetId": "elian",
+    "actorId": "elian",
+    "listenerId": "kira",
+    "side": 1,
+    "ease": "smooth",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      -0.4589686456812057,
+      1.58,
+      -2.9436747851723797
+     ],
+     "look": [
+      1.113,
+      1.55,
+      -1.514
+     ],
+     "fov": 31
+    },
+    "to": {
+     "pos": [
+      -0.3838837589288806,
+      1.57,
+      -2.8255127786669445
+     ],
+     "look": [
+      1.113,
+      1.55,
+      -1.514
+     ],
+     "fov": 29.8
+    },
+    "t0": 8.15,
+    "t1": 9.453,
+    "beatIds": [
+     "scene_1_b004"
+    ]
+   },
+   {
+    "id": "scene_1_s05",
+    "sceneId": "scene_1",
+    "type": "ots",
+    "targetId": "kira",
+    "actorId": "kira",
+    "listenerId": "elian",
+    "side": -1,
+    "ease": "smooth",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      1.3792360333613274,
+      1.58,
+      -0.49836306952729115
+     ],
+     "look": [
+      0.55,
+      1.55,
+      -2.4
+     ],
+     "fov": 31
+    },
+    "to": {
+     "pos": [
+      1.3041511466090023,
+      1.57,
+      -0.6165250760327263
+     ],
+     "look": [
+      0.55,
+      1.55,
+      -2.4
+     ],
+     "fov": 29.8
+    },
+    "t0": 9.733,
+    "t1": 13.291,
+    "beatIds": [
+     "scene_1_b005"
+    ]
+   },
+   {
+    "id": "scene_1_s06",
+    "sceneId": "scene_1",
+    "type": "twoShot",
+    "targetId": "elian",
+    "actorId": "elian",
+    "listenerId": "kira",
+    "ease": "smooth",
+    "shake": 0.01,
+    "from": {
+     "pos": [
+      -0.23305978505356456,
+      1.62,
+      3.3934644798736184
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 46
+    },
+    "to": {
+     "pos": [
+      -0.10422845977339829,
+      1.58,
+      2.910347010072996
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 44.5
+    },
+    "t0": 13.571,
+    "t1": 16.24,
+    "beatIds": [
+     "scene_1_b006"
+    ]
+   },
+   {
+    "id": "scene_1_s07",
+    "sceneId": "scene_1",
+    "type": "reaction",
+    "targetId": "kira",
+    "actorId": "kira",
+    "ease": "smooth",
+    "shake": 0.014,
+    "from": {
+     "pos": [
+      -0.42422586424107656,
+      1.46,
+      -0.4833925896408182
+     ],
+     "look": [
+      0.55,
+      1.5,
+      -2.4
+     ],
+     "fov": 29
+    },
+    "to": {
+     "pos": [
+      -0.28783424324732587,
+      1.46,
+      -0.7517176270911037
+     ],
+     "look": [
+      0.55,
+      1.5,
+      -2.4
+     ],
+     "fov": 28
+    },
+    "t0": 16.52,
+    "t1": 17.37,
+    "beatIds": [
+     "scene_1_b007"
+    ]
+   },
+   {
+    "id": "scene_1_s08",
+    "sceneId": "scene_1",
+    "type": "twoShot",
+    "targetId": "kira",
+    "actorId": "kira",
+    "listenerId": "elian",
+    "ease": "smooth",
+    "shake": 0.01,
+    "from": {
+     "pos": [
+      -0.23305978505356456,
+      1.62,
+      3.3934644798736184
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 46
+    },
+    "to": {
+     "pos": [
+      -0.10422845977339829,
+      1.58,
+      2.910347010072996
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 44.5
+    },
+    "t0": 17.45,
+    "t1": 19.852,
+    "beatIds": [
+     "scene_1_b008"
+    ]
+   },
+   {
+    "id": "scene_1_s09",
+    "sceneId": "scene_1",
+    "type": "medium",
+    "targetId": "elian",
+    "actorId": "elian",
+    "ease": "smooth",
+    "shake": 0.014,
+    "from": {
+     "pos": [
+      0.6129161844153563,
+      1.46,
+      1.2917826318854961
+     ],
+     "look": [
+      1.113,
+      1.5,
+      -1.514
+     ],
+     "fov": 32
+    },
+    "to": {
+     "pos": [
+      0.6479220515062815,
+      1.46,
+      1.0953778476535112
+     ],
+     "look": [
+      1.113,
+      1.5,
+      -1.514
+     ],
+     "fov": 31
+    },
+    "t0": 20.132,
+    "t1": 20.532,
+    "beatIds": [
+     "scene_1_b009"
+    ]
+   },
+   {
+    "id": "scene_1_s10",
+    "sceneId": "scene_1",
+    "type": "propFocus",
+    "targetId": null,
+    "propKind": "letter",
+    "anchorKey": "letter",
+    "ease": "smooth",
+    "shake": 0.008,
+    "from": {
+     "pos": [
+      -0.35,
+      1.22,
+      0.15
+     ],
+     "look": [
+      -1.02,
+      0.93,
+      -0.62
+     ],
+     "fov": 31
+    },
+    "to": {
+     "pos": [
+      -0.62,
+      1.12,
+      -0.15
+     ],
+     "look": [
+      -1.02,
+      0.93,
+      -0.62
+     ],
+     "fov": 28
+    },
+    "t0": 20.632,
+    "t1": 22.932,
+    "beatIds": [
+     "scene_1_b010"
+    ]
+   },
+   {
+    "id": "scene_1_s11",
+    "sceneId": "scene_1",
+    "type": "twoShot",
+    "targetId": "elian",
+    "actorId": "elian",
+    "listenerId": "kira",
+    "ease": "smooth",
+    "shake": 0.01,
+    "from": {
+     "pos": [
+      -0.23305978505356456,
+      1.62,
+      3.3934644798736184
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 46
+    },
+    "to": {
+     "pos": [
+      -0.10422845977339829,
+      1.58,
+      2.910347010072996
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 44.5
+    },
+    "t0": 23.052,
+    "t1": 25.023,
+    "beatIds": [
+     "scene_1_b011"
+    ]
+   },
+   {
+    "id": "scene_1_s12",
+    "sceneId": "scene_1",
+    "type": "ots",
+    "targetId": "elian",
+    "actorId": "elian",
+    "listenerId": "kira",
+    "side": 1,
+    "ease": "smooth",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      -0.4589686456812057,
+      1.58,
+      -2.9436747851723797
+     ],
+     "look": [
+      1.113,
+      1.55,
+      -1.514
+     ],
+     "fov": 31
+    },
+    "to": {
+     "pos": [
+      -0.3838837589288806,
+      1.57,
+      -2.8255127786669445
+     ],
+     "look": [
+      1.113,
+      1.55,
+      -1.514
+     ],
+     "fov": 29.8
+    },
+    "t0": 25.303,
+    "t1": 27.461,
+    "beatIds": [
+     "scene_1_b012"
+    ]
+   },
+   {
+    "id": "scene_1_s13",
+    "sceneId": "scene_1",
+    "type": "ots",
+    "targetId": "kira",
+    "actorId": "kira",
+    "listenerId": "elian",
+    "side": -1,
+    "ease": "smooth",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      1.3792360333613274,
+      1.58,
+      -0.49836306952729115
+     ],
+     "look": [
+      0.55,
+      1.55,
+      -2.4
+     ],
+     "fov": 31
+    },
+    "to": {
+     "pos": [
+      1.3041511466090023,
+      1.57,
+      -0.6165250760327263
+     ],
+     "look": [
+      0.55,
+      1.55,
+      -2.4
+     ],
+     "fov": 29.8
+    },
+    "t0": 27.741,
+    "t1": 32.345,
+    "beatIds": [
+     "scene_1_b013"
+    ]
+   },
+   {
+    "id": "scene_1_s14",
+    "sceneId": "scene_1",
+    "type": "twoShot",
+    "targetId": "elian",
+    "actorId": "elian",
+    "listenerId": "kira",
+    "ease": "smooth",
+    "shake": 0.01,
+    "from": {
+     "pos": [
+      -0.23305978505356456,
+      1.62,
+      3.3934644798736184
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 46
+    },
+    "to": {
+     "pos": [
+      -0.10422845977339829,
+      1.58,
+      2.910347010072996
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 44.5
+    },
+    "t0": 32.625,
+    "t1": 34.531,
+    "beatIds": [
+     "scene_1_b014"
+    ]
+   },
+   {
+    "id": "scene_1_s15",
+    "sceneId": "scene_1",
+    "type": "reveal",
+    "targetId": "kira",
+    "actorId": "kira",
+    "ease": "smooth",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      0.730157520385181,
+      1.5,
+      2.0063185617756534
+     ],
+     "look": [
+      0.55,
+      1.42,
+      -2.4
+     ],
+     "fov": 35
+    },
+    "to": {
+     "pos": [
+      0.6653008130465159,
+      1.62,
+      0.4200438795364181
+     ],
+     "look": [
+      0.55,
+      1.5,
+      -2.4
+     ],
+     "fov": 31
+    },
+    "t0": 34.811,
+    "t1": 37.611,
+    "beatIds": [
+     "scene_1_b015"
+    ]
+   },
+   {
+    "id": "scene_1_s16",
+    "sceneId": "scene_1",
+    "type": "twoShot",
+    "targetId": "kira",
+    "actorId": "kira",
+    "listenerId": "elian",
+    "ease": "smooth",
+    "shake": 0.01,
+    "from": {
+     "pos": [
+      -0.23305978505356456,
+      1.62,
+      3.3934644798736184
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 46
+    },
+    "to": {
+     "pos": [
+      -0.10422845977339829,
+      1.58,
+      2.910347010072996
+     ],
+     "look": [
+      0.8315,
+      1.3,
+      -1.9569999999999999
+     ],
+     "fov": 44.5
+    },
+    "t0": 37.731,
+    "t1": 41.441,
+    "beatIds": [
+     "scene_1_b016"
+    ]
+   }
+  ],
+  "props": [
+   {
+    "id": "letter",
+    "kind": "letter",
+    "envId": "env_1",
+    "anchorKey": "letter",
+    "pos": [
+     -1.02,
+     0.93,
+     -0.62
+    ],
+    "glow": 0.35
+   }
+  ],
+  "vfx": [
+   {
+    "id": "vfx_01",
+    "type": "mist",
+    "at": 34.811,
+    "duration": 3.4,
+    "targetId": "kira",
+    "params": {
+     "density": 5,
+     "color": "#9fb4e8",
+     "auto": "REVEAL"
+    }
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "ev_1_005",
+   "who": "Kira",
+   "text": "You came back sooner than I expected.",
+   "start": 5.091,
+   "end": 7.75,
+   "words": [
+    {
+     "w": "You",
+     "start": 5.091,
+     "end": 5.349
+    },
+    {
+     "w": "came",
+     "start": 5.349,
+     "end": 5.662
+    },
+    {
+     "w": "back",
+     "start": 5.662,
+     "end": 5.976
+    },
+    {
+     "w": "sooner",
+     "start": 5.976,
+     "end": 6.401
+    },
+    {
+     "w": "than",
+     "start": 6.401,
+     "end": 6.715
+    },
+    {
+     "w": "I",
+     "start": 6.715,
+     "end": 6.861
+    },
+    {
+     "w": "expected",
+     "start": 6.861,
+     "end": 7.65
+    }
+   ],
+   "characterId": "kira"
+  },
+  {
+   "id": "ev_1_006",
+   "who": "Elian",
+   "text": "You have been crying.",
+   "start": 8.15,
+   "end": 9.333,
+   "words": [
+    {
+     "w": "You",
+     "start": 8.15,
+     "end": 8.329
+    },
+    {
+     "w": "have",
+     "start": 8.329,
+     "end": 8.546
+    },
+    {
+     "w": "been",
+     "start": 8.546,
+     "end": 8.763
+    },
+    {
+     "w": "crying",
+     "start": 8.763,
+     "end": 9.233
+    }
+   ],
+   "characterId": "elian"
+  },
+  {
+   "id": "ev_1_007",
+   "who": "Kira",
+   "text": "It is nothing. It is only the evening light.",
+   "start": 9.733,
+   "end": 13.171,
+   "words": [
+    {
+     "w": "It",
+     "start": 9.733,
+     "end": 9.943
+    },
+    {
+     "w": "is",
+     "start": 9.943,
+     "end": 10.152
+    },
+    {
+     "w": "nothing",
+     "start": 10.152,
+     "end": 10.914
+    },
+    {
+     "w": "It",
+     "start": 10.914,
+     "end": 11.123
+    },
+    {
+     "w": "is",
+     "start": 11.123,
+     "end": 11.333
+    },
+    {
+     "w": "only",
+     "start": 11.333,
+     "end": 11.658
+    },
+    {
+     "w": "the",
+     "start": 11.658,
+     "end": 11.926
+    },
+    {
+     "w": "evening",
+     "start": 11.926,
+     "end": 12.425
+    },
+    {
+     "w": "light",
+     "start": 12.425,
+     "end": 13.071
+    }
+   ],
+   "characterId": "kira"
+  },
+  {
+   "id": "ev_1_008",
+   "who": "Elian",
+   "text": "You always say that when you hide something.",
+   "start": 13.571,
+   "end": 16.12,
+   "words": [
+    {
+     "w": "You",
+     "start": 13.571,
+     "end": 13.782
+    },
+    {
+     "w": "always",
+     "start": 13.782,
+     "end": 14.131
+    },
+    {
+     "w": "say",
+     "start": 14.131,
+     "end": 14.343
+    },
+    {
+     "w": "that",
+     "start": 14.343,
+     "end": 14.6
+    },
+    {
+     "w": "when",
+     "start": 14.6,
+     "end": 14.858
+    },
+    {
+     "w": "you",
+     "start": 14.858,
+     "end": 15.069
+    },
+    {
+     "w": "hide",
+     "start": 15.069,
+     "end": 15.326
+    },
+    {
+     "w": "something",
+     "start": 15.326,
+     "end": 16.02
+    }
+   ],
+   "characterId": "elian"
+  },
+  {
+   "id": "ev_1_010",
+   "who": "Kira",
+   "text": "I did not want you to find out this way.",
+   "start": 17.45,
+   "end": 19.732,
+   "words": [
+    {
+     "w": "I",
+     "start": 17.45,
+     "end": 17.563
+    },
+    {
+     "w": "did",
+     "start": 17.563,
+     "end": 17.761
+    },
+    {
+     "w": "not",
+     "start": 17.761,
+     "end": 17.96
+    },
+    {
+     "w": "want",
+     "start": 17.96,
+     "end": 18.202
+    },
+    {
+     "w": "you",
+     "start": 18.202,
+     "end": 18.401
+    },
+    {
+     "w": "to",
+     "start": 18.401,
+     "end": 18.556
+    },
+    {
+     "w": "find",
+     "start": 18.556,
+     "end": 18.798
+    },
+    {
+     "w": "out",
+     "start": 18.798,
+     "end": 18.997
+    },
+    {
+     "w": "this",
+     "start": 18.997,
+     "end": 19.239
+    },
+    {
+     "w": "way",
+     "start": 19.239,
+     "end": 19.632
+    }
+   ],
+   "characterId": "kira"
+  },
+  {
+   "id": "ev_1_013",
+   "who": "Elian",
+   "text": "This letter has your name on it.",
+   "start": 23.052,
+   "end": 24.903,
+   "words": [
+    {
+     "w": "This",
+     "start": 23.052,
+     "end": 23.293
+    },
+    {
+     "w": "letter",
+     "start": 23.293,
+     "end": 23.62
+    },
+    {
+     "w": "has",
+     "start": 23.62,
+     "end": 23.817
+    },
+    {
+     "w": "your",
+     "start": 23.817,
+     "end": 24.058
+    },
+    {
+     "w": "name",
+     "start": 24.058,
+     "end": 24.299
+    },
+    {
+     "w": "on",
+     "start": 24.299,
+     "end": 24.454
+    },
+    {
+     "w": "it",
+     "start": 24.454,
+     "end": 24.803
+    }
+   ],
+   "characterId": "elian"
+  },
+  {
+   "id": "ev_1_014",
+   "who": "Elian",
+   "text": "You were going to leave without a word.",
+   "start": 25.303,
+   "end": 27.341,
+   "words": [
+    {
+     "w": "You",
+     "start": 25.303,
+     "end": 25.488
+    },
+    {
+     "w": "were",
+     "start": 25.488,
+     "end": 25.712
+    },
+    {
+     "w": "going",
+     "start": 25.712,
+     "end": 25.977
+    },
+    {
+     "w": "to",
+     "start": 25.977,
+     "end": 26.122
+    },
+    {
+     "w": "leave",
+     "start": 26.122,
+     "end": 26.386
+    },
+    {
+     "w": "without",
+     "start": 26.386,
+     "end": 26.731
+    },
+    {
+     "w": "a",
+     "start": 26.731,
+     "end": 26.836
+    },
+    {
+     "w": "word",
+     "start": 26.836,
+     "end": 27.241
+    }
+   ],
+   "characterId": "elian"
+  },
+  {
+   "id": "ev_1_015",
+   "who": "Kira",
+   "text": "I wrote it three times. I could not send a single one.",
+   "start": 27.741,
+   "end": 32.225,
+   "words": [
+    {
+     "w": "I",
+     "start": 27.741,
+     "end": 27.906
+    },
+    {
+     "w": "wrote",
+     "start": 27.906,
+     "end": 28.324
+    },
+    {
+     "w": "it",
+     "start": 28.324,
+     "end": 28.552
+    },
+    {
+     "w": "three",
+     "start": 28.552,
+     "end": 28.97
+    },
+    {
+     "w": "times",
+     "start": 28.97,
+     "end": 29.673
+    },
+    {
+     "w": "I",
+     "start": 29.673,
+     "end": 29.838
+    },
+    {
+     "w": "could",
+     "start": 29.838,
+     "end": 30.256
+    },
+    {
+     "w": "not",
+     "start": 30.256,
+     "end": 30.547
+    },
+    {
+     "w": "send",
+     "start": 30.547,
+     "end": 30.902
+    },
+    {
+     "w": "a",
+     "start": 30.902,
+     "end": 31.067
+    },
+    {
+     "w": "single",
+     "start": 31.067,
+     "end": 31.548
+    },
+    {
+     "w": "one",
+     "start": 31.548,
+     "end": 32.125
+    }
+   ],
+   "characterId": "kira"
+  },
+  {
+   "id": "ev_1_016",
+   "who": "Elian",
+   "text": "Then read it to me. Now.",
+   "start": 32.625,
+   "end": 34.411,
+   "words": [
+    {
+     "w": "Then",
+     "start": 32.625,
+     "end": 32.89
+    },
+    {
+     "w": "read",
+     "start": 32.89,
+     "end": 33.155
+    },
+    {
+     "w": "it",
+     "start": 33.155,
+     "end": 33.326
+    },
+    {
+     "w": "to",
+     "start": 33.326,
+     "end": 33.496
+    },
+    {
+     "w": "me",
+     "start": 33.496,
+     "end": 33.88
+    },
+    {
+     "w": "Now",
+     "start": 33.88,
+     "end": 34.311
+    }
+   ],
+   "characterId": "elian"
+  },
+  {
+   "id": "ev_1_018",
+   "who": "Kira",
+   "text": "By the time you hear this, I will already be gone.",
+   "start": 37.731,
+   "end": 41.321,
+   "words": [
+    {
+     "w": "By",
+     "start": 37.731,
+     "end": 37.933
+    },
+    {
+     "w": "the",
+     "start": 37.933,
+     "end": 38.191
+    },
+    {
+     "w": "time",
+     "start": 38.191,
+     "end": 38.506
+    },
+    {
+     "w": "you",
+     "start": 38.506,
+     "end": 38.764
+    },
+    {
+     "w": "hear",
+     "start": 38.764,
+     "end": 39.078
+    },
+    {
+     "w": "this",
+     "start": 39.078,
+     "end": 39.509
+    },
+    {
+     "w": "I",
+     "start": 39.509,
+     "end": 39.656
+    },
+    {
+     "w": "will",
+     "start": 39.656,
+     "end": 39.97
+    },
+    {
+     "w": "already",
+     "start": 39.97,
+     "end": 40.452
+    },
+    {
+     "w": "be",
+     "start": 40.452,
+     "end": 40.654
+    },
+    {
+     "w": "gone",
+     "start": 40.654,
+     "end": 41.221
+    }
+   ],
+   "characterId": "kira"
+  }
+ ],
+ "dialogue": [
+  {
+   "id": "ev_1_005",
+   "eventId": "ev_1_005",
+   "who": "Kira",
+   "characterId": "kira",
+   "text": "You came back sooner than I expected.",
+   "start": 5.091,
+   "end": 7.75,
+   "speechEnd": 7.65,
+   "words": [
+    {
+     "w": "You",
+     "start": 5.091,
+     "end": 5.349
+    },
+    {
+     "w": "came",
+     "start": 5.349,
+     "end": 5.662
+    },
+    {
+     "w": "back",
+     "start": 5.662,
+     "end": 5.976
+    },
+    {
+     "w": "sooner",
+     "start": 5.976,
+     "end": 6.401
+    },
+    {
+     "w": "than",
+     "start": 6.401,
+     "end": 6.715
+    },
+    {
+     "w": "I",
+     "start": 6.715,
+     "end": 6.861
+    },
+    {
+     "w": "expected",
+     "start": 6.861,
+     "end": 7.65
+    }
+   ],
+   "voice": "af_nicole",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b003"
+  },
+  {
+   "id": "ev_1_006",
+   "eventId": "ev_1_006",
+   "who": "Elian",
+   "characterId": "elian",
+   "text": "You have been crying.",
+   "start": 8.15,
+   "end": 9.333,
+   "speechEnd": 9.233,
+   "words": [
+    {
+     "w": "You",
+     "start": 8.15,
+     "end": 8.329
+    },
+    {
+     "w": "have",
+     "start": 8.329,
+     "end": 8.546
+    },
+    {
+     "w": "been",
+     "start": 8.546,
+     "end": 8.763
+    },
+    {
+     "w": "crying",
+     "start": 8.763,
+     "end": 9.233
+    }
+   ],
+   "voice": "am_michael",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b004"
+  },
+  {
+   "id": "ev_1_007",
+   "eventId": "ev_1_007",
+   "who": "Kira",
+   "characterId": "kira",
+   "text": "It is nothing. It is only the evening light.",
+   "start": 9.733,
+   "end": 13.171,
+   "speechEnd": 13.071,
+   "words": [
+    {
+     "w": "It",
+     "start": 9.733,
+     "end": 9.943
+    },
+    {
+     "w": "is",
+     "start": 9.943,
+     "end": 10.152
+    },
+    {
+     "w": "nothing",
+     "start": 10.152,
+     "end": 10.914
+    },
+    {
+     "w": "It",
+     "start": 10.914,
+     "end": 11.123
+    },
+    {
+     "w": "is",
+     "start": 11.123,
+     "end": 11.333
+    },
+    {
+     "w": "only",
+     "start": 11.333,
+     "end": 11.658
+    },
+    {
+     "w": "the",
+     "start": 11.658,
+     "end": 11.926
+    },
+    {
+     "w": "evening",
+     "start": 11.926,
+     "end": 12.425
+    },
+    {
+     "w": "light",
+     "start": 12.425,
+     "end": 13.071
+    }
+   ],
+   "voice": "af_nicole",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b005"
+  },
+  {
+   "id": "ev_1_008",
+   "eventId": "ev_1_008",
+   "who": "Elian",
+   "characterId": "elian",
+   "text": "You always say that when you hide something.",
+   "start": 13.571,
+   "end": 16.12,
+   "speechEnd": 16.02,
+   "words": [
+    {
+     "w": "You",
+     "start": 13.571,
+     "end": 13.782
+    },
+    {
+     "w": "always",
+     "start": 13.782,
+     "end": 14.131
+    },
+    {
+     "w": "say",
+     "start": 14.131,
+     "end": 14.343
+    },
+    {
+     "w": "that",
+     "start": 14.343,
+     "end": 14.6
+    },
+    {
+     "w": "when",
+     "start": 14.6,
+     "end": 14.858
+    },
+    {
+     "w": "you",
+     "start": 14.858,
+     "end": 15.069
+    },
+    {
+     "w": "hide",
+     "start": 15.069,
+     "end": 15.326
+    },
+    {
+     "w": "something",
+     "start": 15.326,
+     "end": 16.02
+    }
+   ],
+   "voice": "am_michael",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b006"
+  },
+  {
+   "id": "ev_1_010",
+   "eventId": "ev_1_010",
+   "who": "Kira",
+   "characterId": "kira",
+   "text": "I did not want you to find out this way.",
+   "start": 17.45,
+   "end": 19.732,
+   "speechEnd": 19.632,
+   "words": [
+    {
+     "w": "I",
+     "start": 17.45,
+     "end": 17.563
+    },
+    {
+     "w": "did",
+     "start": 17.563,
+     "end": 17.761
+    },
+    {
+     "w": "not",
+     "start": 17.761,
+     "end": 17.96
+    },
+    {
+     "w": "want",
+     "start": 17.96,
+     "end": 18.202
+    },
+    {
+     "w": "you",
+     "start": 18.202,
+     "end": 18.401
+    },
+    {
+     "w": "to",
+     "start": 18.401,
+     "end": 18.556
+    },
+    {
+     "w": "find",
+     "start": 18.556,
+     "end": 18.798
+    },
+    {
+     "w": "out",
+     "start": 18.798,
+     "end": 18.997
+    },
+    {
+     "w": "this",
+     "start": 18.997,
+     "end": 19.239
+    },
+    {
+     "w": "way",
+     "start": 19.239,
+     "end": 19.632
+    }
+   ],
+   "voice": "af_nicole",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b008"
+  },
+  {
+   "id": "ev_1_013",
+   "eventId": "ev_1_013",
+   "who": "Elian",
+   "characterId": "elian",
+   "text": "This letter has your name on it.",
+   "start": 23.052,
+   "end": 24.903,
+   "speechEnd": 24.803,
+   "words": [
+    {
+     "w": "This",
+     "start": 23.052,
+     "end": 23.293
+    },
+    {
+     "w": "letter",
+     "start": 23.293,
+     "end": 23.62
+    },
+    {
+     "w": "has",
+     "start": 23.62,
+     "end": 23.817
+    },
+    {
+     "w": "your",
+     "start": 23.817,
+     "end": 24.058
+    },
+    {
+     "w": "name",
+     "start": 24.058,
+     "end": 24.299
+    },
+    {
+     "w": "on",
+     "start": 24.299,
+     "end": 24.454
+    },
+    {
+     "w": "it",
+     "start": 24.454,
+     "end": 24.803
+    }
+   ],
+   "voice": "am_michael",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b011"
+  },
+  {
+   "id": "ev_1_014",
+   "eventId": "ev_1_014",
+   "who": "Elian",
+   "characterId": "elian",
+   "text": "You were going to leave without a word.",
+   "start": 25.303,
+   "end": 27.341,
+   "speechEnd": 27.241,
+   "words": [
+    {
+     "w": "You",
+     "start": 25.303,
+     "end": 25.488
+    },
+    {
+     "w": "were",
+     "start": 25.488,
+     "end": 25.712
+    },
+    {
+     "w": "going",
+     "start": 25.712,
+     "end": 25.977
+    },
+    {
+     "w": "to",
+     "start": 25.977,
+     "end": 26.122
+    },
+    {
+     "w": "leave",
+     "start": 26.122,
+     "end": 26.386
+    },
+    {
+     "w": "without",
+     "start": 26.386,
+     "end": 26.731
+    },
+    {
+     "w": "a",
+     "start": 26.731,
+     "end": 26.836
+    },
+    {
+     "w": "word",
+     "start": 26.836,
+     "end": 27.241
+    }
+   ],
+   "voice": "am_michael",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b012"
+  },
+  {
+   "id": "ev_1_015",
+   "eventId": "ev_1_015",
+   "who": "Kira",
+   "characterId": "kira",
+   "text": "I wrote it three times. I could not send a single one.",
+   "start": 27.741,
+   "end": 32.225,
+   "speechEnd": 32.125,
+   "words": [
+    {
+     "w": "I",
+     "start": 27.741,
+     "end": 27.906
+    },
+    {
+     "w": "wrote",
+     "start": 27.906,
+     "end": 28.324
+    },
+    {
+     "w": "it",
+     "start": 28.324,
+     "end": 28.552
+    },
+    {
+     "w": "three",
+     "start": 28.552,
+     "end": 28.97
+    },
+    {
+     "w": "times",
+     "start": 28.97,
+     "end": 29.673
+    },
+    {
+     "w": "I",
+     "start": 29.673,
+     "end": 29.838
+    },
+    {
+     "w": "could",
+     "start": 29.838,
+     "end": 30.256
+    },
+    {
+     "w": "not",
+     "start": 30.256,
+     "end": 30.547
+    },
+    {
+     "w": "send",
+     "start": 30.547,
+     "end": 30.902
+    },
+    {
+     "w": "a",
+     "start": 30.902,
+     "end": 31.067
+    },
+    {
+     "w": "single",
+     "start": 31.067,
+     "end": 31.548
+    },
+    {
+     "w": "one",
+     "start": 31.548,
+     "end": 32.125
+    }
+   ],
+   "voice": "af_nicole",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b013"
+  },
+  {
+   "id": "ev_1_016",
+   "eventId": "ev_1_016",
+   "who": "Elian",
+   "characterId": "elian",
+   "text": "Then read it to me. Now.",
+   "start": 32.625,
+   "end": 34.411,
+   "speechEnd": 34.311,
+   "words": [
+    {
+     "w": "Then",
+     "start": 32.625,
+     "end": 32.89
+    },
+    {
+     "w": "read",
+     "start": 32.89,
+     "end": 33.155
+    },
+    {
+     "w": "it",
+     "start": 33.155,
+     "end": 33.326
+    },
+    {
+     "w": "to",
+     "start": 33.326,
+     "end": 33.496
+    },
+    {
+     "w": "me",
+     "start": 33.496,
+     "end": 33.88
+    },
+    {
+     "w": "Now",
+     "start": 33.88,
+     "end": 34.311
+    }
+   ],
+   "voice": "am_michael",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b014"
+  },
+  {
+   "id": "ev_1_018",
+   "eventId": "ev_1_018",
+   "who": "Kira",
+   "characterId": "kira",
+   "text": "By the time you hear this, I will already be gone.",
+   "start": 37.731,
+   "end": 41.321,
+   "speechEnd": 41.221,
+   "words": [
+    {
+     "w": "By",
+     "start": 37.731,
+     "end": 37.933
+    },
+    {
+     "w": "the",
+     "start": 37.933,
+     "end": 38.191
+    },
+    {
+     "w": "time",
+     "start": 38.191,
+     "end": 38.506
+    },
+    {
+     "w": "you",
+     "start": 38.506,
+     "end": 38.764
+    },
+    {
+     "w": "hear",
+     "start": 38.764,
+     "end": 39.078
+    },
+    {
+     "w": "this",
+     "start": 39.078,
+     "end": 39.509
+    },
+    {
+     "w": "I",
+     "start": 39.509,
+     "end": 39.656
+    },
+    {
+     "w": "will",
+     "start": 39.656,
+     "end": 39.97
+    },
+    {
+     "w": "already",
+     "start": 39.97,
+     "end": 40.452
+    },
+    {
+     "w": "be",
+     "start": 40.452,
+     "end": 40.654
+    },
+    {
+     "w": "gone",
+     "start": 40.654,
+     "end": 41.221
+    }
+   ],
+   "voice": "af_nicole",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b016"
+  }
+ ],
+ "sfx": [],
+ "music": {
+  "style": "soft",
+  "gain": 0.2
+ },
+ "overlays": {
+  "fadeIn": {
+   "duration": 0.75,
+   "at": 0.30000000000000004
+  },
+  "fadeOut": {
+   "start": 41.591,
+   "duration": 0.6
+  },
+  "endCard": {
+   "at": 42.241,
+   "hold": 2.45,
+   "out": 0.35
+  },
+  "transitions": [
+   {
+    "type": "fadeIn",
+    "at": 0.3,
+    "duration": 0.75,
+    "sceneId": "scene_1"
+   }
+  ]
+ },
+ "cues": {
+  "endCardAt": 42.241,
+  "endCardText": "THE LAST MESSAGE",
+  "endCardSub": "TEST B - THE LAST MESSAGE",
+  "fadeOutAt": 41.591
+ },
+ "diagnostics": [],
+ "stats": {
+  "scenes": 1,
+  "characters": 2,
+  "beats": 16,
+  "shots": 16,
+  "dialogueLines": 10,
+  "sfx": 0,
+  "vfx": 1,
+  "props": 1,
+  "unsupportedActions": 0,
+  "ttsLines": 10,
+  "voiceWordTimingsEstimated": true
+ }
+}

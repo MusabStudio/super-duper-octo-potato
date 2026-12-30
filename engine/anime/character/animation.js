@@ -131,6 +131,131 @@ export const CLIPS = {
   },
 };
 
+// ---------------------------------------------------------------------------
+// Project Zero 4.0 — body-action clips added for the story director.
+// Each returns a rootDrop (metres below the standing root) so poses that lower the body
+// (sit / crouch / kneel / guard) keep the feet on the ground. Blendable like every other clip.
+// ---------------------------------------------------------------------------
+function fromIdle(t, o, fn) {
+  const base = CLIPS.idle(t, o);
+  const p = base.bones;
+  const drop = fn(p, t) || 0;
+  return { bones: p, rootBob: base.rootBob * 0.5, rootDrop: drop, watch: false };
+}
+
+Object.assign(CLIPS, {
+  sit(t, o) {
+    return fromIdle(t, o, (p) => {
+      add(p, 'thighR', -84, 0, -5); add(p, 'thighL', -84, 0, 5);
+      add(p, 'shinR', 86); add(p, 'shinL', 86);
+      add(p, 'footR', 0); add(p, 'footL', 0);
+      add(p, 'spine', 5, 0, 0); add(p, 'chest', 2, 0, 0); add(p, 'head', -3, 2.5 * Math.sin(t * 0.5), 0);
+      add(p, 'armR_upper', -16, 0, 3); add(p, 'armL_upper', -16, 0, -3);
+      add(p, 'armR_fore', -34); add(p, 'armL_fore', -34);
+      add(p, 'handR', -10); add(p, 'handL', -10);
+      return -0.435;
+    });
+  },
+  crouch(t, o) {
+    return fromIdle(t, o, (p) => {
+      add(p, 'thighR', -72, 0, -6); add(p, 'thighL', -72, 0, 6);
+      add(p, 'shinR', 104); add(p, 'shinL', 104);
+      add(p, 'footR', -26); add(p, 'footL', -26);
+      add(p, 'pelvis', 8); add(p, 'spine', 16, 0, 0); add(p, 'chest', 8, 0, 0);
+      add(p, 'neck', -8); add(p, 'head', -16, 3 * Math.sin(t * 0.6), 0);
+      add(p, 'armR_upper', -24, 0, -2); add(p, 'armL_upper', -24, 0, 2);
+      add(p, 'armR_fore', -48); add(p, 'armL_fore', -48);
+      return -0.40;
+    });
+  },
+  kneel(t, o) {
+    return fromIdle(t, o, (p) => {
+      add(p, 'thighR', -86, 0, -4); add(p, 'shinR', 88);
+      add(p, 'thighL', -6, 0, 4); add(p, 'shinL', 96); add(p, 'footL', 30);
+      add(p, 'spine', 6, 0, 0); add(p, 'chest', 3); add(p, 'head', -6, 2 * Math.sin(t * 0.5), 0);
+      add(p, 'armR_upper', -10, 0, -3); add(p, 'armL_upper', -10, 0, 3);
+      add(p, 'armR_fore', -18); add(p, 'armL_fore', -18);
+      return -0.435;
+    });
+  },
+  lean(t, o) {
+    return fromIdle(t, o, (p) => {
+      add(p, 'spine', 12, 0, 0); add(p, 'chest', 8, 0, 0); add(p, 'neck', -6); add(p, 'head', -10, 0, 0);
+      add(p, 'thighR', -10); add(p, 'thighL', -10); add(p, 'shinR', 14); add(p, 'shinL', 14);
+      add(p, 'armR_upper', 8, 0, -3); add(p, 'armL_upper', 8, 0, 3);
+      return -0.03;
+    });
+  },
+  point(t, o) {
+    return fromIdle(t, o, (p) => {
+      add(p, 'clavR', 0, -6, 0);
+      add(p, 'armR_upper', -80, -8, 6); add(p, 'armR_fore', -6); add(p, 'handR', -4, 0, 0);
+      add(p, 'chest', 0, -6, 0); add(p, 'head', -2, -4, 0);
+      const lift = Math.min(1, Math.max(0, (o.clipT ?? 0.4) / 0.28));
+      return 0;
+    });
+  },
+  reach(t, o) {
+    return fromIdle(t, o, (p) => {
+      add(p, 'spine', 9, 0, 0); add(p, 'chest', 6, 0, 0); add(p, 'neck', 4); add(p, 'head', 12, 0, 0);
+      add(p, 'armR_upper', -58, -4, 4); add(p, 'armR_fore', -22); add(p, 'handR', -8);
+      add(p, 'armL_upper', -30, 0, 2); add(p, 'armL_fore', -30);
+      add(p, 'thighR', -12); add(p, 'thighL', -8); add(p, 'shinR', 18); add(p, 'shinL', 12);
+      return -0.06;
+    });
+  },
+  wave(t, o) {
+    return fromIdle(t, o, (p) => {
+      const w = Math.sin(t * 7.5);
+      add(p, 'clavL', 0, 0, 8);
+      add(p, 'armL_upper', -12, 0, 122 + 4 * w); add(p, 'armL_fore', -8, 0, 34 + 22 * w); add(p, 'handL', 0, 0, 12 * w);
+      add(p, 'chest', 0, 5, -2); add(p, 'head', -1, 6, 4);
+      add(p, 'armR_upper', 2, 0, -5);
+      return 0;
+    });
+  },
+  raiseHand(t, o) {
+    return fromIdle(t, o, (p) => {
+      add(p, 'clavR', 0, 0, -8);
+      add(p, 'armR_upper', -152, 0, -10); add(p, 'armR_fore', -12); add(p, 'handR', -6);
+      add(p, 'chest', -2, -3, 0); add(p, 'head', -6, -3, 0);
+      return 0;
+    });
+  },
+  guard(t, o) {
+    return fromIdle(t, o, (p) => {
+      add(p, 'spine', 12); add(p, 'chest', 6); add(p, 'neck', 2); add(p, 'head', 8);
+      add(p, 'clavR', 0, 0, 6); add(p, 'clavL', 0, 0, -6);
+      add(p, 'armR_upper', -92, 0, 26); add(p, 'armR_fore', -104, 0, -18); add(p, 'handR', -10);
+      add(p, 'armL_upper', -92, 0, -26); add(p, 'armL_fore', -104, 0, 18); add(p, 'handL', -10);
+      add(p, 'thighR', -20, 0, -6); add(p, 'thighL', -16, 0, 6); add(p, 'shinR', 34); add(p, 'shinL', 28);
+      return -0.10;
+    });
+  },
+  jump(t, o) {
+    return fromIdle(t, o, (p) => {
+      add(p, 'thighR', -42, 0, -4); add(p, 'thighL', -26, 0, 4);
+      add(p, 'shinR', 72); add(p, 'shinL', 56);
+      add(p, 'footR', 18); add(p, 'footL', 14);
+      add(p, 'spine', 8); add(p, 'chest', 4); add(p, 'head', -8);
+      add(p, 'armR_upper', -36, 0, -22); add(p, 'armL_upper', -36, 0, 22);
+      add(p, 'armR_fore', -36); add(p, 'armL_fore', -36);
+      return 0;
+    });
+  },
+  flinch(t, o) {
+    return fromIdle(t, o, (p) => {
+      add(p, 'spine', -12); add(p, 'chest', -8); add(p, 'neck', 5); add(p, 'head', 7, 0, 0);
+      add(p, 'armR_upper', 10, 0, -16); add(p, 'armL_upper', 10, 0, 16);
+      add(p, 'armR_fore', -44); add(p, 'armL_fore', -44);
+      add(p, 'thighR', -14, 0, -5); add(p, 'thighL', -10, 0, 5); add(p, 'shinR', 24); add(p, 'shinL', 18);
+      return -0.05;
+    });
+  },
+});
+
+export const POSE_CLIPS = ['sit', 'crouch', 'kneel', 'lean', 'point', 'reach', 'wave', 'raiseHand', 'guard', 'jump', 'flinch'];
+
 // Facial expression presets (blendable): browTilt = radians added to the confident rest angle,
 // browY = metres, eyeOpen = lid aperture 0..1, iris = iris scale, mouth* = decal params.
 export const EXPRESSIONS = {
@@ -201,6 +326,7 @@ export function updateCharacter(ch, t, s = {}) {
   const A = mk(clipName);
   let pose = A.bones;
   let rootBob = A.rootBob || 0;
+  let rootDrop = A.rootDrop || 0;
   let watch = !!A.watch;
   let faceState = s;
   let moving = A.moving ?? 0;
@@ -210,6 +336,7 @@ export function updateCharacter(ch, t, s = {}) {
     const k = smooth(clamp01(s.blend ?? 0));
     pose = blendPose(B.bones, A.bones, k);
     rootBob = lerp(B.rootBob || 0, rootBob, k);
+    rootDrop = lerp(B.rootDrop || 0, rootDrop, k);
     watch = (s.watch ?? (k > 0.5 ? A.watch : B.watch)) ?? false;
     if (s.face) faceState = { ...s, ...(k > 0.5 ? (s.face.to || {}) : (s.face.from || {})) };
   }
@@ -246,7 +373,7 @@ export function updateCharacter(ch, t, s = {}) {
     }
   }
   // root transform
-  ch.rig.root.position.set(s.rootX ?? 0, (s.rootY ?? 0) + rootBob, s.rootZ ?? 0);
+  ch.rig.root.position.set(s.rootX ?? 0, (s.rootY ?? 0) + rootBob + rootDrop, s.rootZ ?? 0);
   ch.rig.root.rotation.set(0, (s.rootYaw ?? 0) * D2R, 0);
 
   // face

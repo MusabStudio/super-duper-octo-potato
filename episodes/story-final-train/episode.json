@@ -1,0 +1,41 @@
+{
+ "id": "story-final-train",
+ "mode": "story",
+ "title": "The Final Train",
+ "tag": "TEST C - THE FINAL TRAIN",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 21.757,
+ "tts": "kokoro",
+ "lang": "en-us",
+ "voice": "am_michael",
+ "voiceSpeed": 1.04,
+ "music": {
+  "style": "tense",
+  "gain": 0.26
+ },
+ "lines": [],
+ "fx": [
+  {
+   "type": "horn",
+   "at": 3.034,
+   "gain": 0.5,
+   "dur": 3
+  },
+  {
+   "type": "rumble",
+   "at": 6.154,
+   "gain": 0.52,
+   "dur": 2.8
+  },
+  {
+   "type": "horn",
+   "at": 15.157,
+   "gain": 0.5,
+   "dur": 3
+  }
+ ]
+}

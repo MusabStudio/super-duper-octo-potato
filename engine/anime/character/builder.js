@@ -4,6 +4,7 @@ import { makeCharacterMaterials } from './materials.js';
 import { createRig, REST } from './rig.js';
 import { buildBody } from './body.js';
 import { buildClothing, buildWatch } from './clothing.js';
+import { buildExtras } from './extras.js';
 import { buildHead } from './head.js';
 import { buildHair } from './hair.js';
 import { addOutline } from '../toon.js';
@@ -89,6 +90,8 @@ export const CharacterBuilder = {
     const cloth = buildClothing(mats);
     attachParts(rig, body.parts);
     attachParts(rig, cloth.parts);
+    const extras = buildExtras(mats, def);
+    attachParts(rig, extras.parts);
 
     // ---- pocket watch (left hand) ----
     const watch = buildWatch(mats);

@@ -1,0 +1,663 @@
+{
+ "version": "4.0",
+ "title": "The Final Train",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 21.757,
+ "contentEnd": 18.157,
+ "overlays": {
+  "fadeOut": {
+   "start": 18.307,
+   "duration": 0.6
+  },
+  "endCard": {
+   "at": 18.957,
+   "hold": 2.45,
+   "out": 0.35
+  }
+ },
+ "cast": [
+  {
+   "id": "ren",
+   "name": "Ren",
+   "presetId": "ren",
+   "generated": false,
+   "voice": "am_puck",
+   "personality": "anxious",
+   "defaultExpression": "alert",
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "scale": 1,
+   "def": {
+    "name": "ren",
+    "skin": "#e8c9a8",
+    "face": {
+     "jawTaper": 0.62,
+     "jawDepth": 0.37,
+     "chinPush": 0.009,
+     "cheek": 0.006
+    },
+    "eyes": {
+     "preset": "round",
+     "color": "#5b8fe8",
+     "glow": 0.28
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#23262e",
+     "streak": "#c7d4f0",
+     "streakSide": -1,
+     "length": "short"
+    },
+    "browThickness": 0.0032,
+    "outfit": {
+     "type": "long_coat",
+     "scarf": "#b33a32",
+     "palette": {
+      "coat": "#1f4a4f",
+      "lapel": "#d7c27a",
+      "shirt": "#e8e4da",
+      "trousers": "#20242c",
+      "boots": "#3b2f2a",
+      "sole": "#111214",
+      "gloves": "#1a1d24",
+      "belt": "#252b2e",
+      "silver": "#d9dde6"
+     }
+    },
+    "scale": 1
+   }
+  },
+  {
+   "id": "the-stranger",
+   "name": "The Stranger",
+   "presetId": "stranger",
+   "generated": false,
+   "voice": "am_onyx",
+   "personality": "menacing",
+   "defaultExpression": "serious",
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "scale": 1.12,
+   "def": {
+    "name": "the-stranger",
+    "skin": "#b8b3aa",
+    "face": {
+     "jawTaper": 0.52,
+     "jawDepth": 0.44,
+     "chinPush": 0.014,
+     "cheek": -0.002
+    },
+    "eyes": {
+     "preset": "aggressive",
+     "color": "#ff5a3c",
+     "glow": 0.8,
+     "overrides": {
+      "w": 0.045,
+      "top": 0.58,
+      "bot": 0.36,
+      "tilt": 0.14
+     }
+    },
+    "hair": {
+     "style": "spiked",
+     "color": "#0b0c10",
+     "streak": "#3a3a42",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0042,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#17171c",
+     "palette": {
+      "coat": "#5a1f24",
+      "lapel": "#2a2a30",
+      "shirt": "#0d0d10",
+      "trousers": "#111114",
+      "boots": "#1a1a1e",
+      "sole": "#08080a",
+      "gloves": "#0c0c0e",
+      "belt": "#1c1c20",
+      "silver": "#6a6a72"
+     }
+    },
+    "scale": 1.12
+   }
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "train_station",
+   "label": "Deserted Train Platform",
+   "time": "night",
+   "features": [
+    "tracks",
+    "platform",
+    "canopy",
+    "bench",
+    "station_sign",
+    "lamps",
+    "fog",
+    "mist",
+    "lamp"
+   ],
+   "atmosphere": [
+    "fog",
+    "mist"
+   ],
+   "lighting": {
+    "mood": "suspenseful",
+    "primaryColor": "#6f9cff"
+   },
+   "anchors": {
+    "spawn": {
+     "x": 0.55,
+     "z": 6.4
+    },
+    "entry": {
+     "x": 0.35,
+     "z": 3.4
+    },
+    "slot0": {
+     "x": 0.15,
+     "z": 0.25
+    },
+    "slot1": {
+     "x": 0,
+     "z": -16.2
+    },
+    "far": {
+     "x": 0,
+     "z": -16.2
+    },
+    "rail": {
+     "x": -2.6,
+     "z": -4.2
+    },
+    "center": {
+     "x": 0,
+     "z": -7
+    },
+    "sign": {
+     "x": 1.55,
+     "z": -3.2
+    }
+   },
+   "stage": {
+    "slots": [
+     "slot0",
+     "far"
+    ],
+    "entry": {
+     "spawn": "spawn",
+     "threshold": "entry",
+     "inside": "slot0"
+    },
+    "approach": "slot0",
+    "far": "far",
+    "defaultFacing": {
+     "slot0": 0,
+     "far": 0
+    }
+   },
+   "camera": {
+    "establish": {
+     "posFrom": [
+      1,
+      2.55,
+      8.9
+     ],
+     "posTo": [
+      0.55,
+      2.1,
+      7.2
+     ],
+     "look": [
+      0,
+      1.9,
+      -7.5
+     ],
+     "lookTo": [
+      0,
+      1.7,
+      -9
+     ],
+     "fov": [
+      39,
+      36
+     ]
+    },
+    "interaction": {
+     "slot0": {
+      "x": 0.15,
+      "z": 0.25
+     },
+     "facingTarget": "far"
+    }
+   },
+   "envIntent": "deserted train platform at night: rails, canopy, lamps, bench, sign, long foggy vanishing point",
+   "props": [],
+   "guessed": false
+  }
+ ],
+ "props": [],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "index": 0,
+   "title": "The Last Platform",
+   "environmentId": "env_1",
+   "envType": "train_station",
+   "time": "night",
+   "start": 0.55,
+   "end": 18.157,
+   "duration": 17.607,
+   "characters": [
+    "ren",
+    "the-stranger"
+   ],
+   "cameraCharacters": [
+    "the-stranger"
+   ],
+   "staging": {
+    "actors": {
+     "ren": {
+      "slot": "slot0",
+      "hint": null,
+      "initial": {
+       "x": 0.55,
+       "z": 6.4,
+       "yaw": -177.65,
+       "visible": true,
+       "hidden": false
+      },
+      "spawn": {
+       "x": 0.55,
+       "z": 6.4
+      }
+     },
+     "the-stranger": {
+      "slot": "anchor",
+      "hint": "far end of the platform",
+      "initial": {
+       "x": 0,
+       "z": -16.2,
+       "yaw": 0,
+       "visible": false,
+       "hidden": true
+      },
+      "spawn": {
+       "x": 0.55,
+       "z": 6.4
+      }
+     }
+    }
+   },
+   "beats": [
+    {
+     "id": "scene_1_b001",
+     "eventId": "ev_1_001",
+     "type": "move",
+     "action": "RUN",
+     "actorId": "ren",
+     "start": 0.55,
+     "end": 2.384,
+     "duration": 1.834,
+     "params": {
+      "clip": "run",
+      "speed": 3.36,
+      "speedScale": 1,
+      "from": {
+       "x": 0.55,
+       "z": 6.4,
+       "yaw": -177.65
+      },
+      "to": {
+       "x": 0.15,
+       "z": 0.25,
+       "yaw": -176.279
+      },
+      "moveYaw": -176.279,
+      "arrivalYaw": -176.279,
+      "moveDuration": 1.834,
+      "distance": 6.163,
+      "targetId": null,
+      "destKind": "anchor:slot0",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [],
+     "sourceText": "Ren runs toward the platform."
+    },
+    {
+     "id": "scene_1_b002",
+     "eventId": "ev_1_003",
+     "type": "state",
+     "action": "STOP",
+     "actorId": "ren",
+     "start": 2.484,
+     "end": 2.934,
+     "duration": 0.45,
+     "params": {
+      "decelerate": true,
+      "slow": true,
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_1_b001"
+     ],
+     "sourceText": "Ren slows down and stops."
+    },
+    {
+     "id": "scene_1_b003",
+     "eventId": "ev_1_004",
+     "type": "sound",
+     "action": "SOUND_TRAIN_HORN",
+     "actorId": "ren",
+     "start": 3.034,
+     "end": 6.034,
+     "duration": 3,
+     "params": {
+      "soundKind": "train_horn",
+      "fx": "horn",
+      "gain": 0.5,
+      "listenerId": "ren",
+      "origin": "through",
+      "originAnchor": null,
+      "label": "Distant train horn",
+      "slow": false
+     },
+     "dependsOn": [
+      "scene_1_b002"
+     ],
+     "sourceText": "Ren hears a distant train horn echo through the station."
+    },
+    {
+     "id": "scene_1_b004",
+     "eventId": "ev_1_005",
+     "type": "sound",
+     "action": "SOUND_RUMBLE",
+     "actorId": "ren",
+     "start": 6.154,
+     "end": 8.954,
+     "duration": 2.8,
+     "params": {
+      "soundKind": "rumble",
+      "fx": "rumble",
+      "gain": 0.52,
+      "listenerId": "ren",
+      "origin": "from",
+      "originAnchor": null,
+      "label": "Low rumble",
+      "slow": false
+     },
+     "dependsOn": [
+      "scene_1_b003"
+     ],
+     "sourceText": "Ren hears a low rumble echo from the railway."
+    },
+    {
+     "id": "scene_1_b005",
+     "eventId": "ev_1_006",
+     "type": "state",
+     "action": "LOOK_AT",
+     "actorId": "ren",
+     "start": 9.074,
+     "end": 9.474,
+     "duration": 0.4,
+     "params": {
+      "turn": {
+       "fromYaw": -176.279,
+       "toYaw": -148.285,
+       "delta": 27.994,
+       "deltaDeg": 27.994,
+       "slow": false,
+       "lookTarget": "rail",
+       "lookKind": "anchor"
+      },
+      "lookTarget": "rail",
+      "lookKind": "anchor",
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_1_b004"
+     ],
+     "sourceText": "Ren looks toward the railway."
+    },
+    {
+     "id": "scene_1_b006",
+     "eventId": "ev_1_007",
+     "type": "camera",
+     "action": "CAMERA_REVEAL",
+     "actorId": "the-stranger",
+     "start": 9.574,
+     "end": 12.374,
+     "duration": 2.8,
+     "params": {
+      "directive": "reveal",
+      "subjectType": "character",
+      "subjectId": "the-stranger",
+      "propKind": null,
+      "anchorKey": null,
+      "subjectRef": "the Stranger.",
+      "slow": true,
+      "pace": "slow",
+      "revealId": "the-stranger"
+     },
+     "dependsOn": [
+      "scene_1_b005"
+     ],
+     "sourceText": "The camera slowly reveals the Stranger."
+    },
+    {
+     "id": "scene_1_b007",
+     "eventId": "ev_1_008",
+     "type": "emotion",
+     "action": "EMOTION",
+     "actorId": "ren",
+     "start": 12.494,
+     "end": 13.344,
+     "duration": 0.85,
+     "params": {
+      "expression": "fear",
+      "word": "fear",
+      "intensity": 0.95,
+      "from": "alert",
+      "flinch": 0.45,
+      "appearId": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b006"
+     ],
+     "sourceText": "Ren's expression changes to fear."
+    },
+    {
+     "id": "scene_1_b008",
+     "eventId": "ev_1_009",
+     "type": "move",
+     "action": "RETREAT",
+     "actorId": "ren",
+     "start": 13.424,
+     "end": 15.057,
+     "duration": 1.633,
+     "params": {
+      "clip": "walk",
+      "speed": 0.766,
+      "speedScale": 0.66,
+      "from": {
+       "x": 0.15,
+       "z": 0.25,
+       "yaw": -148.285
+      },
+      "to": {
+       "x": 0.807,
+       "z": 1.313,
+       "yaw": 31.715
+      },
+      "moveYaw": 31.715,
+      "arrivalYaw": 31.715,
+      "moveDuration": 1.633,
+      "distance": 1.25,
+      "targetId": null,
+      "destKind": "retreat",
+      "pace": "slow",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b007"
+     ],
+     "sourceText": "Ren backs away slowly."
+    },
+    {
+     "id": "scene_1_b009",
+     "eventId": "ev_1_010",
+     "type": "sound",
+     "action": "SOUND_TRAIN_HORN",
+     "actorId": "ren",
+     "start": 15.157,
+     "end": 18.157,
+     "duration": 3,
+     "params": {
+      "soundKind": "train_horn",
+      "fx": "horn",
+      "gain": 0.5,
+      "listenerId": "ren",
+      "origin": "behind",
+      "originAnchor": "spawn",
+      "label": "Distant train horn",
+      "slow": false
+     },
+     "dependsOn": [
+      "scene_1_b008"
+     ],
+     "sourceText": "A train horn blares behind him."
+    }
+   ],
+   "transitions": {
+    "in": {
+     "type": "fadeIn",
+     "duration": 0.7,
+     "at": 0.35
+    },
+    "out": {
+     "type": "fadeOut",
+     "duration": 0.5,
+     "at": 18.157
+    }
+   },
+   "environmentRequest": {
+    "type": "train_station",
+    "time": "night",
+    "features": [
+     "tracks",
+     "platform",
+     "canopy",
+     "bench",
+     "station_sign",
+     "lamps",
+     "fog",
+     "mist",
+     "lamp"
+    ],
+    "atmosphere": [
+     "fog",
+     "mist"
+    ],
+    "lighting": {
+     "mood": "suspenseful",
+     "primaryColor": "#6f9cff"
+    }
+   }
+  }
+ ],
+ "dialogue": [],
+ "sfx": [
+  {
+   "type": "horn",
+   "at": 3.034,
+   "gain": 0.5,
+   "dur": 3,
+   "beatId": "scene_1_b003",
+   "kind": "train_horn",
+   "label": "Distant train horn"
+  },
+  {
+   "type": "rumble",
+   "at": 6.154,
+   "gain": 0.52,
+   "dur": 2.8,
+   "beatId": "scene_1_b004",
+   "kind": "rumble",
+   "label": "Low rumble"
+  },
+  {
+   "type": "horn",
+   "at": 15.157,
+   "gain": 0.5,
+   "dur": 3,
+   "beatId": "scene_1_b009",
+   "kind": "train_horn",
+   "label": "Distant train horn"
+  }
+ ],
+ "unsupported": [],
+ "diagnostics": []
+}

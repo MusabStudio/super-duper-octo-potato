@@ -1,0 +1,329 @@
+{
+ "version": "4.0",
+ "kind": "capabilities-report",
+ "story": "The Last Message",
+ "storyDir": "episodes/story-last-message",
+ "generatedBy": "tools/story.mjs",
+ "characters": [
+  {
+   "id": "elian",
+   "name": "Elian",
+   "presetId": "elian",
+   "generated": false,
+   "voice": "am_michael",
+   "personality": "reserved",
+   "defaultExpression": "serious",
+   "scale": 1,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "notSupportedByRig": [
+    "handTarget",
+    "objectInteraction",
+    "fingerBones",
+    "skinnedMesh",
+    "footIK"
+   ]
+  },
+  {
+   "id": "kira",
+   "name": "Kira",
+   "presetId": "kira",
+   "generated": false,
+   "voice": "af_nicole",
+   "personality": "warm",
+   "defaultExpression": "calm",
+   "scale": 1,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "notSupportedByRig": [
+    "handTarget",
+    "objectInteraction",
+    "fingerBones",
+    "skinnedMesh",
+    "footIK"
+   ]
+  }
+ ],
+ "rigCapabilities": [
+  "idle",
+  "walk",
+  "run",
+  "watch",
+  "lookup",
+  "alert",
+  "rootMovement",
+  "orientation",
+  "look",
+  "expression",
+  "blink",
+  "gaze",
+  "lipsync",
+  "secondaryMotion",
+  "eyeGlow",
+  "groundPlacement",
+  "positionTarget",
+  "facingTarget"
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "interior_room",
+   "label": "Small Interior Room",
+   "time": "dusk",
+   "guessedType": false,
+   "features": [
+    "window",
+    "table",
+    "chair",
+    "lamp",
+    "stone_floor",
+    "dust"
+   ],
+   "atmosphere": [
+    "dust"
+   ],
+   "supportedFeatures": [
+    "window",
+    "table",
+    "chair",
+    "lamp",
+    "stone_floor",
+    "door",
+    "fog",
+    "dust",
+    "rain"
+   ],
+   "timePresets": [
+    "day",
+    "dusk",
+    "night"
+   ]
+  }
+ ],
+ "actionsUsed": [
+  {
+   "action": "ENTER",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_002"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Walk in from off-stage spawn to the scene slot (or the referenced target)."
+  },
+  {
+   "action": "APPROACH",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_004"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Walk to a comfortable conversation distance from a character or anchor."
+  },
+  {
+   "action": "LOOK_AT",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_011"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Turn head/gaze (and body if behind) toward a character, prop or anchor."
+  }
+ ],
+ "actionRegistry": {
+  "supported": [
+   "ENTER",
+   "EXIT",
+   "WALK",
+   "RUN",
+   "APPROACH",
+   "RETREAT",
+   "STOP",
+   "TURN",
+   "FOLLOW",
+   "MOVE_TO",
+   "LOOK_AT",
+   "LOOK_AWAY",
+   "STAND",
+   "SIT",
+   "CROUCH",
+   "KNEEL",
+   "JUMP",
+   "LAND",
+   "LEAN",
+   "POINT",
+   "REACH",
+   "WAVE",
+   "RAISE_HAND",
+   "LOWER_HAND",
+   "OPEN_EYES",
+   "APPROACH_OBJECT",
+   "SURPRISE",
+   "FEAR",
+   "ANGER",
+   "CONFUSION",
+   "SADNESS",
+   "RELIEF",
+   "DETERMINATION",
+   "CURIOSITY",
+   "SUSPICION",
+   "DRAMATIC_ENTRANCE",
+   "SLOW_TURN",
+   "SLOW_WALK",
+   "FREEZE_IN_PLACE",
+   "LOOK_UP",
+   "LOOK_BEHIND",
+   "REVEAL",
+   "APPROACH_CAMERA",
+   "BLOCK",
+   "DASH",
+   "DODGE"
+  ],
+  "unsupported": [
+   "PICK_UP",
+   "DROP",
+   "HOLD",
+   "PLACE",
+   "OPEN",
+   "CLOSE",
+   "TOUCH",
+   "INTERACT_WITH",
+   "EVADE",
+   "ENERGY_CHARGE",
+   "ENERGY_RELEASE",
+   "IMPACT_REACTION",
+   "FALL",
+   "RECOVERY"
+  ]
+ },
+ "unsupportedInPlan": [],
+ "vfxPresets": [
+  {
+   "name": "mist",
+   "label": "Mist",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "dust",
+   "label": "Dust",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "rain",
+   "label": "Rain",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "sparks",
+   "label": "Sparks",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "glow",
+   "label": "Glow",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "energyAura",
+   "label": "Energy Aura",
+   "approximation": true,
+   "note": null
+  },
+  {
+   "name": "lightBurst",
+   "label": "Light Burst",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "groundRipple",
+   "label": "Ground Ripple",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "magicCircle",
+   "label": "Magic Circle",
+   "approximation": true,
+   "note": null
+  },
+  {
+   "name": "crack",
+   "label": "Environmental Crack",
+   "approximation": true,
+   "note": null
+  },
+  {
+   "name": "shockwave",
+   "label": "Shockwave",
+   "approximation": true,
+   "note": "Stylised ring + sphere pulse, not a physical simulation."
+  },
+  {
+   "name": "screenFlash",
+   "label": "Screen Flash",
+   "approximation": false,
+   "note": null
+  }
+ ],
+ "limitations": [
+  "Segmented rigid character rig: no hand-target IK, no finger bones, no skinned mesh, no foot IK.",
+  "Object interactions (PICK_UP, DROP, HOLD, PLACE, OPEN, CLOSE, TOUCH, INTERACT_WITH, EVADE, ENERGY_CHARGE, ENERGY_RELEASE, IMPACT_REACTION, FALL, RECOVERY) are reported as unsupported and never executed.",
+  "Shockwave, magicCircle, energyAura and crack VFX are stylised approximations.",
+  "The markdown story interpreter is rule-based (pattern grammar), not a language model; unmatched sentences are reported as unknown events.",
+  "Kokoro TTS provides line durations only; word timings inside each line are estimated proportionally unless the edge engine is used.",
+  "Videos are 1080x1920 at the project fps; all rendering is local (Three.js in headless Chromium + ffmpeg)."
+ ]
+}

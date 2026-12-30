@@ -1,0 +1,330 @@
+{
+ "version": "4.0",
+ "project": {
+  "title": "The Abandoned Temple",
+  "duration": null,
+  "style": "anime",
+  "fps": 24,
+  "aspectRatio": "9:16",
+  "tag": "TEST A - THE ABANDONED TEMPLE",
+  "source": "The Abandoned Temple",
+  "format": "markdown",
+  "id": "story-temple",
+  "tts": "kokoro",
+  "voice": "am_michael",
+  "voiceSpeed": 1.04,
+  "lang": "en-us",
+  "options": {
+   "tail": 3.4
+  }
+ },
+ "cast": [
+  {
+   "id": "kael",
+   "name": "Kael",
+   "description": "a wandering warrior with a rust-brown coat and an old cape (preset: kael, voice: am_fenrir)",
+   "archetype": null,
+   "preset": null,
+   "voice": null,
+   "defaultExpression": null,
+   "personality": null,
+   "appearance": {},
+   "implicit": false
+  },
+  {
+   "id": "the-hollow-guardian",
+   "name": "The Hollow Guardian",
+   "description": "a towering ancient creature with horns and glowing teal eyes (preset: creature, voice: am_onyx)",
+   "archetype": null,
+   "preset": null,
+   "voice": null,
+   "defaultExpression": null,
+   "personality": null,
+   "appearance": {},
+   "implicit": false
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "temple",
+   "time": "night",
+   "features": [
+    "broken_pillars",
+    "large_entrance",
+    "pillars",
+    "dust",
+    "fog"
+   ],
+   "atmosphere": [
+    "fog",
+    "dust"
+   ],
+   "lighting": {
+    "mood": "eerie",
+    "primaryColor": "#6f9cff"
+   },
+   "props": [],
+   "sourceText": "an ancient temple in the night, with broken pillars, a large entrance, fog and dust. Eerie, blue moonlight."
+  }
+ ],
+ "props": [],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "The Temple At Night",
+   "environmentId": "env_1",
+   "characters": [
+    "kael",
+    "the-hollow-guardian"
+   ],
+   "events": [
+    {
+     "type": "action",
+     "actorId": "kael",
+     "action": "APPROACH",
+     "targetRef": "the temple",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Kael approaches the temple.",
+     "id": "ev_1_001",
+     "order": 1
+    },
+    {
+     "type": "presence",
+     "actorId": "the-hollow-guardian",
+     "targetRef": "far end",
+     "at": false,
+     "anchorOnly": true,
+     "hidden": true,
+     "sourceText": "The Hollow Guardian lurks in the shadows at the far end.",
+     "id": "ev_1_002",
+     "order": 2
+    },
+    {
+     "type": "action",
+     "actorId": "kael",
+     "action": "ENTER",
+     "targetRef": "the temple",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Kael enters the temple.",
+     "id": "ev_1_003",
+     "order": 3
+    },
+    {
+     "type": "action",
+     "actorId": "kael",
+     "action": "WALK",
+     "targetRef": "forward",
+     "targetType": "direction",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false,
+      "direction": "forward"
+     },
+     "sourceText": "He walks forward.",
+     "id": "ev_1_004",
+     "order": 4
+    },
+    {
+     "type": "sound",
+     "soundKind": "mysterious",
+     "listenerId": "kael",
+     "origin": "behind",
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "A mysterious sound echoes behind him.",
+     "id": "ev_1_005",
+     "order": 5
+    },
+    {
+     "type": "action",
+     "actorId": "kael",
+     "action": "STOP",
+     "targetRef": null,
+     "targetType": "none",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "He stops.",
+     "id": "ev_1_006",
+     "order": 6
+    },
+    {
+     "type": "action",
+     "actorId": "kael",
+     "action": "TURN",
+     "targetRef": "the entrance",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "He turns toward the entrance.",
+     "id": "ev_1_007",
+     "order": 7
+    },
+    {
+     "type": "camera",
+     "directive": "reveal",
+     "subjectType": "character",
+     "subjectId": "the-hollow-guardian",
+     "propKind": null,
+     "anchorRef": null,
+     "subjectRef": "the Hollow Guardian.",
+     "modifiers": {
+      "pace": "slow",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The camera slowly reveals the Hollow Guardian.",
+     "id": "ev_1_008",
+     "order": 8
+    },
+    {
+     "type": "action",
+     "actorId": "the-hollow-guardian",
+     "action": "OPEN_EYES",
+     "targetRef": null,
+     "targetType": "none",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The Hollow Guardian opens its eyes.",
+     "id": "ev_1_009",
+     "order": 9
+    },
+    {
+     "type": "action",
+     "actorId": "kael",
+     "action": "RETREAT",
+     "targetRef": "slowly",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "slow",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Kael backs away slowly.",
+     "id": "ev_1_010",
+     "order": 10
+    },
+    {
+     "type": "emotion",
+     "actorId": "kael",
+     "expression": "fear",
+     "word": "frightened",
+     "intensity": 0.95,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Kael looks frightened.",
+     "id": "ev_1_011",
+     "order": 11
+    },
+    {
+     "type": "sound",
+     "soundKind": "rumble",
+     "listenerId": "kael",
+     "origin": "behind",
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "A low rumble echoes behind him.",
+     "id": "ev_1_012",
+     "order": 12
+    }
+   ],
+   "dialogue": [],
+   "cameraRequirements": [
+    "ev_1_008"
+   ],
+   "lighting": {
+    "mood": "eerie",
+    "primaryColor": "#6f9cff"
+   },
+   "transitions": {
+    "in": {
+     "type": "fade",
+     "duration": 0.5
+    },
+    "out": {
+     "type": "fade",
+     "duration": 0.8
+    }
+   },
+   "source": {
+    "settingText": "an ancient temple in the night, with broken pillars, a large entrance, fog and dust. Eerie, blue moonlight."
+   }
+  }
+ ],
+ "audio": {
+  "music": {
+   "style": "tense",
+   "gain": 0.24
+  }
+ },
+ "directorialStyle": {
+  "cameraRules": "context-sensitive",
+  "continuity": "180-degree",
+  "framing": "9:16 safe margins",
+  "pacing": "cinematic"
+ },
+ "diagnostics": {
+  "notes": [],
+  "ambiguities": [],
+  "unknown": [],
+  "unsupportedInterpretations": [],
+  "validation": {
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "suggestions": [],
+   "info": [],
+   "diagnostics": []
+  }
+ }
+}

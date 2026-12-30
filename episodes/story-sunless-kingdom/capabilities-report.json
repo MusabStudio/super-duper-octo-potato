@@ -1,0 +1,583 @@
+{
+ "version": "4.0",
+ "kind": "capabilities-report",
+ "story": "The Kingdom Without a Sun",
+ "storyDir": "episodes/story-sunless-kingdom",
+ "generatedBy": "tools/story.mjs",
+ "characters": [
+  {
+   "id": "tarin",
+   "name": "Tarin",
+   "presetId": "traveler",
+   "generated": false,
+   "voice": "am_puck",
+   "personality": "curious",
+   "defaultExpression": "serious",
+   "scale": 0.99,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "notSupportedByRig": [
+    "handTarget",
+    "objectInteraction",
+    "fingerBones",
+    "skinnedMesh",
+    "footIK"
+   ]
+  },
+  {
+   "id": "the-blind-king",
+   "name": "The Blind King",
+   "presetId": "king",
+   "generated": false,
+   "voice": "am_adam",
+   "personality": "solemn",
+   "defaultExpression": "serious",
+   "scale": 1.04,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "notSupportedByRig": [
+    "handTarget",
+    "objectInteraction",
+    "fingerBones",
+    "skinnedMesh",
+    "footIK"
+   ]
+  },
+  {
+   "id": "the-keeper",
+   "name": "The Keeper",
+   "presetId": "keeper",
+   "generated": false,
+   "voice": "am_onyx",
+   "personality": "guarded",
+   "defaultExpression": "serious",
+   "scale": 1.05,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "notSupportedByRig": [
+    "handTarget",
+    "objectInteraction",
+    "fingerBones",
+    "skinnedMesh",
+    "footIK"
+   ]
+  },
+  {
+   "id": "the-sun-warden",
+   "name": "The Sun Warden",
+   "presetId": "warden",
+   "generated": false,
+   "voice": "am_fenrir",
+   "personality": "ancient",
+   "defaultExpression": "serious",
+   "scale": 1.7,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "notSupportedByRig": [
+    "handTarget",
+    "objectInteraction",
+    "fingerBones",
+    "skinnedMesh",
+    "footIK"
+   ]
+  }
+ ],
+ "rigCapabilities": [
+  "idle",
+  "walk",
+  "run",
+  "watch",
+  "lookup",
+  "alert",
+  "rootMovement",
+  "orientation",
+  "look",
+  "expression",
+  "blink",
+  "gaze",
+  "lipsync",
+  "secondaryMotion",
+  "eyeGlow",
+  "groundPlacement",
+  "positionTarget",
+  "facingTarget"
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "sunless_kingdom",
+   "label": "Sunless Kingdom Square",
+   "time": "night",
+   "guessedType": false,
+   "features": [
+    "cobblestone",
+    "houses",
+    "citadel_gate",
+    "sun_monument",
+    "banners",
+    "braziers",
+    "fog",
+    "mist"
+   ],
+   "atmosphere": [
+    "fog",
+    "mist"
+   ],
+   "supportedFeatures": [
+    "cobblestone",
+    "houses",
+    "citadel_gate",
+    "sun_monument",
+    "banners",
+    "braziers",
+    "fog",
+    "mist",
+    "rain",
+    "moon",
+    "stars"
+   ],
+   "timePresets": [
+    "day",
+    "dusk",
+    "night"
+   ]
+  },
+  {
+   "id": "env_2",
+   "type": "throne_hall",
+   "label": "Old Throne Hall",
+   "time": "night",
+   "guessedType": false,
+   "features": [
+    "stone_floor",
+    "pillars",
+    "tall_windows",
+    "throne",
+    "banners",
+    "candles",
+    "dust",
+    "moon",
+    "window"
+   ],
+   "atmosphere": [
+    "dust"
+   ],
+   "supportedFeatures": [
+    "stone_floor",
+    "pillars",
+    "tall_windows",
+    "throne",
+    "banners",
+    "candles",
+    "dust",
+    "fog",
+    "mist"
+   ],
+   "timePresets": [
+    "day",
+    "dusk",
+    "night"
+   ]
+  },
+  {
+   "id": "env_3",
+   "type": "underground_chamber",
+   "label": "Underground Chamber",
+   "time": "night",
+   "guessedType": false,
+   "features": [
+    "stone_floor",
+    "crystals",
+    "puddle",
+    "stalactites",
+    "mist",
+    "fog",
+    "artificial_sun",
+    "stone_stairs"
+   ],
+   "atmosphere": [
+    "mist",
+    "fog"
+   ],
+   "supportedFeatures": [
+    "stone_floor",
+    "crystals",
+    "puddle",
+    "stalactites",
+    "mist",
+    "fog",
+    "dust",
+    "fireflies",
+    "rain",
+    "artificial_sun",
+    "stone_stairs"
+   ],
+   "timePresets": [
+    "day",
+    "dusk",
+    "night"
+   ]
+  }
+ ],
+ "actionsUsed": [
+  {
+   "action": "ENTER",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_002",
+    "ev_2_004",
+    "ev_3_002"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Walk in from off-stage spawn to the scene slot (or the referenced target)."
+  },
+  {
+   "action": "WALK",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_003",
+    "ev_3_003"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Walk toward a target position/character/anchor at stride-matched walk speed."
+  },
+  {
+   "action": "LOOK_UP",
+   "support": "supported",
+   "category": "cinematic",
+   "events": [
+    "ev_1_004"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Tilt the head and gaze upward (uses the exact lookup clip)."
+  },
+  {
+   "action": "LOOK_AT",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_007",
+    "ev_2_013"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Turn head/gaze (and body if behind) toward a character, prop or anchor."
+  },
+  {
+   "action": "DRAMATIC_ENTRANCE",
+   "support": "supported",
+   "category": "cinematic",
+   "events": [
+    "ev_1_008",
+    "ev_2_012"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Spawns an off-stage actor at the far anchor and brings them into view with a dedicated reveal shot."
+  },
+  {
+   "action": "APPROACH",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_009",
+    "ev_2_005",
+    "ev_2_014"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Walk to a comfortable conversation distance from a character or anchor."
+  },
+  {
+   "action": "RETREAT",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_015"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Step back away from the target/direction."
+  },
+  {
+   "action": "TURN",
+   "support": "supported",
+   "category": "movement",
+   "events": [
+    "ev_1_016",
+    "ev_2_019"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Turn in place toward a character, anchor or direction."
+  },
+  {
+   "action": "SIT",
+   "support": "supported",
+   "category": "body",
+   "events": [
+    "ev_2_002"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Sit down (root lowers, legs bend). Stays seated until another stance action."
+  },
+  {
+   "action": "OPEN_EYES",
+   "support": "supported",
+   "category": "body",
+   "events": [
+    "ev_3_008"
+   ],
+   "kinds": [],
+   "supportedByPlanner": true,
+   "reason": null,
+   "suggestion": null,
+   "desc": "Eyes open (used for creature/reveal beats). Pair with an expression."
+  }
+ ],
+ "actionRegistry": {
+  "supported": [
+   "ENTER",
+   "EXIT",
+   "WALK",
+   "RUN",
+   "APPROACH",
+   "RETREAT",
+   "STOP",
+   "TURN",
+   "FOLLOW",
+   "MOVE_TO",
+   "LOOK_AT",
+   "LOOK_AWAY",
+   "STAND",
+   "SIT",
+   "CROUCH",
+   "KNEEL",
+   "JUMP",
+   "LAND",
+   "LEAN",
+   "POINT",
+   "REACH",
+   "WAVE",
+   "RAISE_HAND",
+   "LOWER_HAND",
+   "OPEN_EYES",
+   "APPROACH_OBJECT",
+   "SURPRISE",
+   "FEAR",
+   "ANGER",
+   "CONFUSION",
+   "SADNESS",
+   "RELIEF",
+   "DETERMINATION",
+   "CURIOSITY",
+   "SUSPICION",
+   "DRAMATIC_ENTRANCE",
+   "SLOW_TURN",
+   "SLOW_WALK",
+   "FREEZE_IN_PLACE",
+   "LOOK_UP",
+   "LOOK_BEHIND",
+   "REVEAL",
+   "APPROACH_CAMERA",
+   "BLOCK",
+   "DASH",
+   "DODGE"
+  ],
+  "unsupported": [
+   "PICK_UP",
+   "DROP",
+   "HOLD",
+   "PLACE",
+   "OPEN",
+   "CLOSE",
+   "TOUCH",
+   "INTERACT_WITH",
+   "EVADE",
+   "ENERGY_CHARGE",
+   "ENERGY_RELEASE",
+   "IMPACT_REACTION",
+   "FALL",
+   "RECOVERY"
+  ]
+ },
+ "unsupportedInPlan": [],
+ "vfxPresets": [
+  {
+   "name": "mist",
+   "label": "Mist",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "dust",
+   "label": "Dust",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "rain",
+   "label": "Rain",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "sparks",
+   "label": "Sparks",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "glow",
+   "label": "Glow",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "energyAura",
+   "label": "Energy Aura",
+   "approximation": true,
+   "note": null
+  },
+  {
+   "name": "lightBurst",
+   "label": "Light Burst",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "groundRipple",
+   "label": "Ground Ripple",
+   "approximation": false,
+   "note": null
+  },
+  {
+   "name": "magicCircle",
+   "label": "Magic Circle",
+   "approximation": true,
+   "note": null
+  },
+  {
+   "name": "crack",
+   "label": "Environmental Crack",
+   "approximation": true,
+   "note": null
+  },
+  {
+   "name": "shockwave",
+   "label": "Shockwave",
+   "approximation": true,
+   "note": "Stylised ring + sphere pulse, not a physical simulation."
+  },
+  {
+   "name": "screenFlash",
+   "label": "Screen Flash",
+   "approximation": false,
+   "note": null
+  }
+ ],
+ "limitations": [
+  "Segmented rigid character rig: no hand-target IK, no finger bones, no skinned mesh, no foot IK.",
+  "Object interactions (PICK_UP, DROP, HOLD, PLACE, OPEN, CLOSE, TOUCH, INTERACT_WITH, EVADE, ENERGY_CHARGE, ENERGY_RELEASE, IMPACT_REACTION, FALL, RECOVERY) are reported as unsupported and never executed.",
+  "Shockwave, magicCircle, energyAura and crack VFX are stylised approximations.",
+  "The markdown story interpreter is rule-based (pattern grammar), not a language model; unmatched sentences are reported as unknown events.",
+  "Kokoro TTS provides line durations only; word timings inside each line are estimated proportionally unless the edge engine is used.",
+  "Videos are 1080x1920 at the project fps; all rendering is local (Three.js in headless Chromium + ffmpeg)."
+ ]
+}

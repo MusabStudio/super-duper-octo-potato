@@ -1,5 +1,5 @@
 // Character Laboratory — inspect Veyr 3.0 (or other presets): angles, close-ups, expressions, clips.
-// URL params: char=veyr|kira, view=front|threeq|threeqR|side|back|bust|closeup|eyes|lower, expr=calm|...,
+// URL params: char=veyr|kira|kael|elian|ren|stranger|creature (Story Director presets), view=front|threeq|threeqR|side|back|bust|closeup|eyes|lower, expr=calm|...,
 //             clip=idle|walk|run|watch|lookup|alert, t=1.0, blink=0..1, mouth=0..1, gaze=x,y,
 //             yaw=..&pitch=..&dist=..&ty=..&tx=.. (override), outline=1|0, shot=1 (single frame), bg=studio|night
 import * as THREE from 'three';
@@ -8,7 +8,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { CharacterBuilder } from '../character/builder.js';
-import { VEYR_DEF, KIRA_DEF } from '../character/presets/veyr.js';
+import { VEYR_DEF, PRESET_DEFS } from '../character/presets/characters.js';
 import { setAnimeKeyLight } from '../toon.js';
 import { CLIP_SPEEDS } from '../character/animation.js';
 
@@ -106,7 +106,7 @@ if (useBloom) composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 
 // ---- character ----
-const def = q.get('char') === 'kira' ? KIRA_DEF : VEYR_DEF;
+const def = PRESET_DEFS[q.get('char')] || VEYR_DEF;
 const ch = CharacterBuilder.create(def);
 scene.add(ch.group);
 if (q.get('outline') === '0') ch.group.traverse((o) => { if (o.name.endsWith('_outline')) o.visible = false; });

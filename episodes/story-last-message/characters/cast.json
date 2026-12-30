@@ -1,0 +1,143 @@
+{
+ "cast": [
+  {
+   "id": "elian",
+   "name": "Elian",
+   "presetId": "elian",
+   "generated": false,
+   "voice": "am_michael",
+   "personality": "reserved",
+   "defaultExpression": "serious",
+   "scale": 1,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "def": {
+    "name": "elian",
+    "skin": "#e4c8ad",
+    "face": {
+     "jawTaper": 0.6,
+     "jawDepth": 0.39,
+     "chinPush": 0.01,
+     "cheek": 0.004
+    },
+    "eyes": {
+     "preset": "soft",
+     "color": "#6aa88e",
+     "glow": 0.25,
+     "overrides": {
+      "w": 0.046,
+      "top": 0.62,
+      "bot": 0.44,
+      "tilt": 0.04
+     }
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#33261f",
+     "streak": "#33261f",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0034,
+    "outfit": {
+     "type": "long_coat",
+     "scarf": "#9a4a36",
+     "palette": {
+      "coat": "#5a1f24",
+      "lapel": "#8a8f9e",
+      "shirt": "#d7d3c8",
+      "trousers": "#2b2f3a",
+      "boots": "#353035",
+      "sole": "#121216",
+      "gloves": "#3c3838",
+      "belt": "#2d2c31",
+      "silver": "#cfd5e2"
+     }
+    },
+    "scale": 1
+   }
+  },
+  {
+   "id": "kira",
+   "name": "Kira",
+   "presetId": "kira",
+   "generated": false,
+   "voice": "af_nicole",
+   "personality": "warm",
+   "defaultExpression": "calm",
+   "scale": 1,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "def": {
+    "name": "kira",
+    "skin": "#f1d4be",
+    "face": {
+     "jawTaper": 0.6,
+     "jawDepth": 0.4,
+     "chinPush": 0.01,
+     "cheek": 0.006
+    },
+    "eyes": {
+     "preset": "round",
+     "color": "#3fa9e8",
+     "glow": 0.3
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#d9dde6",
+     "streak": "#ffd9a0",
+     "streakSide": 1,
+     "length": "long"
+    },
+    "outfit": {
+     "type": "long_coat",
+     "palette": {
+      "coat": "#2a3f66",
+      "lapel": "#dfe6f5",
+      "shirt": "#f2f2f6",
+      "trousers": "#242a3c",
+      "boots": "#20242f",
+      "gloves": "#f2f2f6",
+      "silver": "#e9d38a"
+     }
+    }
+   }
+  }
+ ]
+}

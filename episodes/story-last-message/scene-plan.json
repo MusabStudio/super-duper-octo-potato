@@ -1,0 +1,1097 @@
+{
+ "version": "4.0",
+ "title": "The Last Message",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 45.041,
+ "contentEnd": 41.441,
+ "overlays": {
+  "fadeOut": {
+   "start": 41.591,
+   "duration": 0.6
+  },
+  "endCard": {
+   "at": 42.241,
+   "hold": 2.45,
+   "out": 0.35
+  }
+ },
+ "cast": [
+  {
+   "id": "elian",
+   "name": "Elian",
+   "presetId": "elian",
+   "generated": false,
+   "voice": "am_michael",
+   "personality": "reserved",
+   "defaultExpression": "serious",
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "scale": 1,
+   "def": {
+    "name": "elian",
+    "skin": "#e4c8ad",
+    "face": {
+     "jawTaper": 0.6,
+     "jawDepth": 0.39,
+     "chinPush": 0.01,
+     "cheek": 0.004
+    },
+    "eyes": {
+     "preset": "soft",
+     "color": "#6aa88e",
+     "glow": 0.25,
+     "overrides": {
+      "w": 0.046,
+      "top": 0.62,
+      "bot": 0.44,
+      "tilt": 0.04
+     }
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#33261f",
+     "streak": "#33261f",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0034,
+    "outfit": {
+     "type": "long_coat",
+     "scarf": "#9a4a36",
+     "palette": {
+      "coat": "#5a1f24",
+      "lapel": "#8a8f9e",
+      "shirt": "#d7d3c8",
+      "trousers": "#2b2f3a",
+      "boots": "#353035",
+      "sole": "#121216",
+      "gloves": "#3c3838",
+      "belt": "#2d2c31",
+      "silver": "#cfd5e2"
+     }
+    },
+    "scale": 1
+   }
+  },
+  {
+   "id": "kira",
+   "name": "Kira",
+   "presetId": "kira",
+   "generated": false,
+   "voice": "af_nicole",
+   "personality": "warm",
+   "defaultExpression": "calm",
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "scale": 1,
+   "def": {
+    "name": "kira",
+    "skin": "#f1d4be",
+    "face": {
+     "jawTaper": 0.6,
+     "jawDepth": 0.4,
+     "chinPush": 0.01,
+     "cheek": 0.006
+    },
+    "eyes": {
+     "preset": "round",
+     "color": "#3fa9e8",
+     "glow": 0.3
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#d9dde6",
+     "streak": "#ffd9a0",
+     "streakSide": 1,
+     "length": "long"
+    },
+    "outfit": {
+     "type": "long_coat",
+     "palette": {
+      "coat": "#2a3f66",
+      "lapel": "#dfe6f5",
+      "shirt": "#f2f2f6",
+      "trousers": "#242a3c",
+      "boots": "#20242f",
+      "gloves": "#f2f2f6",
+      "silver": "#e9d38a"
+     }
+    }
+   }
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "interior_room",
+   "label": "Small Interior Room",
+   "time": "dusk",
+   "features": [
+    "window",
+    "table",
+    "chair",
+    "lamp",
+    "stone_floor",
+    "dust"
+   ],
+   "atmosphere": [
+    "dust"
+   ],
+   "lighting": {
+    "mood": "intimate",
+    "primaryColor": "#ffb070"
+   },
+   "anchors": {
+    "spawn": {
+     "x": 4.9,
+     "z": 0.9
+    },
+    "entry": {
+     "x": 2.55,
+     "z": 0.75
+    },
+    "slot0": {
+     "x": -0.2,
+     "z": 0.35
+    },
+    "slot1": {
+     "x": 0.95,
+     "z": -1.25
+    },
+    "window": {
+     "x": 0.75,
+     "z": -2.95
+    },
+    "table": {
+     "x": -1.05,
+     "z": -0.75
+    },
+    "chair": {
+     "x": -0.35,
+     "z": -0.28
+    },
+    "letter": {
+     "x": -1.02,
+     "y": 0.93,
+     "z": -0.62
+    },
+    "lamp": {
+     "x": -1.42,
+     "y": 1.28,
+     "z": -0.82
+    },
+    "center": {
+     "x": 0,
+     "z": 0.1
+    },
+    "door": {
+     "x": 3.05,
+     "z": 0.75
+    },
+    "far": {
+     "x": 0.95,
+     "z": -1.25
+    }
+   },
+   "stage": {
+    "slots": [
+     "slot0",
+     "slot1"
+    ],
+    "entry": {
+     "spawn": "spawn",
+     "threshold": "entry",
+     "inside": "slot0"
+    },
+    "approach": "slot1",
+    "far": "slot1",
+    "defaultFacing": {
+     "slot0": 0,
+     "slot1": 180
+    }
+   },
+   "camera": {
+    "establish": {
+     "posFrom": [
+      -2.5,
+      1.95,
+      4.7
+     ],
+     "posTo": [
+      -1.35,
+      1.7,
+      4.05
+     ],
+     "look": [
+      0.05,
+      1.28,
+      -1.15
+     ],
+     "lookTo": [
+      0.05,
+      1.35,
+      -1.2
+     ],
+     "fov": [
+      44,
+      40
+     ]
+    },
+    "propCams": {
+     "letter": {
+      "posFrom": [
+       -0.35,
+       1.22,
+       0.15
+      ],
+      "posTo": [
+       -0.62,
+       1.12,
+       -0.15
+      ],
+      "look": [
+       -1.02,
+       0.92,
+       -0.68
+      ],
+      "lookTo": [
+       -1.02,
+       0.92,
+       -0.7
+      ],
+      "fov": [
+       31,
+       28
+      ]
+     },
+     "table": {
+      "posFrom": [
+       -0.15,
+       1.5,
+       1.25
+      ],
+      "posTo": [
+       -0.55,
+       1.3,
+       0.65
+      ],
+      "look": [
+       -1.05,
+       0.95,
+       -0.75
+      ],
+      "lookTo": [
+       -1.05,
+       0.95,
+       -0.75
+      ],
+      "fov": [
+       36,
+       33
+      ]
+     }
+    },
+    "interaction": {
+     "slot0": {
+      "x": -0.2,
+      "z": 0.35
+     },
+     "facingTarget": "slot1"
+    }
+   },
+   "envIntent": "small warm interior room with a window, table, chair, lamp and evening light",
+   "props": [],
+   "guessed": false
+  }
+ ],
+ "props": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "anchor": "table.",
+   "ownerEnv": "env_1"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "index": 0,
+   "title": "The Small Room",
+   "environmentId": "env_1",
+   "envType": "interior_room",
+   "time": "dusk",
+   "start": 0.55,
+   "end": 41.441,
+   "duration": 40.891,
+   "characters": [
+    "elian",
+    "kira"
+   ],
+   "cameraCharacters": [
+    "kira"
+   ],
+   "staging": {
+    "actors": {
+     "elian": {
+      "slot": "slot0",
+      "hint": null,
+      "initial": {
+       "x": 4.9,
+       "z": 0.9,
+       "yaw": -99.273,
+       "visible": false,
+       "hidden": true
+      },
+      "spawn": {
+       "x": 4.9,
+       "z": 0.9
+      }
+     },
+     "kira": {
+      "slot": "anchor",
+      "hint": "window",
+      "initial": {
+       "x": 0.55,
+       "z": -2.4,
+       "yaw": -12.407,
+       "visible": true,
+       "hidden": false
+      },
+      "spawn": {
+       "x": 4.9,
+       "z": 0.9
+      }
+     }
+    }
+   },
+   "beats": [
+    {
+     "id": "scene_1_b001",
+     "eventId": "ev_1_002",
+     "type": "move",
+     "action": "ENTER",
+     "actorId": "elian",
+     "start": 0.55,
+     "end": 2.58,
+     "duration": 2.03,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 4.9,
+       "z": 0.9,
+       "yaw": -99.273
+      },
+      "to": {
+       "x": 2.55,
+       "z": 0.75,
+       "yaw": -93.652
+      },
+      "moveYaw": -93.652,
+      "arrivalYaw": -93.652,
+      "moveDuration": 2.03,
+      "distance": 2.355,
+      "targetId": null,
+      "destKind": "enter",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": true,
+      "exit": false,
+      "dodge": false,
+      "reveal": "reveal",
+      "revealId": "elian"
+     },
+     "dependsOn": [],
+     "sourceText": "Elian enters the room."
+    },
+    {
+     "id": "scene_1_b002",
+     "eventId": "ev_1_004",
+     "type": "move",
+     "action": "APPROACH",
+     "actorId": "elian",
+     "start": 2.68,
+     "end": 4.991,
+     "duration": 2.311,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 2.55,
+       "z": 0.75,
+       "yaw": -93.652
+      },
+      "to": {
+       "x": 1.113,
+       "z": -1.514,
+       "yaw": -147.588
+      },
+      "moveYaw": -147.588,
+      "arrivalYaw": -147.588,
+      "moveDuration": 2.311,
+      "distance": 2.681,
+      "targetId": "kira",
+      "destKind": "character",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b001"
+     ],
+     "sourceText": "Elian approaches Kira."
+    },
+    {
+     "id": "scene_1_b003",
+     "eventId": "ev_1_005",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "kira",
+     "start": 5.091,
+     "end": 7.87,
+     "duration": 2.779,
+     "params": {
+      "text": "You came back sooner than I expected.",
+      "lineId": "ev_1_005",
+      "voice": "af_nicole",
+      "speed": 1.04,
+      "listenerId": "elian",
+      "expression": "calm",
+      "stance": null,
+      "face": {
+       "actor": {
+        "fromYaw": -12.407,
+        "toYaw": 32.434,
+        "dur": 0.3
+       }
+      },
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.0915094339622646,
+      "speechDuration": 2.559
+     },
+     "dependsOn": [
+      "scene_1_b002"
+     ],
+     "sourceText": "Kira: \"You came back sooner than I expected.\""
+    },
+    {
+     "id": "scene_1_b004",
+     "eventId": "ev_1_006",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "elian",
+     "start": 8.15,
+     "end": 9.453,
+     "duration": 1.303,
+     "params": {
+      "text": "You have been crying.",
+      "lineId": "ev_1_006",
+      "voice": "am_michael",
+      "speed": 1.04,
+      "listenerId": "kira",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 1.959433962264151,
+      "speechDuration": 1.083
+     },
+     "dependsOn": [
+      "scene_1_b003"
+     ],
+     "sourceText": "Elian: \"You have been crying.\""
+    },
+    {
+     "id": "scene_1_b005",
+     "eventId": "ev_1_007",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "kira",
+     "start": 9.733,
+     "end": 13.291,
+     "duration": 3.558,
+     "params": {
+      "text": "It is nothing. It is only the evening light.",
+      "lineId": "ev_1_007",
+      "voice": "af_nicole",
+      "speed": 1.04,
+      "listenerId": "elian",
+      "expression": "calm",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.84622641509434,
+      "speechDuration": 3.338
+     },
+     "dependsOn": [
+      "scene_1_b004"
+     ],
+     "sourceText": "Kira: \"It is nothing. It is only the evening light.\""
+    },
+    {
+     "id": "scene_1_b006",
+     "eventId": "ev_1_008",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "elian",
+     "start": 13.571,
+     "end": 16.24,
+     "duration": 2.669,
+     "params": {
+      "text": "You always say that when you hide something.",
+      "lineId": "ev_1_008",
+      "voice": "am_michael",
+      "speed": 1.04,
+      "listenerId": "kira",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.4688679245283023,
+      "speechDuration": 2.449
+     },
+     "dependsOn": [
+      "scene_1_b005"
+     ],
+     "sourceText": "Elian: \"You always say that when you hide something.\""
+    },
+    {
+     "id": "scene_1_b007",
+     "eventId": "ev_1_009",
+     "type": "emotion",
+     "action": "EMOTION",
+     "actorId": "kira",
+     "start": 16.52,
+     "end": 17.37,
+     "duration": 0.85,
+     "params": {
+      "expression": "sad",
+      "word": "sad",
+      "intensity": 0.72,
+      "from": "calm",
+      "flinch": 0,
+      "appearId": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b006"
+     ],
+     "sourceText": "Kira looks sad."
+    },
+    {
+     "id": "scene_1_b008",
+     "eventId": "ev_1_010",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "kira",
+     "start": 17.45,
+     "end": 19.852,
+     "duration": 2.402,
+     "params": {
+      "text": "I did not want you to find out this way.",
+      "lineId": "ev_1_010",
+      "voice": "af_nicole",
+      "speed": 1.04,
+      "listenerId": "elian",
+      "expression": "sad",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 4.223584905660378,
+      "speechDuration": 2.182
+     },
+     "dependsOn": [
+      "scene_1_b007"
+     ],
+     "sourceText": "Kira: \"I did not want you to find out this way.\""
+    },
+    {
+     "id": "scene_1_b009",
+     "eventId": "ev_1_011",
+     "type": "state",
+     "action": "LOOK_AT",
+     "actorId": "elian",
+     "start": 20.132,
+     "end": 20.532,
+     "duration": 0.4,
+     "params": {
+      "turn": {
+       "fromYaw": -147.588,
+       "toYaw": -67.26,
+       "delta": 80.328,
+       "deltaDeg": 80.328,
+       "slow": false,
+       "lookTarget": "letter",
+       "lookKind": "anchor"
+      },
+      "lookTarget": "letter",
+      "lookKind": "anchor",
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_1_b008"
+     ],
+     "sourceText": "Elian notices the letter on the table."
+    },
+    {
+     "id": "scene_1_b010",
+     "eventId": "ev_1_012",
+     "type": "camera",
+     "action": "CAMERA_PROPFOCUS",
+     "actorId": null,
+     "start": 20.632,
+     "end": 22.932,
+     "duration": 2.3,
+     "params": {
+      "directive": "propFocus",
+      "subjectType": "prop",
+      "subjectId": null,
+      "propKind": "letter",
+      "anchorKey": "letter",
+      "subjectRef": "the letter",
+      "slow": false,
+      "pace": "normal",
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b009"
+     ],
+     "sourceText": "The camera focuses on the letter on the table."
+    },
+    {
+     "id": "scene_1_b011",
+     "eventId": "ev_1_013",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "elian",
+     "start": 23.052,
+     "end": 25.023,
+     "duration": 1.971,
+     "params": {
+      "text": "This letter has your name on it.",
+      "lineId": "ev_1_013",
+      "voice": "am_michael",
+      "speed": 1.04,
+      "listenerId": "kira",
+      "expression": "serious",
+      "stance": null,
+      "face": {
+       "actor": {
+        "fromYaw": -67.26,
+        "toYaw": -147.566,
+        "dur": 0.3
+       }
+      },
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.0915094339622646,
+      "speechDuration": 1.751
+     },
+     "dependsOn": [
+      "scene_1_b010"
+     ],
+     "sourceText": "Elian: \"This letter has your name on it.\""
+    },
+    {
+     "id": "scene_1_b012",
+     "eventId": "ev_1_014",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "elian",
+     "start": 25.303,
+     "end": 27.461,
+     "duration": 2.158,
+     "params": {
+      "text": "You were going to leave without a word.",
+      "lineId": "ev_1_014",
+      "voice": "am_michael",
+      "speed": 1.04,
+      "listenerId": "kira",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.4688679245283023,
+      "speechDuration": 1.938
+     },
+     "dependsOn": [
+      "scene_1_b011"
+     ],
+     "sourceText": "Elian: \"You were going to leave without a word.\""
+    },
+    {
+     "id": "scene_1_b013",
+     "eventId": "ev_1_015",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "kira",
+     "start": 27.741,
+     "end": 32.345,
+     "duration": 4.604,
+     "params": {
+      "text": "I wrote it three times. I could not send a single one.",
+      "lineId": "ev_1_015",
+      "voice": "af_nicole",
+      "speed": 1.04,
+      "listenerId": "elian",
+      "expression": "sad",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 4.978301886792453,
+      "speechDuration": 4.384
+     },
+     "dependsOn": [
+      "scene_1_b012"
+     ],
+     "sourceText": "Kira: \"I wrote it three times. I could not send a single one.\""
+    },
+    {
+     "id": "scene_1_b014",
+     "eventId": "ev_1_016",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "elian",
+     "start": 32.625,
+     "end": 34.531,
+     "duration": 1.906,
+     "params": {
+      "text": "Then read it to me. Now.",
+      "lineId": "ev_1_016",
+      "voice": "am_michael",
+      "speed": 1.04,
+      "listenerId": "kira",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 2.7141509433962265,
+      "speechDuration": 1.686
+     },
+     "dependsOn": [
+      "scene_1_b013"
+     ],
+     "sourceText": "Elian: \"Then read it to me. Now.\""
+    },
+    {
+     "id": "scene_1_b015",
+     "eventId": "ev_1_017",
+     "type": "camera",
+     "action": "CAMERA_REVEAL",
+     "actorId": "kira",
+     "start": 34.811,
+     "end": 37.611,
+     "duration": 2.8,
+     "params": {
+      "directive": "reveal",
+      "subjectType": "character",
+      "subjectId": "kira",
+      "propKind": null,
+      "anchorKey": null,
+      "subjectRef": "Kira.",
+      "slow": true,
+      "pace": "slow",
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b014"
+     ],
+     "sourceText": "The camera slowly reveals Kira."
+    },
+    {
+     "id": "scene_1_b016",
+     "eventId": "ev_1_018",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "kira",
+     "start": 37.731,
+     "end": 41.441,
+     "duration": 3.71,
+     "params": {
+      "text": "By the time you hear this, I will already be gone.",
+      "lineId": "ev_1_018",
+      "voice": "af_nicole",
+      "speed": 1.04,
+      "listenerId": "elian",
+      "expression": "sad",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 4.600943396226415,
+      "speechDuration": 3.49
+     },
+     "dependsOn": [
+      "scene_1_b015"
+     ],
+     "sourceText": "Kira: \"By the time you hear this, I will already be gone.\""
+    }
+   ],
+   "transitions": {
+    "in": {
+     "type": "fadeIn",
+     "duration": 0.7,
+     "at": 0.35
+    },
+    "out": {
+     "type": "fadeOut",
+     "duration": 0.5,
+     "at": 41.441
+    }
+   },
+   "environmentRequest": {
+    "type": "interior_room",
+    "time": "dusk",
+    "features": [
+     "window",
+     "table",
+     "chair",
+     "lamp",
+     "stone_floor",
+     "dust"
+    ],
+    "atmosphere": [
+     "dust"
+    ],
+    "lighting": {
+     "mood": "intimate",
+     "primaryColor": "#ffb070"
+    }
+   }
+  }
+ ],
+ "dialogue": [
+  {
+   "eventId": "ev_1_005",
+   "lineId": "ev_1_005",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b003",
+   "actorId": "kira",
+   "who": "Kira",
+   "voice": "af_nicole",
+   "text": "You came back sooner than I expected.",
+   "start": 5.091,
+   "speechEnd": 7.65,
+   "end": 7.87,
+   "duration": 2.559,
+   "estimate": 3.0915094339622646,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_006",
+   "lineId": "ev_1_006",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b004",
+   "actorId": "elian",
+   "who": "Elian",
+   "voice": "am_michael",
+   "text": "You have been crying.",
+   "start": 8.15,
+   "speechEnd": 9.233,
+   "end": 9.453,
+   "duration": 1.083,
+   "estimate": 1.959433962264151,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_007",
+   "lineId": "ev_1_007",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b005",
+   "actorId": "kira",
+   "who": "Kira",
+   "voice": "af_nicole",
+   "text": "It is nothing. It is only the evening light.",
+   "start": 9.733,
+   "speechEnd": 13.071,
+   "end": 13.291,
+   "duration": 3.338,
+   "estimate": 3.84622641509434,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_008",
+   "lineId": "ev_1_008",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b006",
+   "actorId": "elian",
+   "who": "Elian",
+   "voice": "am_michael",
+   "text": "You always say that when you hide something.",
+   "start": 13.571,
+   "speechEnd": 16.02,
+   "end": 16.24,
+   "duration": 2.449,
+   "estimate": 3.4688679245283023,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_010",
+   "lineId": "ev_1_010",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b008",
+   "actorId": "kira",
+   "who": "Kira",
+   "voice": "af_nicole",
+   "text": "I did not want you to find out this way.",
+   "start": 17.45,
+   "speechEnd": 19.632,
+   "end": 19.852,
+   "duration": 2.182,
+   "estimate": 4.223584905660378,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_013",
+   "lineId": "ev_1_013",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b011",
+   "actorId": "elian",
+   "who": "Elian",
+   "voice": "am_michael",
+   "text": "This letter has your name on it.",
+   "start": 23.052,
+   "speechEnd": 24.803,
+   "end": 25.023,
+   "duration": 1.751,
+   "estimate": 3.0915094339622646,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_014",
+   "lineId": "ev_1_014",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b012",
+   "actorId": "elian",
+   "who": "Elian",
+   "voice": "am_michael",
+   "text": "You were going to leave without a word.",
+   "start": 25.303,
+   "speechEnd": 27.241,
+   "end": 27.461,
+   "duration": 1.938,
+   "estimate": 3.4688679245283023,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_015",
+   "lineId": "ev_1_015",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b013",
+   "actorId": "kira",
+   "who": "Kira",
+   "voice": "af_nicole",
+   "text": "I wrote it three times. I could not send a single one.",
+   "start": 27.741,
+   "speechEnd": 32.125,
+   "end": 32.345,
+   "duration": 4.384,
+   "estimate": 4.978301886792453,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_016",
+   "lineId": "ev_1_016",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b014",
+   "actorId": "elian",
+   "who": "Elian",
+   "voice": "am_michael",
+   "text": "Then read it to me. Now.",
+   "start": 32.625,
+   "speechEnd": 34.311,
+   "end": 34.531,
+   "duration": 1.686,
+   "estimate": 2.7141509433962265,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_018",
+   "lineId": "ev_1_018",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b016",
+   "actorId": "kira",
+   "who": "Kira",
+   "voice": "af_nicole",
+   "text": "By the time you hear this, I will already be gone.",
+   "start": 37.731,
+   "speechEnd": 41.221,
+   "end": 41.441,
+   "duration": 3.49,
+   "estimate": 4.600943396226415,
+   "voiced": true
+  }
+ ],
+ "sfx": [],
+ "unsupported": [],
+ "diagnostics": []
+}

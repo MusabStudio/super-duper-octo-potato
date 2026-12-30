@@ -34,7 +34,7 @@ if (flags.help || !_[0]) {
 const epRel = _[0].replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
 const epAbs = path.join(ROOT, epRel);
 const epJson = JSON.parse(fs.readFileSync(path.join(epAbs, 'episode.json'), 'utf8').replace(/^\uFEFF/, ''));
-const pageName = epJson.mode === 'cinematic' ? 'engine/cinematic.html' : 'engine/index.html';
+const pageName = epJson.mode === 'cinematic' ? 'engine/cinematic.html' : epJson.mode === 'story' ? 'engine/story.html' : 'engine/index.html';
 const tlPath = path.join(epAbs, 'timeline.json');
 if (!fs.existsSync(tlPath)) { console.error(`Missing ${tlPath}. Run: npm run voice -- ${epRel}`); process.exit(1); }
 const tl = JSON.parse(fs.readFileSync(tlPath, 'utf8').replace(/^\uFEFF/, ''));
@@ -108,7 +108,16 @@ if (bench) {
     await capture();
   }
   const dt = (Date.now() - t1) / 1000;
-  console.log(`[bench] ${n} frames in ${dt.toFixed(2)}s → ${(dt / n * 1000).toFixed(0)} ms/frame → est. full render ≈ ${(dt / n * totalFrames / 60).toFixed(1)} min (${cdp ? `cdp-jpeg q${qJpeg}` : jpeg ? 'jpeg' : 'png'})`);
+  const msPerFrame = Math.round((dt / n) * 1000);
+  console.log(`[bench] ${n} frames in ${dt.toFixed(2)}s → ${msPerFrame} ms/frame → est. full render ≈ ${(dt / n * totalFrames / 60).toFixed(1)} min (${cdp ? `cdp-jpeg q${qJpeg}` : jpeg ? 'jpeg' : 'png'})`);
+  // Persist the measurement so `story:report` (and docs) can quote real numbers instead of guesses.
+  try {
+    fs.writeFileSync(path.join(outDir, 'bench.json'), JSON.stringify({
+      at: new Date().toISOString(), story: epRel, benchFrames: n, seconds: Number(dt.toFixed(2)), msPerFrame,
+      totalFrames, estFullRenderMin: Number((dt / n * totalFrames / 60).toFixed(2)),
+      width: vw, height: vh, fps, profile, capture: cdp ? `cdp-jpeg q${qJpeg}` : jpeg ? 'jpeg' : 'png',
+    }, null, 2));
+  } catch (e) { console.log(`[bench] could not write bench.json: ${e.message}`); }
   await eng.close();
   process.exit(0);
 }
@@ -158,3 +167,13 @@ const sizeMB = (fs.statSync(outFile).size / 1048576).toFixed(2);
 console.log(`[done] ${outFile}`);
 console.log(`[done] ${dt.toFixed(1)}s render | ${(dt / totalFrames * 1000).toFixed(0)} ms/frame | ${sizeMB} MB | total ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 if (probe) console.log(probe.replace(/\s+/g, ' '));
+// Record the real render timing next to the bench capture (for story:report / benchmarks).
+try {
+  const benchPath = path.join(outDir, 'bench.json');
+  const prev = fs.existsSync(benchPath) ? JSON.parse(fs.readFileSync(benchPath, 'utf8')) : {};
+  const outBytes = fs.statSync(outFile).size;
+  fs.writeFileSync(benchPath, JSON.stringify({
+    ...prev,
+    render: { at: new Date().toISOString(), file: path.relative(ROOT, outFile).replace(/\\/g, '/'), full, frames: totalFrames, seconds: Number(dt.toFixed(1)), msPerFrameAvg: Math.round((dt / totalFrames) * 1000), bytes: outBytes, width: vw, height: vh, fps, profile },
+  }, null, 2));
+} catch (e) { console.log(`[bench] could not update bench.json: ${e.message}`); }

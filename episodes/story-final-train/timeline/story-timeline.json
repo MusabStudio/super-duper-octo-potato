@@ -1,0 +1,1062 @@
+{
+ "version": "4.0",
+ "kind": "story-timeline",
+ "episode": "story-final-train",
+ "mode": "story",
+ "title": "The Final Train",
+ "project": {
+  "title": "The Final Train",
+  "style": "anime",
+  "aspectRatio": "9:16",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 21.757,
+  "tag": "TEST C - THE FINAL TRAIN"
+ },
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "duration": 21.757,
+ "tag": "TEST C - THE FINAL TRAIN",
+ "contentEnd": 18.157,
+ "cast": [
+  {
+   "id": "ren",
+   "name": "Ren",
+   "presetId": "ren",
+   "voice": "am_puck",
+   "scale": 1,
+   "personality": "anxious",
+   "defaultExpression": "alert",
+   "def": {
+    "name": "ren",
+    "skin": "#e8c9a8",
+    "face": {
+     "jawTaper": 0.62,
+     "jawDepth": 0.37,
+     "chinPush": 0.009,
+     "cheek": 0.006
+    },
+    "eyes": {
+     "preset": "round",
+     "color": "#5b8fe8",
+     "glow": 0.28
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#23262e",
+     "streak": "#c7d4f0",
+     "streakSide": -1,
+     "length": "short"
+    },
+    "browThickness": 0.0032,
+    "outfit": {
+     "type": "long_coat",
+     "scarf": "#b33a32",
+     "palette": {
+      "coat": "#1f4a4f",
+      "lapel": "#d7c27a",
+      "shirt": "#e8e4da",
+      "trousers": "#20242c",
+      "boots": "#3b2f2a",
+      "sole": "#111214",
+      "gloves": "#1a1d24",
+      "belt": "#252b2e",
+      "silver": "#d9dde6"
+     }
+    },
+    "scale": 1
+   }
+  },
+  {
+   "id": "the-stranger",
+   "name": "The Stranger",
+   "presetId": "stranger",
+   "voice": "am_onyx",
+   "scale": 1.12,
+   "personality": "menacing",
+   "defaultExpression": "serious",
+   "def": {
+    "name": "the-stranger",
+    "skin": "#b8b3aa",
+    "face": {
+     "jawTaper": 0.52,
+     "jawDepth": 0.44,
+     "chinPush": 0.014,
+     "cheek": -0.002
+    },
+    "eyes": {
+     "preset": "aggressive",
+     "color": "#ff5a3c",
+     "glow": 0.8,
+     "overrides": {
+      "w": 0.045,
+      "top": 0.58,
+      "bot": 0.36,
+      "tilt": 0.14
+     }
+    },
+    "hair": {
+     "style": "spiked",
+     "color": "#0b0c10",
+     "streak": "#3a3a42",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0042,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#17171c",
+     "palette": {
+      "coat": "#5a1f24",
+      "lapel": "#2a2a30",
+      "shirt": "#0d0d10",
+      "trousers": "#111114",
+      "boots": "#1a1a1e",
+      "sole": "#08080a",
+      "gloves": "#0c0c0e",
+      "belt": "#1c1c20",
+      "silver": "#6a6a72"
+     }
+    },
+    "scale": 1.12
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "index": 0,
+   "title": "The Last Platform",
+   "start": 0.55,
+   "end": 18.157,
+   "environmentId": "env_1",
+   "envType": "train_station",
+   "time": "night",
+   "characters": [
+    "ren",
+    "the-stranger"
+   ]
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "train_station",
+   "label": "Deserted Train Platform",
+   "time": "night",
+   "features": [
+    "tracks",
+    "platform",
+    "canopy",
+    "bench",
+    "station_sign",
+    "lamps",
+    "fog",
+    "mist",
+    "lamp"
+   ],
+   "atmosphere": [
+    "fog",
+    "mist"
+   ],
+   "lighting": {
+    "mood": "suspenseful",
+    "primaryColor": "#6f9cff"
+   },
+   "anchors": {
+    "spawn": {
+     "x": 0.55,
+     "z": 6.4
+    },
+    "entry": {
+     "x": 0.35,
+     "z": 3.4
+    },
+    "slot0": {
+     "x": 0.15,
+     "z": 0.25
+    },
+    "slot1": {
+     "x": 0,
+     "z": -16.2
+    },
+    "far": {
+     "x": 0,
+     "z": -16.2
+    },
+    "rail": {
+     "x": -2.6,
+     "z": -4.2
+    },
+    "center": {
+     "x": 0,
+     "z": -7
+    },
+    "sign": {
+     "x": 1.55,
+     "z": -3.2
+    }
+   },
+   "stage": {
+    "slots": [
+     "slot0",
+     "far"
+    ],
+    "entry": {
+     "spawn": "spawn",
+     "threshold": "entry",
+     "inside": "slot0"
+    },
+    "approach": "slot0",
+    "far": "far",
+    "defaultFacing": {
+     "slot0": 0,
+     "far": 0
+    }
+   },
+   "camera": {
+    "establish": {
+     "posFrom": [
+      1,
+      2.55,
+      8.9
+     ],
+     "posTo": [
+      0.55,
+      2.1,
+      7.2
+     ],
+     "look": [
+      0,
+      1.9,
+      -7.5
+     ],
+     "lookTo": [
+      0,
+      1.7,
+      -9
+     ],
+     "fov": [
+      39,
+      36
+     ]
+    },
+    "interaction": {
+     "slot0": {
+      "x": 0.15,
+      "z": 0.25
+     },
+     "facingTarget": "far"
+    }
+   },
+   "props": [],
+   "envIntent": "deserted train platform at night: rails, canopy, lamps, bench, sign, long foggy vanishing point"
+  }
+ ],
+ "envTrack": [
+  {
+   "t": 0.55,
+   "sceneId": "scene_1",
+   "environmentId": "env_1",
+   "env": {
+    "id": "env_1",
+    "type": "train_station",
+    "label": "Deserted Train Platform",
+    "time": "night",
+    "features": [
+     "tracks",
+     "platform",
+     "canopy",
+     "bench",
+     "station_sign",
+     "lamps",
+     "fog",
+     "mist",
+     "lamp"
+    ],
+    "atmosphere": [
+     "fog",
+     "mist"
+    ],
+    "lighting": {
+     "mood": "suspenseful",
+     "primaryColor": "#6f9cff"
+    },
+    "anchors": {
+     "spawn": {
+      "x": 0.55,
+      "z": 6.4
+     },
+     "entry": {
+      "x": 0.35,
+      "z": 3.4
+     },
+     "slot0": {
+      "x": 0.15,
+      "z": 0.25
+     },
+     "slot1": {
+      "x": 0,
+      "z": -16.2
+     },
+     "far": {
+      "x": 0,
+      "z": -16.2
+     },
+     "rail": {
+      "x": -2.6,
+      "z": -4.2
+     },
+     "center": {
+      "x": 0,
+      "z": -7
+     },
+     "sign": {
+      "x": 1.55,
+      "z": -3.2
+     }
+    },
+    "stage": {
+     "slots": [
+      "slot0",
+      "far"
+     ],
+     "entry": {
+      "spawn": "spawn",
+      "threshold": "entry",
+      "inside": "slot0"
+     },
+     "approach": "slot0",
+     "far": "far",
+     "defaultFacing": {
+      "slot0": 0,
+      "far": 0
+     }
+    },
+    "camera": {
+     "establish": {
+      "posFrom": [
+       1,
+       2.55,
+       8.9
+      ],
+      "posTo": [
+       0.55,
+       2.1,
+       7.2
+      ],
+      "look": [
+       0,
+       1.9,
+       -7.5
+      ],
+      "lookTo": [
+       0,
+       1.7,
+       -9
+      ],
+      "fov": [
+       39,
+       36
+      ]
+     },
+     "interaction": {
+      "slot0": {
+       "x": 0.15,
+       "z": 0.25
+      },
+      "facingTarget": "far"
+     }
+    },
+    "props": [],
+    "envIntent": "deserted train platform at night: rails, canopy, lamps, bench, sign, long foggy vanishing point"
+   }
+  }
+ ],
+ "lighting": [
+  {
+   "t0": 0.15,
+   "t1": 18.657,
+   "sceneId": "scene_1",
+   "time": "night",
+   "mood": "suspenseful",
+   "primaryColor": "#6f9cff",
+   "bloom": {
+    "strength": 0.56,
+    "radius": 0.55,
+    "threshold": 0.88
+   },
+   "exposure": 1
+  }
+ ],
+ "tracks": {
+  "characters": {
+   "ren": {
+    "id": "ren",
+    "name": "Ren",
+    "scale": 1,
+    "presetId": "ren",
+    "visible": [
+     {
+      "t0": 0.55,
+      "t1": 18.157
+     }
+    ],
+    "transform": [
+     {
+      "t": 0.55,
+      "x": 0.55,
+      "z": 6.4,
+      "y": 0,
+      "yaw": -177.65
+     },
+     {
+      "t": 0.55,
+      "x": 0.55,
+      "z": 6.4,
+      "y": 0,
+      "yaw": -177.65
+     },
+     {
+      "t": 0.77,
+      "x": 0.55,
+      "z": 6.4,
+      "y": 0,
+      "yaw": -176.279
+     },
+     {
+      "t": 2.384,
+      "x": 0.15,
+      "z": 0.25,
+      "y": 0,
+      "yaw": -176.279
+     },
+     {
+      "t": 9.074,
+      "x": 0.15,
+      "z": 0.25,
+      "y": 0,
+      "yaw": -176.279
+     },
+     {
+      "t": 9.474,
+      "x": 0.15,
+      "z": 0.25,
+      "y": 0,
+      "yaw": -148.285
+     },
+     {
+      "t": 13.424,
+      "x": 0.15,
+      "z": 0.25,
+      "y": 0,
+      "yaw": -148.285
+     },
+     {
+      "t": 13.644,
+      "x": 0.15,
+      "z": 0.25,
+      "y": 0,
+      "yaw": 31.715
+     },
+     {
+      "t": 15.057,
+      "x": 0.807,
+      "z": 1.313,
+      "y": 0,
+      "yaw": 31.715
+     },
+     {
+      "t": 18.157,
+      "x": 0.807,
+      "z": 1.313,
+      "y": 0,
+      "yaw": 31.715
+     }
+    ],
+    "clips": [
+     {
+      "t0": 0.55,
+      "t1": 2.384,
+      "clip": "run",
+      "fade": 0.2
+     },
+     {
+      "t0": 2.384,
+      "t1": 12.494,
+      "clip": "idle",
+      "fade": 0.24
+     },
+     {
+      "t0": 12.494,
+      "t1": 12.944,
+      "clip": "flinch",
+      "fade": 0.16
+     },
+     {
+      "t0": 12.944,
+      "t1": 13.424,
+      "clip": "idle",
+      "fade": 0.3
+     },
+     {
+      "t0": 13.424,
+      "t1": 15.057,
+      "clip": "walk",
+      "fade": 0.2,
+      "timeScale": 0.66
+     },
+     {
+      "t0": 15.057,
+      "t1": 18.657,
+      "clip": "idle",
+      "fade": 0.24
+     }
+    ],
+    "expressions": [
+     {
+      "t": 0.55,
+      "expression": "alert",
+      "fade": 0.01
+     },
+     {
+      "t": 12.494,
+      "expression": "fear",
+      "fade": 0.28
+     }
+    ],
+    "eyes": [],
+    "looks": [
+     {
+      "t0": 9.474,
+      "t1": 13.424,
+      "point": [
+       -2.6,
+       -4.2
+      ],
+      "anchor": "rail"
+     },
+     {
+      "t0": 15.157,
+      "t1": 18.357,
+      "point": [
+       0.55,
+       6.4
+      ],
+      "anchor": "spawn"
+     }
+    ],
+    "freezes": [],
+    "scenes": [
+     "scene_1"
+    ]
+   },
+   "the-stranger": {
+    "id": "the-stranger",
+    "name": "The Stranger",
+    "scale": 1.12,
+    "presetId": "stranger",
+    "visible": [
+     {
+      "t0": 9.574,
+      "t1": 18.157
+     }
+    ],
+    "transform": [
+     {
+      "t": 0.55,
+      "x": 0,
+      "z": -16.2,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 18.157,
+      "x": 0,
+      "z": -16.2,
+      "y": 0,
+      "yaw": 0
+     }
+    ],
+    "clips": [
+     {
+      "t0": 0.55,
+      "t1": 18.657,
+      "clip": "idle",
+      "fade": 0
+     }
+    ],
+    "expressions": [
+     {
+      "t": 0.55,
+      "expression": "serious",
+      "fade": 0.01
+     }
+    ],
+    "eyes": [],
+    "looks": [],
+    "freezes": [],
+    "scenes": [
+     "scene_1"
+    ]
+   }
+  },
+  "camera": [
+   {
+    "id": "scene_1_s01",
+    "sceneId": "scene_1",
+    "type": "establishing",
+    "targetId": null,
+    "ease": "smooth",
+    "shake": 0.01,
+    "from": {
+     "pos": [
+      1,
+      2.55,
+      8.9
+     ],
+     "look": [
+      0,
+      1.9,
+      -7.5
+     ],
+     "fov": 39
+    },
+    "to": {
+     "pos": [
+      0.55,
+      2.1,
+      7.2
+     ],
+     "look": [
+      0,
+      1.7,
+      -9
+     ],
+     "fov": 36
+    },
+    "k": 1,
+    "t0": 0.55,
+    "t1": 2.384,
+    "beatIds": [
+     "scene_1_b001"
+    ]
+   },
+   {
+    "id": "scene_1_s02",
+    "sceneId": "scene_1",
+    "type": "medium",
+    "targetId": "ren",
+    "actorId": "ren",
+    "ease": "smooth",
+    "shake": 0.014,
+    "from": {
+     "pos": [
+      0.9186344134946863,
+      1.46,
+      -2.546283451009872
+     ],
+     "look": [
+      0.15,
+      1.5,
+      0.25
+     ],
+     "fov": 32
+    },
+    "to": {
+     "pos": [
+      0.8417709721452177,
+      1.46,
+      -2.266655105908885
+     ],
+     "look": [
+      0.15,
+      1.5,
+      0.25
+     ],
+     "fov": 31
+    },
+    "t0": 2.484,
+    "t1": 2.934,
+    "beatIds": [
+     "scene_1_b002"
+    ]
+   },
+   {
+    "id": "scene_1_s03",
+    "sceneId": "scene_1",
+    "type": "tension",
+    "targetId": "ren",
+    "actorId": "ren",
+    "ease": "smooth",
+    "shake": 0.02,
+    "from": {
+     "pos": [
+      -0.8905508203522213,
+      1.46,
+      -2.13269888787155
+     ],
+     "look": [
+      0.15,
+      1.5,
+      0.25
+     ],
+     "fov": 30
+    },
+    "to": {
+     "pos": [
+      -0.7032516726888216,
+      1.46,
+      -1.703813088054671
+     ],
+     "look": [
+      0.15,
+      1.5,
+      0.25
+     ],
+     "fov": 29
+    },
+    "t0": 3.034,
+    "t1": 6.034,
+    "beatIds": [
+     "scene_1_b003"
+    ]
+   },
+   {
+    "id": "scene_1_s04",
+    "sceneId": "scene_1",
+    "type": "tension",
+    "targetId": "ren",
+    "actorId": "ren",
+    "ease": "smooth",
+    "shake": 0.02,
+    "from": {
+     "pos": [
+      -0.8905508203522213,
+      1.46,
+      -2.13269888787155
+     ],
+     "look": [
+      0.15,
+      1.5,
+      0.25
+     ],
+     "fov": 30
+    },
+    "to": {
+     "pos": [
+      -0.7032516726888216,
+      1.46,
+      -1.703813088054671
+     ],
+     "look": [
+      0.15,
+      1.5,
+      0.25
+     ],
+     "fov": 29
+    },
+    "t0": 6.154,
+    "t1": 8.954,
+    "beatIds": [
+     "scene_1_b004"
+    ]
+   },
+   {
+    "id": "scene_1_s05",
+    "sceneId": "scene_1",
+    "type": "medium",
+    "targetId": "ren",
+    "actorId": "ren",
+    "ease": "smooth",
+    "shake": 0.014,
+    "from": {
+     "pos": [
+      -2.183162931921028,
+      1.46,
+      -1.3867195034915636
+     ],
+     "look": [
+      0.15,
+      1.5,
+      0.25
+     ],
+     "fov": 32
+    },
+    "to": {
+     "pos": [
+      -2.019841526686556,
+      1.46,
+      -1.2721491382471541
+     ],
+     "look": [
+      0.15,
+      1.5,
+      0.25
+     ],
+     "fov": 31
+    },
+    "t0": 9.074,
+    "t1": 9.474,
+    "beatIds": [
+     "scene_1_b005"
+    ]
+   },
+   {
+    "id": "scene_1_s06",
+    "sceneId": "scene_1",
+    "type": "reveal",
+    "targetId": "the-stranger",
+    "actorId": "the-stranger",
+    "ease": "smooth",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      1.2506965413964668,
+      1.5120000000000005,
+      -11.30803699125389
+     ],
+     "look": [
+      0,
+      1.5904,
+      -16.2
+     ],
+     "fov": 35
+    },
+    "to": {
+     "pos": [
+      0.8004457864937388,
+      1.6329600000000004,
+      -13.06914367440249
+     ],
+     "look": [
+      0,
+      1.6800000000000002,
+      -16.2
+     ],
+     "fov": 31
+    },
+    "t0": 9.574,
+    "t1": 12.374,
+    "beatIds": [
+     "scene_1_b006"
+    ]
+   },
+   {
+    "id": "scene_1_s07",
+    "sceneId": "scene_1",
+    "type": "reaction",
+    "targetId": "ren",
+    "actorId": "ren",
+    "ease": "smooth",
+    "shake": 0.014,
+    "from": {
+     "pos": [
+      -0.44222771302222663,
+      1.46,
+      -1.8168251827207018
+     ],
+     "look": [
+      0.15,
+      1.5,
+      0.25
+     ],
+     "fov": 29
+    },
+    "to": {
+     "pos": [
+      -0.35931583319911486,
+      1.46,
+      -1.5274696571398036
+     ],
+     "look": [
+      0.15,
+      1.5,
+      0.25
+     ],
+     "fov": 28
+    },
+    "t0": 12.494,
+    "t1": 13.344,
+    "beatIds": [
+     "scene_1_b007"
+    ]
+   },
+   {
+    "id": "scene_1_s08",
+    "sceneId": "scene_1",
+    "type": "tracking",
+    "targetId": "ren",
+    "actorId": "ren",
+    "ease": "linear",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      -0.23095335086012372,
+      1.38,
+      3.7649501482195222
+     ],
+     "look": [
+      0.15,
+      1.18,
+      0.25
+     ],
+     "fov": 33
+    },
+    "to": {
+     "pos": [
+      0.42604664913987633,
+      1.38,
+      4.827950148219522
+     ],
+     "look": [
+      0.807,
+      1.18,
+      1.313
+     ],
+     "fov": 33
+    },
+    "t0": 13.424,
+    "t1": 15.057,
+    "beatIds": [
+     "scene_1_b008"
+    ]
+   },
+   {
+    "id": "scene_1_s09",
+    "sceneId": "scene_1",
+    "type": "tension",
+    "targetId": "ren",
+    "actorId": "ren",
+    "ease": "smooth",
+    "shake": 0.02,
+    "from": {
+     "pos": [
+      1.9287890522176374,
+      1.46,
+      3.658546700094597
+     ],
+     "look": [
+      0.807,
+      1.5,
+      1.313
+     ],
+     "fov": 30
+    },
+    "to": {
+     "pos": [
+      1.7268670228184628,
+      1.46,
+      3.23634829407757
+     ],
+     "look": [
+      0.807,
+      1.5,
+      1.313
+     ],
+     "fov": 29
+    },
+    "t0": 15.157,
+    "t1": 18.157,
+    "beatIds": [
+     "scene_1_b009"
+    ]
+   }
+  ],
+  "props": [],
+  "vfx": [
+   {
+    "id": "vfx_01",
+    "type": "mist",
+    "at": 9.574,
+    "duration": 3.4,
+    "targetId": "the-stranger",
+    "params": {
+     "density": 5,
+     "color": "#9fb4e8",
+     "auto": "REVEAL"
+    }
+   }
+  ]
+ },
+ "lines": [],
+ "dialogue": [],
+ "sfx": [
+  {
+   "type": "horn",
+   "at": 3.034,
+   "gain": 0.5,
+   "dur": 3,
+   "beatId": "scene_1_b003",
+   "kind": "train_horn",
+   "label": "Distant train horn"
+  },
+  {
+   "type": "rumble",
+   "at": 6.154,
+   "gain": 0.52,
+   "dur": 2.8,
+   "beatId": "scene_1_b004",
+   "kind": "rumble",
+   "label": "Low rumble"
+  },
+  {
+   "type": "horn",
+   "at": 15.157,
+   "gain": 0.5,
+   "dur": 3,
+   "beatId": "scene_1_b009",
+   "kind": "train_horn",
+   "label": "Distant train horn"
+  }
+ ],
+ "music": {
+  "style": "tense",
+  "gain": 0.26
+ },
+ "overlays": {
+  "fadeIn": {
+   "duration": 0.75,
+   "at": 0.30000000000000004
+  },
+  "fadeOut": {
+   "start": 18.307,
+   "duration": 0.6
+  },
+  "endCard": {
+   "at": 18.957,
+   "hold": 2.45,
+   "out": 0.35
+  },
+  "transitions": [
+   {
+    "type": "fadeIn",
+    "at": 0.3,
+    "duration": 0.75,
+    "sceneId": "scene_1"
+   }
+  ]
+ },
+ "cues": {
+  "endCardAt": 18.957,
+  "endCardText": "THE FINAL TRAIN",
+  "endCardSub": "TEST C - THE FINAL TRAIN",
+  "fadeOutAt": 18.307
+ },
+ "diagnostics": [],
+ "stats": {
+  "scenes": 1,
+  "characters": 2,
+  "beats": 9,
+  "shots": 9,
+  "dialogueLines": 0,
+  "sfx": 3,
+  "vfx": 1,
+  "props": 0,
+  "unsupportedActions": 0,
+  "ttsLines": 0,
+  "voiceWordTimingsEstimated": false
+ }
+}

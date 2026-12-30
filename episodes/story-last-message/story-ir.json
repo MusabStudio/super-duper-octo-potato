@@ -1,0 +1,363 @@
+{
+ "version": "4.0",
+ "project": {
+  "title": "The Last Message",
+  "duration": null,
+  "style": "anime",
+  "fps": 24,
+  "aspectRatio": "9:16",
+  "tag": "TEST B - THE LAST MESSAGE",
+  "source": "The Last Message",
+  "format": "markdown",
+  "id": "story-last-message",
+  "tts": "kokoro",
+  "voice": "am_michael",
+  "voiceSpeed": 1.04,
+  "lang": "en-us",
+  "options": {
+   "tail": 3.6
+  }
+ },
+ "cast": [
+  {
+   "id": "elian",
+   "name": "Elian",
+   "description": "a quiet scholar with a slate coat and a red scarf (preset: elian, voice: am_michael)",
+   "archetype": null,
+   "preset": null,
+   "voice": null,
+   "defaultExpression": null,
+   "personality": null,
+   "appearance": {},
+   "implicit": false
+  },
+  {
+   "id": "kira",
+   "name": "Kira",
+   "description": "a gentle messenger with long silver hair and a warm coat (preset: kira, voice: af_nicole)",
+   "archetype": null,
+   "preset": null,
+   "voice": null,
+   "defaultExpression": null,
+   "personality": null,
+   "appearance": {},
+   "implicit": false
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "interior_room",
+   "time": "dusk",
+   "features": [
+    "window",
+    "table",
+    "chair",
+    "lamp",
+    "dust"
+   ],
+   "atmosphere": [
+    "dust"
+   ],
+   "lighting": {
+    "mood": "intimate",
+    "primaryColor": "#ffb070"
+   },
+   "props": [],
+   "sourceText": "a small room with a window, a table, a chair and a lamp, in the evening. Warm evening light, dust in the air, intimate mood."
+  }
+ ],
+ "props": [
+  {
+   "id": "letter",
+   "kind": "letter",
+   "anchor": "table.",
+   "ownerEnv": "env_1"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "The Small Room",
+   "environmentId": "env_1",
+   "characters": [
+    "elian",
+    "kira"
+   ],
+   "events": [
+    {
+     "type": "prop",
+     "propKind": "letter",
+     "targetRef": "table.",
+     "label": "folded letter",
+     "sourceText": "A folded letter rests on the table.",
+     "id": "ev_1_001",
+     "order": 1
+    },
+    {
+     "type": "action",
+     "actorId": "elian",
+     "action": "ENTER",
+     "targetRef": "the room",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Elian enters the room.",
+     "id": "ev_1_002",
+     "order": 2
+    },
+    {
+     "type": "presence",
+     "actorId": "kira",
+     "targetRef": "window",
+     "at": true,
+     "anchorOnly": false,
+     "hidden": false,
+     "sourceText": "Kira stands by the window.",
+     "id": "ev_1_003",
+     "order": 3
+    },
+    {
+     "type": "action",
+     "actorId": "elian",
+     "action": "APPROACH",
+     "targetRef": "Kira",
+     "targetType": "character",
+     "targetId": "kira",
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Elian approaches Kira.",
+     "id": "ev_1_004",
+     "order": 4
+    },
+    {
+     "type": "dialogue",
+     "actorId": "kira",
+     "speakerRef": "Kira",
+     "text": "You came back sooner than I expected.",
+     "sourceText": "Kira: \"You came back sooner than I expected.\"",
+     "id": "ev_1_005",
+     "order": 5
+    },
+    {
+     "type": "dialogue",
+     "actorId": "elian",
+     "speakerRef": "Elian",
+     "text": "You have been crying.",
+     "sourceText": "Elian: \"You have been crying.\"",
+     "id": "ev_1_006",
+     "order": 6
+    },
+    {
+     "type": "dialogue",
+     "actorId": "kira",
+     "speakerRef": "Kira",
+     "text": "It is nothing. It is only the evening light.",
+     "sourceText": "Kira: \"It is nothing. It is only the evening light.\"",
+     "id": "ev_1_007",
+     "order": 7
+    },
+    {
+     "type": "dialogue",
+     "actorId": "elian",
+     "speakerRef": "Elian",
+     "text": "You always say that when you hide something.",
+     "sourceText": "Elian: \"You always say that when you hide something.\"",
+     "id": "ev_1_008",
+     "order": 8
+    },
+    {
+     "type": "emotion",
+     "actorId": "kira",
+     "expression": "sad",
+     "word": "sad",
+     "intensity": 0.72,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Kira looks sad.",
+     "id": "ev_1_009",
+     "order": 9
+    },
+    {
+     "type": "dialogue",
+     "actorId": "kira",
+     "speakerRef": "Kira",
+     "text": "I did not want you to find out this way.",
+     "sourceText": "Kira: \"I did not want you to find out this way.\"",
+     "id": "ev_1_010",
+     "order": 10
+    },
+    {
+     "type": "action",
+     "actorId": "elian",
+     "action": "LOOK_AT",
+     "targetRef": "the letter on the table",
+     "targetType": "prop",
+     "targetId": null,
+     "targetProp": "letter",
+     "anchorHint": "table",
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false,
+      "notice": true
+     },
+     "sourceText": "Elian notices the letter on the table.",
+     "id": "ev_1_011",
+     "order": 11
+    },
+    {
+     "type": "camera",
+     "directive": "propFocus",
+     "subjectType": "prop",
+     "subjectId": null,
+     "propKind": "letter",
+     "anchorRef": "table.",
+     "subjectRef": "the letter",
+     "modifiers": {
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The camera focuses on the letter on the table.",
+     "id": "ev_1_012",
+     "order": 12
+    },
+    {
+     "type": "dialogue",
+     "actorId": "elian",
+     "speakerRef": "Elian",
+     "text": "This letter has your name on it.",
+     "sourceText": "Elian: \"This letter has your name on it.\"",
+     "id": "ev_1_013",
+     "order": 13
+    },
+    {
+     "type": "dialogue",
+     "actorId": "elian",
+     "speakerRef": "Elian",
+     "text": "You were going to leave without a word.",
+     "sourceText": "Elian: \"You were going to leave without a word.\"",
+     "id": "ev_1_014",
+     "order": 14
+    },
+    {
+     "type": "dialogue",
+     "actorId": "kira",
+     "speakerRef": "Kira",
+     "text": "I wrote it three times. I could not send a single one.",
+     "sourceText": "Kira: \"I wrote it three times. I could not send a single one.\"",
+     "id": "ev_1_015",
+     "order": 15
+    },
+    {
+     "type": "dialogue",
+     "actorId": "elian",
+     "speakerRef": "Elian",
+     "text": "Then read it to me. Now.",
+     "sourceText": "Elian: \"Then read it to me. Now.\"",
+     "id": "ev_1_016",
+     "order": 16
+    },
+    {
+     "type": "camera",
+     "directive": "reveal",
+     "subjectType": "character",
+     "subjectId": "kira",
+     "propKind": null,
+     "anchorRef": null,
+     "subjectRef": "Kira.",
+     "modifiers": {
+      "pace": "slow",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The camera slowly reveals Kira.",
+     "id": "ev_1_017",
+     "order": 17
+    },
+    {
+     "type": "dialogue",
+     "actorId": "kira",
+     "speakerRef": "Kira",
+     "text": "By the time you hear this, I will already be gone.",
+     "sourceText": "Kira: \"By the time you hear this, I will already be gone.\"",
+     "id": "ev_1_018",
+     "order": 18
+    }
+   ],
+   "dialogue": [
+    "ev_1_005",
+    "ev_1_006",
+    "ev_1_007",
+    "ev_1_008",
+    "ev_1_010",
+    "ev_1_013",
+    "ev_1_014",
+    "ev_1_015",
+    "ev_1_016",
+    "ev_1_018"
+   ],
+   "cameraRequirements": [
+    "ev_1_012",
+    "ev_1_017"
+   ],
+   "lighting": {
+    "mood": "intimate",
+    "primaryColor": "#ffb070"
+   },
+   "transitions": {
+    "in": {
+     "type": "fade",
+     "duration": 0.5
+    },
+    "out": {
+     "type": "fade",
+     "duration": 0.8
+    }
+   },
+   "source": {
+    "settingText": "a small room with a window, a table, a chair and a lamp, in the evening. Warm evening light, dust in the air, intimate mood."
+   }
+  }
+ ],
+ "audio": {
+  "music": {
+   "style": "soft",
+   "gain": 0.2
+  }
+ },
+ "directorialStyle": {
+  "cameraRules": "context-sensitive",
+  "continuity": "180-degree",
+  "framing": "9:16 safe margins",
+  "pacing": "cinematic"
+ },
+ "diagnostics": {
+  "notes": [],
+  "ambiguities": [],
+  "unknown": [],
+  "unsupportedInterpretations": [],
+  "validation": {
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "suggestions": [],
+   "info": [],
+   "diagnostics": []
+  }
+ }
+}

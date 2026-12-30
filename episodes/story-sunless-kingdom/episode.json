@@ -1,0 +1,180 @@
+{
+ "id": "story-sunless-kingdom",
+ "mode": "story",
+ "title": "The Kingdom Without a Sun",
+ "tag": "EPISODE 1 - THE KINGDOM WITHOUT A SUN",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 93.249,
+ "tts": "kokoro",
+ "lang": "en-us",
+ "voice": "am_michael",
+ "voiceSpeed": 1.04,
+ "music": {
+  "style": "tense",
+  "gain": 0.24
+ },
+ "lines": [
+  {
+   "id": "ev_1_001",
+   "who": "narrator",
+   "text": "A hundred years ago, the sun vanished from this kingdom.",
+   "at": 0.55,
+   "voice": "am_michael",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_010",
+   "who": "Tarin",
+   "text": "Who are you?",
+   "at": 19.33,
+   "voice": "am_puck",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_011",
+   "who": "The Keeper",
+   "text": "Go back, outsider. The sun is gone.",
+   "at": 20.539,
+   "voice": "am_onyx",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_012",
+   "who": "Tarin",
+   "text": "Gone where?",
+   "at": 23.311,
+   "voice": "am_puck",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_013",
+   "who": "The Keeper",
+   "text": "Ask the blind king. He remembers the light.",
+   "at": 24.47,
+   "voice": "am_onyx",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_014",
+   "who": "Tarin",
+   "text": "Then I will find him.",
+   "at": 27.42,
+   "voice": "am_puck",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_2_006",
+   "who": "The Blind King",
+   "text": "You walk like someone who still remembers the sun.",
+   "at": 37.574,
+   "voice": "am_adam",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_2_007",
+   "who": "Tarin",
+   "text": "Why is your kingdom dark?",
+   "at": 40.369,
+   "voice": "am_puck",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_2_008",
+   "who": "The Blind King",
+   "text": "A hundred years ago, the sun fell beneath this palace.",
+   "at": 42.058,
+   "voice": "am_adam",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_2_009",
+   "who": "The Blind King",
+   "text": "My people swore an oath never to speak of it.",
+   "at": 45.412,
+   "voice": "am_adam",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_2_010",
+   "who": "Tarin",
+   "text": "What are they hiding?",
+   "at": 48.232,
+   "voice": "am_puck",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_2_011",
+   "who": "The Blind King",
+   "text": "Ask the Keeper. He guards the stair below.",
+   "at": 49.677,
+   "voice": "am_adam",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_2_015",
+   "who": "The Keeper",
+   "text": "Traveller, the people swore silence.",
+   "at": 57.665,
+   "voice": "am_onyx",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_2_016",
+   "who": "The Blind King",
+   "text": "Let him pass. He carries the sun in his voice.",
+   "at": 60.429,
+   "voice": "am_adam",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_2_017",
+   "who": "The Blind King",
+   "text": "Behind my throne, the old stair opens. Take it.",
+   "at": 63.46,
+   "voice": "am_adam",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_2_018",
+   "who": "Tarin",
+   "text": "Then I will find what you hid.",
+   "at": 66.628,
+   "voice": "am_puck",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_3_001",
+   "who": "narrator",
+   "text": "Below the palace, the old stair leads into the deep dark.",
+   "at": 69.794,
+   "voice": "am_michael",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_3_007",
+   "who": "narrator",
+   "text": "A colossal guardian stands before the artificial sun.",
+   "at": 83.002,
+   "voice": "am_michael",
+   "speed": 1.04
+  }
+ ],
+ "fx": [
+  {
+   "type": "bell",
+   "at": 11.888,
+   "gain": 0.42,
+   "dur": 2.4
+  },
+  {
+   "type": "rumble",
+   "at": 77.162,
+   "gain": 0.52,
+   "dur": 2.8
+  }
+ ]
+}

@@ -1,0 +1,1247 @@
+{
+ "version": "4.0",
+ "kind": "story-timeline",
+ "episode": "story-temple",
+ "mode": "story",
+ "title": "The Abandoned Temple",
+ "project": {
+  "title": "The Abandoned Temple",
+  "style": "anime",
+  "aspectRatio": "9:16",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 27.146,
+  "tag": "TEST A - THE ABANDONED TEMPLE"
+ },
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "duration": 27.146,
+ "tag": "TEST A - THE ABANDONED TEMPLE",
+ "contentEnd": 23.746,
+ "cast": [
+  {
+   "id": "kael",
+   "name": "Kael",
+   "presetId": "kael",
+   "voice": "am_fenrir",
+   "scale": 1,
+   "personality": "brave",
+   "defaultExpression": "serious",
+   "def": {
+    "name": "kael",
+    "skin": "#e6c3a1",
+    "face": {
+     "jawTaper": 0.58,
+     "jawDepth": 0.41,
+     "chinPush": 0.012,
+     "cheek": 0.001
+    },
+    "eyes": {
+     "preset": "sharp",
+     "color": "#f0a43a",
+     "glow": 0.38
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#2a1c16",
+     "streak": "#c98d4e",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0038,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#5a2b24",
+     "pauldrons": true,
+     "palette": {
+      "coat": "#4a3324",
+      "lapel": "#b58a4c",
+      "shirt": "#e2d5ba",
+      "trousers": "#2a2830",
+      "boots": "#4a3324",
+      "sole": "#14110f",
+      "gloves": "#2d2119",
+      "belt": "#3a2a1e",
+      "silver": "#e0bc6e"
+     }
+    },
+    "scale": 1
+   }
+  },
+  {
+   "id": "the-hollow-guardian",
+   "name": "The Hollow Guardian",
+   "presetId": "creature",
+   "voice": "am_onyx",
+   "scale": 1.7,
+   "personality": "ancient",
+   "defaultExpression": "serious",
+   "def": {
+    "name": "the-hollow-guardian",
+    "skin": "#9fb0a2",
+    "face": {
+     "jawTaper": 0.48,
+     "jawDepth": 0.46,
+     "chinPush": 0.016,
+     "cheek": -0.004
+    },
+    "eyes": {
+     "preset": "aggressive",
+     "color": "#67ffd6",
+     "glow": 0.5,
+     "overrides": {
+      "w": 0.05,
+      "top": 0.62,
+      "bot": 0.36,
+      "tilt": 0.16
+     }
+    },
+    "hair": {
+     "style": "spiked",
+     "color": "#101615",
+     "streak": "#2b3a33",
+     "streakSide": -1,
+     "length": "short"
+    },
+    "browThickness": 0.0048,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#1d2a24",
+     "pauldrons": true,
+     "hornColor": "#2a2f2a",
+     "palette": {
+      "coat": "#1d2a24",
+      "lapel": "#3c5a4a",
+      "shirt": "#101614",
+      "trousers": "#151d1a",
+      "boots": "#242e28",
+      "sole": "#0a0d0c",
+      "gloves": "#121815",
+      "belt": "#1a231f",
+      "silver": "#7d9c86"
+     }
+    },
+    "scale": 1.7
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "index": 0,
+   "title": "The Temple At Night",
+   "start": 0.55,
+   "end": 23.746,
+   "environmentId": "env_1",
+   "envType": "temple",
+   "time": "night",
+   "characters": [
+    "kael",
+    "the-hollow-guardian"
+   ]
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "temple",
+   "label": "Ancient Temple",
+   "time": "night",
+   "features": [
+    "broken_pillars",
+    "large_entrance",
+    "stone_floor",
+    "runes",
+    "altar",
+    "fog",
+    "dust",
+    "pillars"
+   ],
+   "atmosphere": [
+    "fog",
+    "dust"
+   ],
+   "lighting": {
+    "mood": "eerie",
+    "primaryColor": "#6f9cff"
+   },
+   "anchors": {
+    "spawn": {
+     "x": 0,
+     "z": -10.4
+    },
+    "approach": {
+     "x": 0,
+     "z": -7.1
+    },
+    "entrance": {
+     "x": 0,
+     "z": -5.2
+    },
+    "inside": {
+     "x": 0,
+     "z": -2.6
+    },
+    "slot0": {
+     "x": 0,
+     "z": 1.25
+    },
+    "far": {
+     "x": 0,
+     "z": -5
+    },
+    "door": {
+     "x": 0,
+     "z": -5.2
+    },
+    "altar": {
+     "x": 0,
+     "z": -3.7
+    },
+    "center": {
+     "x": 0,
+     "z": -1.6
+    },
+    "spawnFacing": -180,
+    "approachFacing": -180,
+    "insideFacing": 0
+   },
+   "stage": {
+    "slots": [
+     "slot0",
+     "far"
+    ],
+    "entry": {
+     "spawn": "spawn",
+     "threshold": "entrance",
+     "inside": "inside"
+    },
+    "approach": "approach",
+    "far": "far",
+    "defaultFacing": {
+     "slot0": 0,
+     "far": 0
+    }
+   },
+   "camera": {
+    "establish": {
+     "posFrom": [
+      -2.5,
+      2.5,
+      10.6
+     ],
+     "posTo": [
+      -1.2,
+      2.05,
+      8.4
+     ],
+     "look": [
+      0,
+      2.35,
+      -2
+     ],
+     "lookTo": [
+      0,
+      2.2,
+      -2.6
+     ],
+     "fov": [
+      41,
+      37
+     ]
+    },
+    "interaction": {
+     "slot0": {
+      "x": 0,
+      "z": 1.25
+     },
+     "facingTarget": "far"
+    }
+   },
+   "props": [],
+   "envIntent": "ancient stone temple interior / doorway at the back, colonnade and fog"
+  }
+ ],
+ "envTrack": [
+  {
+   "t": 0.55,
+   "sceneId": "scene_1",
+   "environmentId": "env_1",
+   "env": {
+    "id": "env_1",
+    "type": "temple",
+    "label": "Ancient Temple",
+    "time": "night",
+    "features": [
+     "broken_pillars",
+     "large_entrance",
+     "stone_floor",
+     "runes",
+     "altar",
+     "fog",
+     "dust",
+     "pillars"
+    ],
+    "atmosphere": [
+     "fog",
+     "dust"
+    ],
+    "lighting": {
+     "mood": "eerie",
+     "primaryColor": "#6f9cff"
+    },
+    "anchors": {
+     "spawn": {
+      "x": 0,
+      "z": -10.4
+     },
+     "approach": {
+      "x": 0,
+      "z": -7.1
+     },
+     "entrance": {
+      "x": 0,
+      "z": -5.2
+     },
+     "inside": {
+      "x": 0,
+      "z": -2.6
+     },
+     "slot0": {
+      "x": 0,
+      "z": 1.25
+     },
+     "far": {
+      "x": 0,
+      "z": -5
+     },
+     "door": {
+      "x": 0,
+      "z": -5.2
+     },
+     "altar": {
+      "x": 0,
+      "z": -3.7
+     },
+     "center": {
+      "x": 0,
+      "z": -1.6
+     },
+     "spawnFacing": -180,
+     "approachFacing": -180,
+     "insideFacing": 0
+    },
+    "stage": {
+     "slots": [
+      "slot0",
+      "far"
+     ],
+     "entry": {
+      "spawn": "spawn",
+      "threshold": "entrance",
+      "inside": "inside"
+     },
+     "approach": "approach",
+     "far": "far",
+     "defaultFacing": {
+      "slot0": 0,
+      "far": 0
+     }
+    },
+    "camera": {
+     "establish": {
+      "posFrom": [
+       -2.5,
+       2.5,
+       10.6
+      ],
+      "posTo": [
+       -1.2,
+       2.05,
+       8.4
+      ],
+      "look": [
+       0,
+       2.35,
+       -2
+      ],
+      "lookTo": [
+       0,
+       2.2,
+       -2.6
+      ],
+      "fov": [
+       41,
+       37
+      ]
+     },
+     "interaction": {
+      "slot0": {
+       "x": 0,
+       "z": 1.25
+      },
+      "facingTarget": "far"
+     }
+    },
+    "props": [],
+    "envIntent": "ancient stone temple interior / doorway at the back, colonnade and fog"
+   }
+  }
+ ],
+ "lighting": [
+  {
+   "t0": 0.15,
+   "t1": 24.246,
+   "sceneId": "scene_1",
+   "time": "night",
+   "mood": "eerie",
+   "primaryColor": "#6f9cff",
+   "bloom": {
+    "strength": 0.56,
+    "radius": 0.55,
+    "threshold": 0.88
+   },
+   "exposure": 1
+  }
+ ],
+ "tracks": {
+  "characters": {
+   "kael": {
+    "id": "kael",
+    "name": "Kael",
+    "scale": 1,
+    "presetId": "kael",
+    "visible": [
+     {
+      "t0": 0.55,
+      "t1": 23.746
+     }
+    ],
+    "transform": [
+     {
+      "t": 0.55,
+      "x": 0,
+      "z": -10.4,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 0.55,
+      "x": 0,
+      "z": -10.4,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 0.77,
+      "x": 0,
+      "z": -10.4,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 3.395,
+      "x": 0,
+      "z": -7.1,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 3.495,
+      "x": 0,
+      "z": -7.1,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 3.715,
+      "x": 0,
+      "z": -7.1,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 7.374,
+      "x": 0,
+      "z": -2.6,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 7.474,
+      "x": 0,
+      "z": -2.6,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 7.694,
+      "x": 0,
+      "z": -2.6,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 10.793,
+      "x": 0,
+      "z": 1.25,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 13.463,
+      "x": 0,
+      "z": 1.25,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 14.413,
+      "x": 0,
+      "z": 1.25,
+      "y": 0,
+      "yaw": 180
+     },
+     {
+      "t": 18.283,
+      "x": 0,
+      "z": 1.25,
+      "y": 0,
+      "yaw": 180
+     },
+     {
+      "t": 18.503,
+      "x": 0,
+      "z": 1.25,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 19.916,
+      "x": 0,
+      "z": 2.5,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 23.746,
+      "x": 0,
+      "z": 2.5,
+      "y": 0,
+      "yaw": 0
+     }
+    ],
+    "clips": [
+     {
+      "t0": 0.55,
+      "t1": 3.395,
+      "clip": "walk",
+      "fade": 0.2
+     },
+     {
+      "t0": 3.395,
+      "t1": 3.495,
+      "clip": "idle",
+      "fade": 0.24
+     },
+     {
+      "t0": 3.495,
+      "t1": 7.374,
+      "clip": "walk",
+      "fade": 0.2
+     },
+     {
+      "t0": 7.374,
+      "t1": 7.474,
+      "clip": "idle",
+      "fade": 0.24
+     },
+     {
+      "t0": 7.474,
+      "t1": 10.793,
+      "clip": "walk",
+      "fade": 0.2
+     },
+     {
+      "t0": 10.793,
+      "t1": 18.283,
+      "clip": "idle",
+      "fade": 0.24
+     },
+     {
+      "t0": 18.283,
+      "t1": 19.916,
+      "clip": "walk",
+      "fade": 0.2,
+      "timeScale": 0.66
+     },
+     {
+      "t0": 19.916,
+      "t1": 20.016,
+      "clip": "idle",
+      "fade": 0.24
+     },
+     {
+      "t0": 20.016,
+      "t1": 20.466,
+      "clip": "flinch",
+      "fade": 0.16
+     },
+     {
+      "t0": 20.466,
+      "t1": 24.246,
+      "clip": "idle",
+      "fade": 0.3
+     }
+    ],
+    "expressions": [
+     {
+      "t": 0.55,
+      "expression": "serious",
+      "fade": 0.01
+     },
+     {
+      "t": 20.016,
+      "expression": "fear",
+      "fade": 0.28
+     }
+    ],
+    "eyes": [],
+    "looks": [
+     {
+      "t0": 10.893,
+      "t1": 12.993,
+      "point": [
+       0,
+       -10.4
+      ],
+      "anchor": "spawn"
+     },
+     {
+      "t0": 14.413,
+      "t1": 18.283,
+      "point": [
+       0,
+       -5.2
+      ],
+      "anchor": "entrance"
+     },
+     {
+      "t0": 20.946,
+      "t1": 23.946,
+      "point": [
+       0,
+       -10.4
+      ],
+      "anchor": "spawn"
+     }
+    ],
+    "freezes": [],
+    "scenes": [
+     "scene_1"
+    ]
+   },
+   "the-hollow-guardian": {
+    "id": "the-hollow-guardian",
+    "name": "The Hollow Guardian",
+    "scale": 1.7,
+    "presetId": "creature",
+    "visible": [
+     {
+      "t0": 14.513,
+      "t1": 23.746
+     }
+    ],
+    "transform": [
+     {
+      "t": 0.55,
+      "x": 0,
+      "z": -5,
+      "y": 0,
+      "yaw": 0
+     },
+     {
+      "t": 23.746,
+      "x": 0,
+      "z": -5,
+      "y": 0,
+      "yaw": 0
+     }
+    ],
+    "clips": [
+     {
+      "t0": 0.55,
+      "t1": 24.246,
+      "clip": "idle",
+      "fade": 0
+     }
+    ],
+    "expressions": [
+     {
+      "t": 0.55,
+      "expression": "serious",
+      "fade": 0.01
+     }
+    ],
+    "eyes": [
+     {
+      "t": 0.55,
+      "value": 1,
+      "fade": 0.01
+     },
+     {
+      "t": 17.653,
+      "value": 0,
+      "fade": 0.3
+     }
+    ],
+    "looks": [],
+    "freezes": [],
+    "scenes": [
+     "scene_1"
+    ]
+   }
+  },
+  "camera": [
+   {
+    "id": "scene_1_s01",
+    "sceneId": "scene_1",
+    "type": "establishing",
+    "targetId": null,
+    "ease": "smooth",
+    "shake": 0.01,
+    "from": {
+     "pos": [
+      -2.5,
+      2.5,
+      10.6
+     ],
+     "look": [
+      0,
+      2.35,
+      -2
+     ],
+     "fov": 41
+    },
+    "to": {
+     "pos": [
+      -1.2,
+      2.05,
+      8.4
+     ],
+     "look": [
+      0,
+      2.2,
+      -2.6
+     ],
+     "fov": 37
+    },
+    "k": 1,
+    "t0": 0.55,
+    "t1": 3.395,
+    "beatIds": [
+     "scene_1_b001"
+    ]
+   },
+   {
+    "id": "scene_1_s02",
+    "sceneId": "scene_1",
+    "type": "tracking",
+    "targetId": "kael",
+    "actorId": "kael",
+    "ease": "linear",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      0.1174848026900358,
+      1.38,
+      -3.566418626784309
+     ],
+     "look": [
+      0,
+      1.18,
+      -7.1
+     ],
+     "fov": 33
+    },
+    "to": {
+     "pos": [
+      0.1174848026900358,
+      1.38,
+      0.9335813732156906
+     ],
+     "look": [
+      0,
+      1.18,
+      -2.6
+     ],
+     "fov": 33
+    },
+    "t0": 3.495,
+    "t1": 7.374,
+    "beatIds": [
+     "scene_1_b002"
+    ]
+   },
+   {
+    "id": "scene_1_s03",
+    "sceneId": "scene_1",
+    "type": "tracking",
+    "targetId": "kael",
+    "actorId": "kael",
+    "ease": "linear",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      0.1174848026900358,
+      1.38,
+      0.9335813732156906
+     ],
+     "look": [
+      0,
+      1.18,
+      -2.6
+     ],
+     "fov": 33
+    },
+    "to": {
+     "pos": [
+      0.1174848026900358,
+      1.38,
+      4.783581373215691
+     ],
+     "look": [
+      0,
+      1.18,
+      1.25
+     ],
+     "fov": 33
+    },
+    "t0": 7.474,
+    "t1": 10.793,
+    "beatIds": [
+     "scene_1_b003"
+    ]
+   },
+   {
+    "id": "scene_1_s04",
+    "sceneId": "scene_1",
+    "type": "tension",
+    "targetId": "kael",
+    "actorId": "kael",
+    "ease": "smooth",
+    "shake": 0.02,
+    "from": {
+     "pos": [
+      0.6352943453804084,
+      1.46,
+      3.7711904122314275
+     ],
+     "look": [
+      0,
+      1.5,
+      1.25
+     ],
+     "fov": 30
+    },
+    "to": {
+     "pos": [
+      0.520941363211935,
+      1.46,
+      3.3173761380297706
+     ],
+     "look": [
+      0,
+      1.5,
+      1.25
+     ],
+     "fov": 29
+    },
+    "t0": 10.893,
+    "t1": 12.793,
+    "beatIds": [
+     "scene_1_b004"
+    ]
+   },
+   {
+    "id": "scene_1_s05",
+    "sceneId": "scene_1",
+    "type": "medium",
+    "targetId": "kael",
+    "actorId": "kael",
+    "ease": "smooth",
+    "shake": 0.014,
+    "from": {
+     "pos": [
+      -1.1865181873666633,
+      1.46,
+      3.8961622382325936
+     ],
+     "look": [
+      0,
+      1.5,
+      1.25
+     ],
+     "fov": 32
+    },
+    "to": {
+     "pos": [
+      -1.067866368629997,
+      1.46,
+      3.631546014409334
+     ],
+     "look": [
+      0,
+      1.5,
+      1.25
+     ],
+     "fov": 31
+    },
+    "t0": 12.913,
+    "t1": 13.363,
+    "beatIds": [
+     "scene_1_b005"
+    ]
+   },
+   {
+    "id": "scene_1_s06",
+    "sceneId": "scene_1",
+    "type": "medium",
+    "targetId": "kael",
+    "actorId": "kael",
+    "ease": "smooth",
+    "shake": 0.014,
+    "from": {
+     "pos": [
+      -0.9067081546719926,
+      1.46,
+      -1.451921598094828
+     ],
+     "look": [
+      0,
+      1.5,
+      1.25
+     ],
+     "fov": 32
+    },
+    "to": {
+     "pos": [
+      -0.8432385838449531,
+      1.46,
+      -1.2627870862281898
+     ],
+     "look": [
+      0,
+      1.5,
+      1.25
+     ],
+     "fov": 31
+    },
+    "t0": 13.463,
+    "t1": 14.413,
+    "beatIds": [
+     "scene_1_b006"
+    ]
+   },
+   {
+    "id": "scene_1_s07",
+    "sceneId": "scene_1",
+    "type": "reveal",
+    "targetId": "the-hollow-guardian",
+    "actorId": "the-hollow-guardian",
+    "ease": "smooth",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      1.1517224860206179,
+      2.295,
+      4.319009072827386
+     ],
+     "look": [
+      0,
+      2.4139999999999997,
+      -5
+     ],
+     "fov": 35
+    },
+    "to": {
+     "pos": [
+      0.7371023910531955,
+      2.4786,
+      0.9641658066095271
+     ],
+     "look": [
+      0,
+      2.55,
+      -5
+     ],
+     "fov": 31
+    },
+    "t0": 14.513,
+    "t1": 17.313,
+    "beatIds": [
+     "scene_1_b007"
+    ]
+   },
+   {
+    "id": "scene_1_s08",
+    "sceneId": "scene_1",
+    "type": "eyes",
+    "targetId": "the-hollow-guardian",
+    "actorId": "the-hollow-guardian",
+    "ease": "smooth",
+    "shake": 0.008,
+    "from": {
+     "pos": [
+      0.022745113634075897,
+      2.652,
+      -2.994128952348688
+     ],
+     "look": [
+      0,
+      2.72,
+      -5
+     ],
+     "fov": 23
+    },
+    "to": {
+     "pos": [
+      0.020470602270668308,
+      2.652,
+      -3.194716057113819
+     ],
+     "look": [
+      0,
+      2.72,
+      -5
+     ],
+     "fov": 21.5
+    },
+    "t0": 17.433,
+    "t1": 18.183,
+    "beatIds": [
+     "scene_1_b008"
+    ]
+   },
+   {
+    "id": "scene_1_s09",
+    "sceneId": "scene_1",
+    "type": "tracking",
+    "targetId": "kael",
+    "actorId": "kael",
+    "ease": "linear",
+    "shake": 0.012,
+    "from": {
+     "pos": [
+      0.1174848026900358,
+      1.38,
+      4.783581373215691
+     ],
+     "look": [
+      0,
+      1.18,
+      1.25
+     ],
+     "fov": 33
+    },
+    "to": {
+     "pos": [
+      0.1174848026900358,
+      1.38,
+      6.033581373215691
+     ],
+     "look": [
+      0,
+      1.18,
+      2.5
+     ],
+     "fov": 33
+    },
+    "t0": 18.283,
+    "t1": 19.916,
+    "beatIds": [
+     "scene_1_b009"
+    ]
+   },
+   {
+    "id": "scene_1_s10",
+    "sceneId": "scene_1",
+    "type": "reaction",
+    "targetId": "kael",
+    "actorId": "kael",
+    "ease": "smooth",
+    "shake": 0.014,
+    "from": {
+     "pos": [
+      -0.9642239159862049,
+      1.46,
+      4.421658720959637
+     ],
+     "look": [
+      0,
+      1.5,
+      2.5
+     ],
+     "fov": 29
+    },
+    "to": {
+     "pos": [
+      -0.8292325677481363,
+      1.46,
+      4.1526265000252875
+     ],
+     "look": [
+      0,
+      1.5,
+      2.5
+     ],
+     "fov": 28
+    },
+    "t0": 20.016,
+    "t1": 20.866,
+    "beatIds": [
+     "scene_1_b010"
+    ]
+   },
+   {
+    "id": "scene_1_s11",
+    "sceneId": "scene_1",
+    "type": "tension",
+    "targetId": "kael",
+    "actorId": "kael",
+    "ease": "smooth",
+    "shake": 0.02,
+    "from": {
+     "pos": [
+      0.6352943453804084,
+      1.46,
+      5.0211904122314275
+     ],
+     "look": [
+      0,
+      1.5,
+      2.5
+     ],
+     "fov": 30
+    },
+    "to": {
+     "pos": [
+      0.520941363211935,
+      1.46,
+      4.56737613802977
+     ],
+     "look": [
+      0,
+      1.5,
+      2.5
+     ],
+     "fov": 29
+    },
+    "t0": 20.946,
+    "t1": 23.746,
+    "beatIds": [
+     "scene_1_b011"
+    ]
+   }
+  ],
+  "props": [],
+  "vfx": [
+   {
+    "id": "vfx_01",
+    "type": "mist",
+    "at": 14.513,
+    "duration": 3.4,
+    "targetId": "the-hollow-guardian",
+    "params": {
+     "density": 5,
+     "color": "#9fb4e8",
+     "auto": "REVEAL"
+    }
+   },
+   {
+    "id": "vfx_02",
+    "type": "glow",
+    "at": 17.553,
+    "duration": 2.6,
+    "targetId": "the-hollow-guardian",
+    "params": {
+     "color": "#67ffd6",
+     "radius": 0.1275,
+     "height": 2.754,
+     "auto": "OPEN_EYES"
+    }
+   }
+  ]
+ },
+ "lines": [],
+ "dialogue": [],
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 10.893,
+   "gain": 0.36,
+   "dur": 1.9,
+   "beatId": "scene_1_b004",
+   "kind": "mysterious",
+   "label": "Mysterious swell"
+  },
+  {
+   "type": "rumble",
+   "at": 20.946,
+   "gain": 0.52,
+   "dur": 2.8,
+   "beatId": "scene_1_b011",
+   "kind": "rumble",
+   "label": "Low rumble"
+  }
+ ],
+ "music": {
+  "style": "tense",
+  "gain": 0.24
+ },
+ "overlays": {
+  "fadeIn": {
+   "duration": 0.75,
+   "at": 0.30000000000000004
+  },
+  "fadeOut": {
+   "start": 23.896,
+   "duration": 0.6
+  },
+  "endCard": {
+   "at": 24.546,
+   "hold": 2.25,
+   "out": 0.35
+  },
+  "transitions": [
+   {
+    "type": "fadeIn",
+    "at": 0.3,
+    "duration": 0.75,
+    "sceneId": "scene_1"
+   }
+  ]
+ },
+ "cues": {
+  "endCardAt": 24.546,
+  "endCardText": "THE ABANDONED TEMPLE",
+  "endCardSub": "TEST A - THE ABANDONED TEMPLE",
+  "fadeOutAt": 23.896
+ },
+ "diagnostics": [],
+ "stats": {
+  "scenes": 1,
+  "characters": 2,
+  "beats": 11,
+  "shots": 11,
+  "dialogueLines": 0,
+  "sfx": 2,
+  "vfx": 2,
+  "props": 0,
+  "unsupportedActions": 0,
+  "ttsLines": 0,
+  "voiceWordTimingsEstimated": false
+ }
+}

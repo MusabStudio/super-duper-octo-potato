@@ -1,0 +1,298 @@
+{
+ "cast": [
+  {
+   "id": "tarin",
+   "name": "Tarin",
+   "presetId": "traveler",
+   "generated": false,
+   "voice": "am_puck",
+   "personality": "curious",
+   "defaultExpression": "serious",
+   "scale": 0.99,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "def": {
+    "name": "tarin",
+    "skin": "#e8c8a4",
+    "face": {
+     "jawTaper": 0.64,
+     "jawDepth": 0.36,
+     "chinPush": 0.008,
+     "cheek": 0.006
+    },
+    "eyes": {
+     "preset": "round",
+     "color": "#5cae8e",
+     "glow": 0.26
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#3a2a1e",
+     "streak": "#d9b06a",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0033,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#8a6a3c",
+     "scarf": "#c9623a",
+     "palette": {
+      "coat": "#5a1f24",
+      "lapel": "#d7b877",
+      "shirt": "#e9dfc8",
+      "trousers": "#3a3228",
+      "boots": "#4a3524",
+      "sole": "#16120e",
+      "gloves": "#5a4630",
+      "belt": "#2f2418",
+      "silver": "#d9c08a"
+     }
+    },
+    "scale": 0.99
+   }
+  },
+  {
+   "id": "the-blind-king",
+   "name": "The Blind King",
+   "presetId": "king",
+   "generated": false,
+   "voice": "am_adam",
+   "personality": "solemn",
+   "defaultExpression": "serious",
+   "scale": 1.04,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "def": {
+    "name": "the-blind-king",
+    "skin": "#dcc4aa",
+    "face": {
+     "jawTaper": 0.52,
+     "jawDepth": 0.43,
+     "chinPush": 0.012,
+     "cheek": -0.004
+    },
+    "eyes": {
+     "preset": "soft",
+     "color": "#cfd6e2",
+     "glow": 0.06,
+     "overrides": {
+      "w": 0.044,
+      "top": 0.55,
+      "bot": 0.4,
+      "tilt": 0.02
+     }
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#d9dde6",
+     "streak": "#f2f4f8",
+     "streakSide": -1,
+     "length": "long"
+    },
+    "browThickness": 0.0042,
+    "outfit": {
+     "type": "long_coat",
+     "crown": "#d4a63c",
+     "crownGem": "#b8323a",
+     "beard": "#e8ebf0",
+     "blindfold": "#b9a27a",
+     "palette": {
+      "coat": "#2a2d52",
+      "lapel": "#b08a3c",
+      "shirt": "#3b3f66",
+      "trousers": "#1f2140",
+      "boots": "#2a1c1c",
+      "sole": "#0e0e14",
+      "gloves": "#2a2a3a",
+      "belt": "#5a3f1e",
+      "silver": "#e0bc6e"
+     }
+    },
+    "scale": 1.04
+   }
+  },
+  {
+   "id": "the-keeper",
+   "name": "The Keeper",
+   "presetId": "keeper",
+   "generated": false,
+   "voice": "am_onyx",
+   "personality": "guarded",
+   "defaultExpression": "serious",
+   "scale": 1.05,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "def": {
+    "name": "the-keeper",
+    "skin": "#c9ad92",
+    "face": {
+     "jawTaper": 0.56,
+     "jawDepth": 0.42,
+     "chinPush": 0.012,
+     "cheek": 0.001
+    },
+    "eyes": {
+     "preset": "mysterious",
+     "color": "#c9a45c",
+     "glow": 0.3
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#14181a",
+     "streak": "#2f4a40",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0038,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#1f2e28",
+     "palette": {
+      "coat": "#2a4034",
+      "lapel": "#8a7a3c",
+      "shirt": "#1c2622",
+      "trousers": "#1a2420",
+      "boots": "#2a221c",
+      "sole": "#0c0e0d",
+      "gloves": "#1d2622",
+      "belt": "#3a2f1c",
+      "silver": "#bfa35a"
+     }
+    },
+    "scale": 1.05
+   }
+  },
+  {
+   "id": "the-sun-warden",
+   "name": "The Sun Warden",
+   "presetId": "warden",
+   "generated": false,
+   "voice": "am_fenrir",
+   "personality": "ancient",
+   "defaultExpression": "serious",
+   "scale": 1.7,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "def": {
+    "name": "the-sun-warden",
+    "skin": "#8a6f55",
+    "face": {
+     "jawTaper": 0.46,
+     "jawDepth": 0.46,
+     "chinPush": 0.016,
+     "cheek": -0.004
+    },
+    "eyes": {
+     "preset": "aggressive",
+     "color": "#f0a43a",
+     "glow": 0.72,
+     "overrides": {
+      "w": 0.052,
+      "top": 0.64,
+      "bot": 0.36,
+      "tilt": 0.16
+     }
+    },
+    "hair": {
+     "style": "spiked",
+     "color": "#1a1410",
+     "streak": "#ffb347",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.005,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#2a1d12",
+     "pauldrons": true,
+     "hornColor": "#d4a23c",
+     "palette": {
+      "coat": "#3a2a1a",
+      "lapel": "#d4a23c",
+      "shirt": "#1a120c",
+      "trousers": "#241a10",
+      "boots": "#2e2216",
+      "sole": "#0c0906",
+      "gloves": "#1a130c",
+      "belt": "#5a3f1e",
+      "silver": "#e6b85a"
+     }
+    },
+    "scale": 1.7
+   }
+  }
+ ]
+}

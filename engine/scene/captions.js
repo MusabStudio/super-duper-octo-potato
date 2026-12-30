@@ -51,10 +51,9 @@ export function createCaptions(root, lines, { height = 1920 } = {}) {
     return { start: line.start, end: line.end, chunks };
   });
 
-  let activeLine = -1;
-  let activeChunk = -1;
-
-  function show(li, ci, curWord, pop) {
+  // Pure state application: every chunk and span receives its full deterministic state on every call,
+  // so jumping / scrubbing to any timestamp in any order can never leave stale classes or transforms.
+  function render(li, ci, curWord, pop) {
     for (let l = 0; l < prepared.length; l++) {
       const line = prepared[l];
       const lineOn = l === li;
@@ -64,33 +63,27 @@ export function createCaptions(root, lines, { height = 1920 } = {}) {
         if (on) {
           ch.el.style.display = 'block';
           ch.el.style.opacity = '1';
-          const s = 0.86 + 0.14 * pop;
-          ch.el.style.transform = `scale(${s.toFixed(3)})`;
+          ch.el.style.transform = `scale(${(0.86 + 0.14 * pop).toFixed(3)})`;
           for (let i = 0; i < ch.spans.length; i++) {
             ch.spans[i].className = 'cap-word' + (i === curWord ? ' cur' : i < curWord ? ' done' : '');
           }
-        } else if (ch.el.style.display !== 'none') {
-          ch.el.style.display = 'none';
+        } else {
+          if (ch.el.style.display !== 'none') ch.el.style.display = 'none';
+          if (ch.el.style.opacity !== '') ch.el.style.opacity = '';
+          if (ch.el.style.transform !== '') ch.el.style.transform = '';
+          for (let i = 0; i < ch.spans.length; i++) if (ch.spans[i].className !== 'cap-word') ch.spans[i].className = 'cap-word';
         }
       }
     }
   }
 
-  function clear() {
-    if (activeLine === -1 && activeChunk === -1) return;
-    activeLine = -1;
-    activeChunk = -1;
-    for (const line of prepared) for (const ch of line.chunks) ch.el.style.display = 'none';
-  }
-
   return {
     update(t) {
-      // binary/linear scan is tiny; fine
       let li = -1;
       for (let l = 0; l < prepared.length; l++) {
         if (t >= prepared[l].start - 0.02 && t < prepared[l].end + 0.06) { li = l; break; }
       }
-      if (li === -1) { clear(); return; }
+      if (li === -1) { render(-1, -1, 0, 0); return; }
       const line = prepared[li];
       let ci = -1;
       for (let c = 0; c < line.chunks.length; c++) {
@@ -99,23 +92,13 @@ export function createCaptions(root, lines, { height = 1920 } = {}) {
         const until = next ? next.start : line.end + 0.06;
         if (t >= ch.start - 0.02 && t < until) { ci = c; break; }
       }
-      if (ci === -1) { clear(); return; }
+      if (ci === -1) { render(-1, -1, 0, 0); return; }
       const ch = line.chunks[ci];
       let wi = 0;
       for (let i = 0; i < ch.words.length; i++) if (t >= ch.words[i].start) wi = i;
       const pop = clamp01((t - (ch.words[0].start - 0.02)) / 0.12);
-      if (li !== activeLine || ci !== activeChunk) {
-        activeLine = li; activeChunk = ci;
-        show(li, ci, wi, pop);
-      } else {
-        const spans = ch.spans;
-        for (let i = 0; i < spans.length; i++) {
-          const cls = 'cap-word' + (i === wi ? ' cur' : i < wi ? ' done' : '');
-          if (spans[i].className !== cls) spans[i].className = cls;
-        }
-        ch.el.style.transform = `scale(${(0.86 + 0.14 * pop).toFixed(3)})`;
-      }
+      render(li, ci, wi, pop);
     },
-    clear,
+    clear() { render(-1, -1, 0, 0); },
   };
 }

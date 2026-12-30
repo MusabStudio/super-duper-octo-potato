@@ -11,7 +11,20 @@
     "film:voice": "node tools/film_voice.mjs",
     "new": "node tools/new-episode.mjs",
     "preview": "node tools/preview.mjs",
-    "doctor": "node tools/doctor.mjs"
+    "doctor": "node tools/doctor.mjs",
+    "story:compile": "node tools/story.mjs compile",
+    "story:plan": "node tools/story.mjs plan",
+    "story:validate": "node tools/story.mjs validate",
+    "story:preview": "node tools/story.mjs preview",
+    "story:render": "node tools/story.mjs render",
+    "story:report": "node tools/story.mjs report",
+    "story:stills": "node tools/story.mjs stills",
+    "pz": "node tools/pz.mjs",
+    "create": "node tools/pz.mjs create",
+    "provider": "node tools/pz.mjs provider",
+    "settings": "node tools/pz.mjs settings",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:determinism": "node tools/determinism.mjs"
   },
   "dependencies": {
     "playwright-core": "^1.57.0",

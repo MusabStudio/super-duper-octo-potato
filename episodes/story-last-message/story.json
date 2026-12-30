@@ -1,0 +1,8 @@
+{
+  "id": "story-last-message",
+  "title": "The Last Message",
+  "tag": "TEST B - THE LAST MESSAGE",
+  "fps": 24,
+  "music": { "style": "soft", "gain": 0.2 },
+  "options": { "tail": 3.6 }
+}

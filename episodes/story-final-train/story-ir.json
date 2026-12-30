@@ -1,0 +1,294 @@
+{
+ "version": "4.0",
+ "project": {
+  "title": "The Final Train",
+  "duration": null,
+  "style": "anime",
+  "fps": 24,
+  "aspectRatio": "9:16",
+  "tag": "TEST C - THE FINAL TRAIN",
+  "source": "The Final Train",
+  "format": "markdown",
+  "id": "story-final-train",
+  "tts": "kokoro",
+  "voice": "am_michael",
+  "voiceSpeed": 1.04,
+  "lang": "en-us",
+  "options": {
+   "tail": 3.6
+  }
+ },
+ "cast": [
+  {
+   "id": "ren",
+   "name": "Ren",
+   "description": "a young traveler with a teal coat and a red scarf (preset: ren, voice: am_puck)",
+   "archetype": null,
+   "preset": null,
+   "voice": null,
+   "defaultExpression": null,
+   "personality": null,
+   "appearance": {},
+   "implicit": false
+  },
+  {
+   "id": "the-stranger",
+   "name": "The Stranger",
+   "description": "a tall mysterious figure with glowing red eyes and a black coat (preset: stranger, voice: am_onyx)",
+   "archetype": null,
+   "preset": null,
+   "voice": null,
+   "defaultExpression": null,
+   "personality": null,
+   "appearance": {},
+   "implicit": false
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "train_station",
+   "time": "night",
+   "features": [
+    "lamp",
+    "tracks",
+    "platform",
+    "canopy",
+    "lamps",
+    "mist",
+    "fog"
+   ],
+   "atmosphere": [
+    "fog",
+    "mist"
+   ],
+   "lighting": {
+    "mood": "suspenseful",
+    "primaryColor": "#6f9cff"
+   },
+   "props": [],
+   "sourceText": "a deserted train station platform at night, with tracks, a canopy, lamps, fog and mist. Suspenseful, cold blue moonlight."
+  }
+ ],
+ "props": [],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "The Last Platform",
+   "environmentId": "env_1",
+   "characters": [
+    "ren",
+    "the-stranger"
+   ],
+   "events": [
+    {
+     "type": "action",
+     "actorId": "ren",
+     "action": "RUN",
+     "targetRef": "the platform",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false,
+      "run": true,
+      "direction": "toward"
+     },
+     "sourceText": "Ren runs toward the platform.",
+     "id": "ev_1_001",
+     "order": 1
+    },
+    {
+     "type": "presence",
+     "actorId": "the-stranger",
+     "targetRef": "far end of the platform",
+     "at": false,
+     "anchorOnly": true,
+     "hidden": true,
+     "sourceText": "The Stranger waits in the shadows at the far end of the platform.",
+     "id": "ev_1_002",
+     "order": 2
+    },
+    {
+     "type": "action",
+     "actorId": "ren",
+     "action": "STOP",
+     "targetRef": null,
+     "targetType": "none",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "slow",
+      "sudden": false,
+      "immediate": false,
+      "decelerate": true
+     },
+     "sourceText": "Ren slows down and stops.",
+     "id": "ev_1_003",
+     "order": 3
+    },
+    {
+     "type": "sound",
+     "soundKind": "train_horn",
+     "listenerId": "ren",
+     "origin": "through",
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Ren hears a distant train horn echo through the station.",
+     "id": "ev_1_004",
+     "order": 4
+    },
+    {
+     "type": "sound",
+     "soundKind": "rumble",
+     "listenerId": "ren",
+     "origin": "from",
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Ren hears a low rumble echo from the railway.",
+     "id": "ev_1_005",
+     "order": 5
+    },
+    {
+     "type": "action",
+     "actorId": "ren",
+     "action": "LOOK_AT",
+     "targetRef": "the railway",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Ren looks toward the railway.",
+     "id": "ev_1_006",
+     "order": 6
+    },
+    {
+     "type": "camera",
+     "directive": "reveal",
+     "subjectType": "character",
+     "subjectId": "the-stranger",
+     "propKind": null,
+     "anchorRef": null,
+     "subjectRef": "the Stranger.",
+     "modifiers": {
+      "pace": "slow",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "The camera slowly reveals the Stranger.",
+     "id": "ev_1_007",
+     "order": 7
+    },
+    {
+     "type": "emotion",
+     "actorId": "ren",
+     "expression": "fear",
+     "word": "fear",
+     "intensity": 0.95,
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Ren's expression changes to fear.",
+     "id": "ev_1_008",
+     "order": 8
+    },
+    {
+     "type": "action",
+     "actorId": "ren",
+     "action": "RETREAT",
+     "targetRef": "slowly",
+     "targetType": "anchor",
+     "targetId": null,
+     "targetProp": null,
+     "anchorHint": null,
+     "modifiers": {
+      "pace": "slow",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "Ren backs away slowly.",
+     "id": "ev_1_009",
+     "order": 9
+    },
+    {
+     "type": "sound",
+     "soundKind": "train_horn",
+     "listenerId": "ren",
+     "origin": "behind",
+     "modifiers": {
+      "pace": "normal",
+      "sudden": false,
+      "immediate": false
+     },
+     "sourceText": "A train horn blares behind him.",
+     "id": "ev_1_010",
+     "order": 10
+    }
+   ],
+   "dialogue": [],
+   "cameraRequirements": [
+    "ev_1_007"
+   ],
+   "lighting": {
+    "mood": "suspenseful",
+    "primaryColor": "#6f9cff"
+   },
+   "transitions": {
+    "in": {
+     "type": "fade",
+     "duration": 0.5
+    },
+    "out": {
+     "type": "fade",
+     "duration": 0.8
+    }
+   },
+   "source": {
+    "settingText": "a deserted train station platform at night, with tracks, a canopy, lamps, fog and mist. Suspenseful, cold blue moonlight."
+   }
+  }
+ ],
+ "audio": {
+  "music": {
+   "style": "tense",
+   "gain": 0.26
+  }
+ },
+ "directorialStyle": {
+  "cameraRules": "context-sensitive",
+  "continuity": "180-degree",
+  "framing": "9:16 safe margins",
+  "pacing": "cinematic"
+ },
+ "diagnostics": {
+  "notes": [],
+  "ambiguities": [],
+  "unknown": [],
+  "unsupportedInterpretations": [],
+  "validation": {
+   "ok": true,
+   "errors": [],
+   "warnings": [],
+   "suggestions": [],
+   "info": [],
+   "diagnostics": []
+  }
+ }
+}

@@ -10,3 +10,5 @@ episodes/**/timeline.json
 *.log
 .DS_Store
 episodes/_lab/
+config/providers.json
+episodes/**/generation.json

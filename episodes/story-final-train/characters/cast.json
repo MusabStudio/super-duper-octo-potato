@@ -1,0 +1,148 @@
+{
+ "cast": [
+  {
+   "id": "ren",
+   "name": "Ren",
+   "presetId": "ren",
+   "generated": false,
+   "voice": "am_puck",
+   "personality": "anxious",
+   "defaultExpression": "alert",
+   "scale": 1,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "def": {
+    "name": "ren",
+    "skin": "#e8c9a8",
+    "face": {
+     "jawTaper": 0.62,
+     "jawDepth": 0.37,
+     "chinPush": 0.009,
+     "cheek": 0.006
+    },
+    "eyes": {
+     "preset": "round",
+     "color": "#5b8fe8",
+     "glow": 0.28
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#23262e",
+     "streak": "#c7d4f0",
+     "streakSide": -1,
+     "length": "short"
+    },
+    "browThickness": 0.0032,
+    "outfit": {
+     "type": "long_coat",
+     "scarf": "#b33a32",
+     "palette": {
+      "coat": "#1f4a4f",
+      "lapel": "#d7c27a",
+      "shirt": "#e8e4da",
+      "trousers": "#20242c",
+      "boots": "#3b2f2a",
+      "sole": "#111214",
+      "gloves": "#1a1d24",
+      "belt": "#252b2e",
+      "silver": "#d9dde6"
+     }
+    },
+    "scale": 1
+   }
+  },
+  {
+   "id": "the-stranger",
+   "name": "The Stranger",
+   "presetId": "stranger",
+   "generated": false,
+   "voice": "am_onyx",
+   "personality": "menacing",
+   "defaultExpression": "serious",
+   "scale": 1.12,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "def": {
+    "name": "the-stranger",
+    "skin": "#b8b3aa",
+    "face": {
+     "jawTaper": 0.52,
+     "jawDepth": 0.44,
+     "chinPush": 0.014,
+     "cheek": -0.002
+    },
+    "eyes": {
+     "preset": "aggressive",
+     "color": "#ff5a3c",
+     "glow": 0.8,
+     "overrides": {
+      "w": 0.045,
+      "top": 0.58,
+      "bot": 0.36,
+      "tilt": 0.14
+     }
+    },
+    "hair": {
+     "style": "spiked",
+     "color": "#0b0c10",
+     "streak": "#3a3a42",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0042,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#17171c",
+     "palette": {
+      "coat": "#5a1f24",
+      "lapel": "#2a2a30",
+      "shirt": "#0d0d10",
+      "trousers": "#111114",
+      "boots": "#1a1a1e",
+      "sole": "#08080a",
+      "gloves": "#0c0c0e",
+      "belt": "#1c1c20",
+      "silver": "#6a6a72"
+     }
+    },
+    "scale": 1.12
+   }
+  }
+ ]
+}

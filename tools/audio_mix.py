@@ -273,6 +273,109 @@ def fx_rain(dur, vol=0.14):
     return out[0], out[1]
 
 
+# --- Project Zero 4.0 story sfx (deterministic numpy synthesis, original) ---------------------------
+def fx_horn(dur=3.0, vol=0.5):
+    """Distant two-tone train horn with platform echo."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(41)
+    s = np.zeros(n)
+    for f0, a0 in ((233.1, 0.55), (293.7, 0.42), (349.2, 0.3)):
+        vibr = 1.0 + 0.004 * np.sin(2 * np.pi * 4.3 * t)
+        ph = 2 * np.pi * np.cumsum(f0 * vibr) / SR
+        s += a0 * (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.18 * np.sin(3 * ph))
+    breath = np.convolve(rng.standard_normal(n), np.ones(140) / 140, mode="same") * 1.4
+    env = np.minimum(1.0, t / 0.35) * np.minimum(1.0, np.maximum(0.0, (dur - t) / 0.9))
+    core = (s * 0.32 + breath * 0.5) * env
+    # distance: low-pass and blend with a delayed, quieter echo
+    lp = np.convolve(core, np.ones(24) / 24, mode="same")
+    out = np.zeros(int((dur + 1.4) * SR))
+    out[:n] += lp
+    for delay, g in ((0.42, 0.34), (0.86, 0.18), (1.3, 0.09)):
+        s0 = int(delay * SR)
+        e = min(len(out), s0 + n)
+        out[s0:e] += lp[: e - s0] * g
+    return out * vol
+
+
+def fx_steps(dur=1.8, vol=0.3, period=0.46):
+    """Footsteps on stone: soft thumps + short scuffs, accelerating slightly."""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    rng = np.random.default_rng(43)
+    tcur = 0.05
+    k = 0
+    while tcur < dur - 0.15:
+        m = int(0.16 * SR)
+        tt = np.arange(m) / SR
+        thump = np.sin(2 * np.pi * (92 - 30 * tt) * tt) * np.exp(-tt * 34)
+        scuff = np.convolve(rng.standard_normal(m), np.ones(6) / 6, mode="same") * np.exp(-tt * 48) * 0.6
+        sig = (thump * 0.9 + scuff) * (0.8 + 0.2 * (k % 2))
+        s0 = int(tcur * SR)
+        e = min(n, s0 + m)
+        out[s0:e] += sig[: e - s0]
+        tcur += period * (1.0 - 0.03 * k)
+        k += 1
+    return out * vol * 1.6
+
+
+def fx_roar(dur=2.2, vol=0.55):
+    """Deep creature growl: noisy low saw with formant wobble."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(47)
+    f = 68 + 26 * np.sin(2 * np.pi * 0.9 * t) - 20 * (t / dur) + 10 * np.sin(2 * np.pi * 7.0 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    saw = 2 * ((ph / (2 * np.pi)) % 1.0) - 1
+    form = np.zeros(n)
+    for fc, bw, g in ((280.0, 90.0, 1.0), (520.0, 140.0, 0.6), (910.0, 220.0, 0.35)):
+        form += g * np.exp(-((f * 2 - fc) / bw) ** 2)
+    growl = saw * (0.55 + 0.45 * np.sin(2 * np.pi * 23.0 * t)) * (0.5 + form)
+    grit = np.convolve(rng.standard_normal(n), np.ones(36) / 36, mode="same") * 1.8
+    env = np.minimum(1.0, t / 0.28) * np.minimum(1.0, np.maximum(0.0, (dur - t) / 0.6))
+    return np.convolve((growl * 0.4 + grit * 0.5) * env, np.ones(10) / 10, mode="same") * vol
+
+
+def fx_whisper(dur=1.8, vol=0.3):
+    """Airy unvoiced whisper swell with syllable-like modulation."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(53)
+    w = rng.standard_normal(n)
+    hi = np.diff(w, prepend=0)
+    band = np.convolve(hi, np.ones(5) / 5, mode="same") - np.convolve(hi, np.ones(60) / 60, mode="same")
+    syl = 0.35 + 0.65 * np.maximum(0.0, np.sin(2 * np.pi * 3.4 * t + 0.6 * np.sin(2 * np.pi * 0.7 * t))) ** 1.6
+    env = np.minimum(1.0, t / 0.3) * np.minimum(1.0, np.maximum(0.0, (dur - t) / 0.5))
+    return band * syl * env * vol * 2.2
+
+
+def fx_whoosh(dur=1.9, vol=0.36):
+    """Mysterious reversed-swell whoosh: filtered noise with a rising band + soft tone cluster."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(59)
+    w = rng.standard_normal(n)
+    band = np.convolve(w, np.ones(24) / 24, mode="same") - np.convolve(w, np.ones(220) / 220, mode="same")
+    shape = (t / dur) ** 2.2 * np.minimum(1.0, np.maximum(0.0, (dur - t) / 0.5))
+    pad = np.zeros(n)
+    for f0, a0 in ((110.0, 0.5), (164.8, 0.36), (220.0, 0.22), (329.6, 0.12)):
+        pad += a0 * np.sin(2 * np.pi * f0 * t + 0.4 * np.sin(2 * np.pi * 0.6 * t))
+    pad *= shape * 0.5
+    return (band * shape * 1.3 + pad) * vol
+
+
+def fx_rumble(dur=2.8, vol=0.5):
+    """Low distant rumble (approaching train / collapsing stone)."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(61)
+    lp = np.convolve(rng.standard_normal(n), np.ones(180) / 180, mode="same") * 5.0
+    lp2 = np.convolve(rng.standard_normal(n), np.ones(420) / 420, mode="same") * 9.0
+    env = np.minimum(1.0, t / (dur * 0.45)) ** 1.8 * np.minimum(1.0, np.maximum(0.0, (dur - t) / (dur * 0.3)))
+    sub = np.sin(2 * np.pi * 38.0 * t) * 0.4
+    return (lp * 0.6 + lp2 * 0.6 + sub) * env * vol
+
+
 def add_clip(bufL, bufR, start, sigL, sigR=None, pan=0.0):
     sigR = sigL if sigR is None else sigR
     s = int(round(start * SR))
@@ -306,6 +409,18 @@ def apply_fx(L, R, fx_list):
             dur = float(f.get("end", at + 5.0)) - at
             rl, rr = fx_rain(max(0.1, dur), vol)
             add_clip(L, R, at, rl, rr, pan=0.0)
+        elif typ in ("horn", "train_horn"):
+            add_clip(L, R, at, fx_horn(float(f.get("dur", 3.0)), vol), pan=float(f.get("pan", -0.2)))
+        elif typ in ("steps", "footsteps"):
+            add_clip(L, R, at, fx_steps(float(f.get("dur", 1.8)), vol), pan=float(f.get("pan", 0.05)))
+        elif typ == "roar":
+            add_clip(L, R, at, fx_roar(float(f.get("dur", 2.2)), vol), pan=float(f.get("pan", 0.0)))
+        elif typ == "whisper":
+            add_clip(L, R, at, fx_whisper(float(f.get("dur", 1.8)), vol), pan=float(f.get("pan", 0.25)))
+        elif typ == "whoosh":
+            add_clip(L, R, at, fx_whoosh(float(f.get("dur", 1.9)), vol), pan=0.0)
+        elif typ == "rumble":
+            add_clip(L, R, at, fx_rumble(float(f.get("dur", 2.8)), vol), pan=0.0)
         else:
             print(f"[mix] unknown fx type: {typ}", flush=True)
 

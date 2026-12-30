@@ -1,0 +1,35 @@
+{
+ "id": "story-temple",
+ "mode": "story",
+ "title": "The Abandoned Temple",
+ "tag": "TEST A - THE ABANDONED TEMPLE",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 27.146,
+ "tts": "kokoro",
+ "lang": "en-us",
+ "voice": "am_michael",
+ "voiceSpeed": 1.04,
+ "music": {
+  "style": "tense",
+  "gain": 0.24
+ },
+ "lines": [],
+ "fx": [
+  {
+   "type": "whoosh",
+   "at": 10.893,
+   "gain": 0.36,
+   "dur": 1.9
+  },
+  {
+   "type": "rumble",
+   "at": 20.946,
+   "gain": 0.52,
+   "dur": 2.8
+  }
+ ]
+}

@@ -1,0 +1,2482 @@
+{
+ "version": "4.0",
+ "title": "The Kingdom Without a Sun",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 93.249,
+ "contentEnd": 89.649,
+ "overlays": {
+  "fadeOut": {
+   "start": 89.799,
+   "duration": 0.6
+  },
+  "endCard": {
+   "at": 90.449,
+   "hold": 2.45,
+   "out": 0.35
+  }
+ },
+ "cast": [
+  {
+   "id": "tarin",
+   "name": "Tarin",
+   "presetId": "traveler",
+   "generated": false,
+   "voice": "am_puck",
+   "personality": "curious",
+   "defaultExpression": "serious",
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "scale": 0.99,
+   "def": {
+    "name": "tarin",
+    "skin": "#e8c8a4",
+    "face": {
+     "jawTaper": 0.64,
+     "jawDepth": 0.36,
+     "chinPush": 0.008,
+     "cheek": 0.006
+    },
+    "eyes": {
+     "preset": "round",
+     "color": "#5cae8e",
+     "glow": 0.26
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#3a2a1e",
+     "streak": "#d9b06a",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0033,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#8a6a3c",
+     "scarf": "#c9623a",
+     "palette": {
+      "coat": "#5a1f24",
+      "lapel": "#d7b877",
+      "shirt": "#e9dfc8",
+      "trousers": "#3a3228",
+      "boots": "#4a3524",
+      "sole": "#16120e",
+      "gloves": "#5a4630",
+      "belt": "#2f2418",
+      "silver": "#d9c08a"
+     }
+    },
+    "scale": 0.99
+   }
+  },
+  {
+   "id": "the-blind-king",
+   "name": "The Blind King",
+   "presetId": "king",
+   "generated": false,
+   "voice": "am_adam",
+   "personality": "solemn",
+   "defaultExpression": "serious",
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "scale": 1.04,
+   "def": {
+    "name": "the-blind-king",
+    "skin": "#dcc4aa",
+    "face": {
+     "jawTaper": 0.52,
+     "jawDepth": 0.43,
+     "chinPush": 0.012,
+     "cheek": -0.004
+    },
+    "eyes": {
+     "preset": "soft",
+     "color": "#cfd6e2",
+     "glow": 0.06,
+     "overrides": {
+      "w": 0.044,
+      "top": 0.55,
+      "bot": 0.4,
+      "tilt": 0.02
+     }
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#d9dde6",
+     "streak": "#f2f4f8",
+     "streakSide": -1,
+     "length": "long"
+    },
+    "browThickness": 0.0042,
+    "outfit": {
+     "type": "long_coat",
+     "crown": "#d4a63c",
+     "crownGem": "#b8323a",
+     "beard": "#e8ebf0",
+     "blindfold": "#b9a27a",
+     "palette": {
+      "coat": "#2a2d52",
+      "lapel": "#b08a3c",
+      "shirt": "#3b3f66",
+      "trousers": "#1f2140",
+      "boots": "#2a1c1c",
+      "sole": "#0e0e14",
+      "gloves": "#2a2a3a",
+      "belt": "#5a3f1e",
+      "silver": "#e0bc6e"
+     }
+    },
+    "scale": 1.04
+   }
+  },
+  {
+   "id": "the-keeper",
+   "name": "The Keeper",
+   "presetId": "keeper",
+   "generated": false,
+   "voice": "am_onyx",
+   "personality": "guarded",
+   "defaultExpression": "serious",
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "scale": 1.05,
+   "def": {
+    "name": "the-keeper",
+    "skin": "#c9ad92",
+    "face": {
+     "jawTaper": 0.56,
+     "jawDepth": 0.42,
+     "chinPush": 0.012,
+     "cheek": 0.001
+    },
+    "eyes": {
+     "preset": "mysterious",
+     "color": "#c9a45c",
+     "glow": 0.3
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#14181a",
+     "streak": "#2f4a40",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0038,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#1f2e28",
+     "palette": {
+      "coat": "#2a4034",
+      "lapel": "#8a7a3c",
+      "shirt": "#1c2622",
+      "trousers": "#1a2420",
+      "boots": "#2a221c",
+      "sole": "#0c0e0d",
+      "gloves": "#1d2622",
+      "belt": "#3a2f1c",
+      "silver": "#bfa35a"
+     }
+    },
+    "scale": 1.05
+   }
+  },
+  {
+   "id": "the-sun-warden",
+   "name": "The Sun Warden",
+   "presetId": "warden",
+   "generated": false,
+   "voice": "am_fenrir",
+   "personality": "ancient",
+   "defaultExpression": "serious",
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "scale": 1.7,
+   "def": {
+    "name": "the-sun-warden",
+    "skin": "#8a6f55",
+    "face": {
+     "jawTaper": 0.46,
+     "jawDepth": 0.46,
+     "chinPush": 0.016,
+     "cheek": -0.004
+    },
+    "eyes": {
+     "preset": "aggressive",
+     "color": "#f0a43a",
+     "glow": 0.72,
+     "overrides": {
+      "w": 0.052,
+      "top": 0.64,
+      "bot": 0.36,
+      "tilt": 0.16
+     }
+    },
+    "hair": {
+     "style": "spiked",
+     "color": "#1a1410",
+     "streak": "#ffb347",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.005,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#2a1d12",
+     "pauldrons": true,
+     "hornColor": "#d4a23c",
+     "palette": {
+      "coat": "#3a2a1a",
+      "lapel": "#d4a23c",
+      "shirt": "#1a120c",
+      "trousers": "#241a10",
+      "boots": "#2e2216",
+      "sole": "#0c0906",
+      "gloves": "#1a130c",
+      "belt": "#5a3f1e",
+      "silver": "#e6b85a"
+     }
+    },
+    "scale": 1.7
+   }
+  }
+ ],
+ "environments": [
+  {
+   "id": "env_1",
+   "type": "sunless_kingdom",
+   "label": "Sunless Kingdom Square",
+   "time": "night",
+   "features": [
+    "cobblestone",
+    "houses",
+    "citadel_gate",
+    "sun_monument",
+    "banners",
+    "braziers",
+    "fog",
+    "mist"
+   ],
+   "atmosphere": [
+    "fog",
+    "mist"
+   ],
+   "lighting": {
+    "mood": "eerie",
+    "primaryColor": "#6f9cff"
+   },
+   "anchors": {
+    "spawn": {
+     "x": 0.35,
+     "z": 6.4
+    },
+    "entry": {
+     "x": 0.3,
+     "z": 3.6
+    },
+    "square": {
+     "x": 0.9,
+     "z": 2.6
+    },
+    "slot0": {
+     "x": 1.45,
+     "z": 0.5
+    },
+    "slot1": {
+     "x": 1.35,
+     "z": -1.2
+    },
+    "far": {
+     "x": -0.85,
+     "z": -2.6
+    },
+    "center": {
+     "x": 0,
+     "z": -1.2
+    },
+    "gate": {
+     "x": 0,
+     "z": -8.6
+    },
+    "monument": {
+     "x": -2.9,
+     "z": -4.8
+    }
+   },
+   "stage": {
+    "slots": [
+     "slot0",
+     "slot1"
+    ],
+    "entry": {
+     "spawn": "spawn",
+     "threshold": "entry",
+     "inside": "square"
+    },
+    "approach": "slot0",
+    "far": "far",
+    "defaultFacing": {
+     "slot0": 0,
+     "slot1": 0
+    }
+   },
+   "camera": {
+    "establish": {
+     "posFrom": [
+      -1,
+      2.9,
+      10.2
+     ],
+     "posTo": [
+      -0.2,
+      2.3,
+      8.4
+     ],
+     "look": [
+      0,
+      2.6,
+      -5
+     ],
+     "lookTo": [
+      0,
+      2.4,
+      -5.8
+     ],
+     "fov": [
+      41,
+      37
+     ]
+    },
+    "interaction": {
+     "slot0": {
+      "x": 1.45,
+      "z": 0.5
+     },
+     "facingTarget": "far"
+    }
+   },
+   "envIntent": "dark kingdom square at night with a citadel gate, a broken golden sundial ring, old houses, tattered banners, cold braziers and fog",
+   "props": [],
+   "guessed": false
+  },
+  {
+   "id": "env_2",
+   "type": "throne_hall",
+   "label": "Old Throne Hall",
+   "time": "night",
+   "features": [
+    "stone_floor",
+    "pillars",
+    "tall_windows",
+    "throne",
+    "banners",
+    "candles",
+    "dust",
+    "moon",
+    "window"
+   ],
+   "atmosphere": [
+    "dust"
+   ],
+   "lighting": {
+    "mood": "ominous",
+    "primaryColor": "#6f9cff"
+   },
+   "anchors": {
+    "spawn": {
+     "x": 2.5,
+     "z": 1.7
+    },
+    "entry": {
+     "x": 2.3,
+     "z": -2.2
+    },
+    "slot0": {
+     "x": 0,
+     "z": 0.2
+    },
+    "slot1": {
+     "x": 0,
+     "z": -2.6
+    },
+    "far": {
+     "x": 0,
+     "z": -2.8
+    },
+    "center": {
+     "x": 0,
+     "z": -1.1
+    },
+    "throne": {
+     "x": 0,
+     "z": -5
+    },
+    "pillar": {
+     "x": -2.45,
+     "z": -1.2
+    },
+    "entrance": {
+     "x": 2.2,
+     "z": 2.2
+    }
+   },
+   "stage": {
+    "slots": [
+     "slot0",
+     "far"
+    ],
+    "entry": {
+     "spawn": "spawn",
+     "threshold": "entry",
+     "inside": "slot0"
+    },
+    "approach": "slot0",
+    "far": "far",
+    "defaultFacing": {
+     "slot0": 0,
+     "far": 0
+    }
+   },
+   "camera": {
+    "establish": {
+     "posFrom": [
+      -1.4,
+      2.5,
+      7.4
+     ],
+     "posTo": [
+      -0.5,
+      2.05,
+      6
+     ],
+     "look": [
+      0,
+      2.2,
+      -3.2
+     ],
+     "lookTo": [
+      0,
+      2.05,
+      -3.8
+     ],
+     "fov": [
+      42,
+      38
+     ]
+    },
+    "interaction": {
+     "slot0": {
+      "x": 0,
+      "z": 0.2
+     },
+     "facingTarget": "far"
+    }
+   },
+   "envIntent": "old stone throne hall at night: tall moonlit windows, a colonnade, a stone throne on a low dais, faded banners and dust",
+   "props": [],
+   "guessed": false
+  },
+  {
+   "id": "env_3",
+   "type": "underground_chamber",
+   "label": "Underground Chamber",
+   "time": "night",
+   "features": [
+    "stone_floor",
+    "crystals",
+    "puddle",
+    "stalactites",
+    "mist",
+    "fog",
+    "artificial_sun",
+    "stone_stairs"
+   ],
+   "atmosphere": [
+    "mist",
+    "fog"
+   ],
+   "lighting": {
+    "mood": "ominous",
+    "primaryColor": "#ffb070"
+   },
+   "anchors": {
+    "spawn": {
+     "x": 0,
+     "z": 5
+    },
+    "entry": {
+     "x": 0,
+     "z": 3.1
+    },
+    "slot0": {
+     "x": 0,
+     "z": 1.25
+    },
+    "slot1": {
+     "x": 0,
+     "z": -3.5
+    },
+    "far": {
+     "x": 0,
+     "z": -3.5
+    },
+    "center": {
+     "x": 0,
+     "z": -0.6
+    },
+    "rift": {
+     "x": 0,
+     "z": -4.6
+    }
+   },
+   "stage": {
+    "slots": [
+     "slot0",
+     "far"
+    ],
+    "entry": {
+     "spawn": "spawn",
+     "threshold": "entry",
+     "inside": "slot0"
+    },
+    "approach": "slot0",
+    "far": "far",
+    "defaultFacing": {
+     "slot0": 0,
+     "far": 0
+    }
+   },
+   "camera": {
+    "establish": {
+     "posFrom": [
+      -1.9,
+      2.3,
+      7.4
+     ],
+     "posTo": [
+      -0.8,
+      1.95,
+      6.2
+     ],
+     "look": [
+      0,
+      1.7,
+      -2.4
+     ],
+     "lookTo": [
+      0,
+      1.55,
+      -2.8
+     ],
+     "fov": [
+      43,
+      39
+     ]
+    },
+    "interaction": {
+     "slot0": {
+      "x": 0,
+      "z": 1.25
+     },
+     "facingTarget": "far"
+    }
+   },
+   "envIntent": "underground stone chamber with glowing crystals, stalactites, a shallow puddle and a shaft of blue light",
+   "props": [],
+   "guessed": false
+  }
+ ],
+ "props": [],
+ "scenes": [
+  {
+   "id": "scene_1",
+   "index": 0,
+   "title": "The Sunless Kingdom",
+   "environmentId": "env_1",
+   "envType": "sunless_kingdom",
+   "time": "night",
+   "start": 0.55,
+   "end": 30.481,
+   "duration": 29.931,
+   "characters": [
+    "tarin",
+    "the-keeper"
+   ],
+   "cameraCharacters": [],
+   "staging": {
+    "actors": {
+     "tarin": {
+      "slot": "slot0",
+      "hint": null,
+      "initial": {
+       "x": 0.35,
+       "z": 6.4,
+       "yaw": -177.363,
+       "visible": false,
+       "hidden": true
+      },
+      "spawn": {
+       "x": 0.35,
+       "z": 6.4
+      }
+     },
+     "the-keeper": {
+      "slot": "anchor",
+      "hint": "gate",
+      "initial": {
+       "x": 0,
+       "z": -8.6,
+       "yaw": 0,
+       "visible": false,
+       "hidden": true
+      },
+      "spawn": {
+       "x": 0.35,
+       "z": 6.4
+      }
+     }
+    }
+   },
+   "beats": [
+    {
+     "id": "scene_1_b001",
+     "eventId": "ev_1_001",
+     "type": "voiceover",
+     "action": "VOICEOVER",
+     "actorId": null,
+     "start": 0.55,
+     "end": 3.927,
+     "duration": 3.377,
+     "params": {
+      "text": "A hundred years ago, the sun vanished from this kingdom.",
+      "lineId": "ev_1_001",
+      "voice": "am_michael",
+      "speed": 1.04,
+      "voiced": true,
+      "speechDuration": 3.127
+     },
+     "dependsOn": [],
+     "sourceText": "Narrator: \"A hundred years ago, the sun vanished from this kingdom.\""
+    },
+    {
+     "id": "scene_1_b002",
+     "eventId": "ev_1_002",
+     "type": "move",
+     "action": "ENTER",
+     "actorId": "tarin",
+     "start": 4.207,
+     "end": 7.517,
+     "duration": 3.31,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 0.35,
+       "z": 6.4,
+       "yaw": -177.363
+      },
+      "to": {
+       "x": 0.9,
+       "z": 2.6,
+       "yaw": 171.764
+      },
+      "moveYaw": 171.764,
+      "arrivalYaw": 171.764,
+      "moveDuration": 3.31,
+      "distance": 3.84,
+      "targetId": null,
+      "destKind": "enter",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": true,
+      "exit": false,
+      "dodge": false,
+      "reveal": "reveal",
+      "revealId": "tarin"
+     },
+     "dependsOn": [
+      "scene_1_b001"
+     ],
+     "sourceText": "Tarin enters the kingdom square."
+    },
+    {
+     "id": "scene_1_b003",
+     "eventId": "ev_1_003",
+     "type": "move",
+     "action": "WALK",
+     "actorId": "tarin",
+     "start": 7.617,
+     "end": 9.488,
+     "duration": 1.871,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 0.9,
+       "z": 2.6,
+       "yaw": 171.764
+      },
+      "to": {
+       "x": 1.45,
+       "z": 0.5,
+       "yaw": 165.324
+      },
+      "moveYaw": 165.324,
+      "arrivalYaw": 165.324,
+      "moveDuration": 1.871,
+      "distance": 2.171,
+      "targetId": null,
+      "destKind": "slot",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b002"
+     ],
+     "sourceText": "Tarin walks forward."
+    },
+    {
+     "id": "scene_1_b004",
+     "eventId": "ev_1_004",
+     "type": "gesture",
+     "action": "LOOK_UP",
+     "actorId": "tarin",
+     "start": 9.588,
+     "end": 11.788,
+     "duration": 2.2,
+     "params": {
+      "clip": "lookup",
+      "persistent": true,
+      "jump": false,
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_1_b003"
+     ],
+     "sourceText": "Tarin looks up at the dark sky."
+    },
+    {
+     "id": "scene_1_b005",
+     "eventId": "ev_1_005",
+     "type": "sound",
+     "action": "SOUND_BELL",
+     "actorId": null,
+     "start": 11.888,
+     "end": 14.288,
+     "duration": 2.4,
+     "params": {
+      "soundKind": "bell",
+      "fx": "bell",
+      "gain": 0.42,
+      "listenerId": null,
+      "origin": null,
+      "originAnchor": null,
+      "label": "Bell",
+      "slow": false
+     },
+     "dependsOn": [
+      "scene_1_b004"
+     ],
+     "sourceText": "A distant bell tolls across the silent kingdom."
+    },
+    {
+     "id": "scene_1_b006",
+     "eventId": "ev_1_007",
+     "type": "state",
+     "action": "LOOK_AT",
+     "actorId": "tarin",
+     "start": 14.408,
+     "end": 14.808,
+     "duration": 0.4,
+     "params": {
+      "turn": {
+       "fromYaw": 165.324,
+       "toYaw": -170.947,
+       "delta": 23.729,
+       "deltaDeg": 23.729,
+       "slow": false,
+       "lookTarget": "gate",
+       "lookKind": "anchor"
+      },
+      "lookTarget": "gate",
+      "lookKind": "anchor",
+      "revealId": null,
+      "stanceBefore": "lookup"
+     },
+     "dependsOn": [
+      "scene_1_b005"
+     ],
+     "sourceText": "Tarin looks toward the great gate."
+    },
+    {
+     "id": "scene_1_b007",
+     "eventId": "ev_1_008",
+     "type": "state",
+     "action": "DRAMATIC_ENTRANCE",
+     "actorId": "the-keeper",
+     "start": 14.908,
+     "end": 16.708,
+     "duration": 1.8,
+     "params": {
+      "reveal": "entrance",
+      "at": {
+       "x": -0.85,
+       "z": -2.6
+      },
+      "anchorKey": "far",
+      "from": {
+       "x": 0,
+       "z": -8.6
+      },
+      "revealId": "the-keeper",
+      "cameraOverride": {
+       "directive": "reveal",
+       "subjectId": "the-keeper",
+       "slow": true,
+       "revealId": "the-keeper"
+      },
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_1_b006"
+     ],
+     "sourceText": "The Keeper emerges from the shadows."
+    },
+    {
+     "id": "scene_1_b008",
+     "eventId": "ev_1_009",
+     "type": "move",
+     "action": "APPROACH",
+     "actorId": "tarin",
+     "start": 16.808,
+     "end": 19.23,
+     "duration": 2.422,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 1.45,
+       "z": 0.5,
+       "yaw": -170.947
+      },
+      "to": {
+       "x": -0.224,
+       "z": -1.757,
+       "yaw": -143.427
+      },
+      "moveYaw": -143.427,
+      "arrivalYaw": -143.427,
+      "moveDuration": 2.422,
+      "distance": 2.81,
+      "targetId": "the-keeper",
+      "destKind": "character",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b007"
+     ],
+     "sourceText": "Tarin approaches the Keeper."
+    },
+    {
+     "id": "scene_1_b009",
+     "eventId": "ev_1_010",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "tarin",
+     "start": 19.33,
+     "end": 20.259,
+     "duration": 0.929,
+     "params": {
+      "text": "Who are you?",
+      "lineId": "ev_1_010",
+      "voice": "am_puck",
+      "speed": 1.04,
+      "listenerId": "the-keeper",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 1.5820754716981131,
+      "speechDuration": 0.709
+     },
+     "dependsOn": [
+      "scene_1_b008"
+     ],
+     "sourceText": "Tarin: \"Who are you?\""
+    },
+    {
+     "id": "scene_1_b010",
+     "eventId": "ev_1_011",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "the-keeper",
+     "start": 20.539,
+     "end": 23.031,
+     "duration": 2.492,
+     "params": {
+      "text": "Go back, outsider. The sun is gone.",
+      "lineId": "ev_1_011",
+      "voice": "am_onyx",
+      "speed": 1.04,
+      "listenerId": "tarin",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.0915094339622646,
+      "speechDuration": 2.272
+     },
+     "dependsOn": [
+      "scene_1_b009"
+     ],
+     "sourceText": "The Keeper: \"Go back, outsider. The sun is gone.\""
+    },
+    {
+     "id": "scene_1_b011",
+     "eventId": "ev_1_012",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "tarin",
+     "start": 23.311,
+     "end": 24.19,
+     "duration": 0.879,
+     "params": {
+      "text": "Gone where?",
+      "lineId": "ev_1_012",
+      "voice": "am_puck",
+      "speed": 1.04,
+      "listenerId": "the-keeper",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 1.2047169811320755,
+      "speechDuration": 0.659
+     },
+     "dependsOn": [
+      "scene_1_b010"
+     ],
+     "sourceText": "Tarin: \"Gone where?\""
+    },
+    {
+     "id": "scene_1_b012",
+     "eventId": "ev_1_013",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "the-keeper",
+     "start": 24.47,
+     "end": 27.14,
+     "duration": 2.67,
+     "params": {
+      "text": "Ask the blind king. He remembers the light.",
+      "lineId": "ev_1_013",
+      "voice": "am_onyx",
+      "speed": 1.04,
+      "listenerId": "tarin",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.4688679245283023,
+      "speechDuration": 2.45
+     },
+     "dependsOn": [
+      "scene_1_b011"
+     ],
+     "sourceText": "The Keeper: \"Ask the blind king. He remembers the light.\""
+    },
+    {
+     "id": "scene_1_b013",
+     "eventId": "ev_1_014",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "tarin",
+     "start": 27.42,
+     "end": 28.643,
+     "duration": 1.223,
+     "params": {
+      "text": "Then I will find him.",
+      "lineId": "ev_1_014",
+      "voice": "am_puck",
+      "speed": 1.04,
+      "listenerId": "the-keeper",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 2.336792452830189,
+      "speechDuration": 1.003
+     },
+     "dependsOn": [
+      "scene_1_b012"
+     ],
+     "sourceText": "Tarin: \"Then I will find him.\""
+    },
+    {
+     "id": "scene_1_b014",
+     "eventId": "ev_1_015",
+     "type": "move",
+     "action": "RETREAT",
+     "actorId": "the-keeper",
+     "start": 28.923,
+     "end": 30.001,
+     "duration": 1.078,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": -0.85,
+       "z": -2.6,
+       "yaw": 31.264
+      },
+      "to": {
+       "x": -1.499,
+       "z": -3.668,
+       "yaw": -148.736
+      },
+      "moveYaw": -148.736,
+      "arrivalYaw": -148.736,
+      "moveDuration": 1.078,
+      "distance": 1.25,
+      "targetId": null,
+      "destKind": "retreat",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_1_b013"
+     ],
+     "sourceText": "The Keeper backs away."
+    },
+    {
+     "id": "scene_1_b015",
+     "eventId": "ev_1_016",
+     "type": "state",
+     "action": "TURN",
+     "actorId": "tarin",
+     "start": 30.101,
+     "end": 30.481,
+     "duration": 0.38,
+     "params": {
+      "turn": {
+       "fromYaw": -143.427,
+       "toYaw": 178.125,
+       "delta": 38.448,
+       "deltaDeg": 38.448,
+       "slow": false,
+       "lookTarget": "gate",
+       "lookKind": "anchor"
+      },
+      "slow": false,
+      "lookTarget": "gate",
+      "lookKind": "anchor",
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_1_b014"
+     ],
+     "sourceText": "Tarin turns toward the gate."
+    }
+   ],
+   "transitions": {
+    "in": {
+     "type": "fadeIn",
+     "duration": 0.7,
+     "at": 0.35
+    },
+    "out": {
+     "type": "fadeOut",
+     "duration": 0.5,
+     "at": 30.481
+    }
+   },
+   "environmentRequest": {
+    "type": "sunless_kingdom",
+    "time": "night",
+    "features": [
+     "cobblestone",
+     "houses",
+     "citadel_gate",
+     "sun_monument",
+     "banners",
+     "braziers",
+     "fog",
+     "mist"
+    ],
+    "atmosphere": [
+     "fog",
+     "mist"
+    ],
+    "lighting": {
+     "mood": "eerie",
+     "primaryColor": "#6f9cff"
+    }
+   }
+  },
+  {
+   "id": "scene_2",
+   "index": 1,
+   "title": "The Blind King",
+   "environmentId": "env_2",
+   "envType": "throne_hall",
+   "time": "night",
+   "start": 30.981,
+   "end": 69.294,
+   "duration": 38.313,
+   "characters": [
+    "the-blind-king",
+    "the-keeper",
+    "tarin"
+   ],
+   "cameraCharacters": [],
+   "staging": {
+    "actors": {
+     "the-blind-king": {
+      "slot": "anchor",
+      "hint": "throne in the old hall",
+      "initial": {
+       "x": 0,
+       "z": -4.38,
+       "yaw": 0,
+       "visible": true,
+       "hidden": false
+      },
+      "spawn": {
+       "x": 2.5,
+       "z": 1.7
+      }
+     },
+     "the-keeper": {
+      "slot": "anchor",
+      "hint": "a pillar",
+      "initial": {
+       "x": -2.45,
+       "z": -1.2,
+       "yaw": 87.663,
+       "visible": false,
+       "hidden": true
+      },
+      "spawn": {
+       "x": 2.5,
+       "z": 1.7
+      }
+     },
+     "tarin": {
+      "slot": "slot0",
+      "hint": null,
+      "initial": {
+       "x": 2.5,
+       "z": 1.7,
+       "yaw": -138.24,
+       "visible": false,
+       "hidden": true
+      },
+      "spawn": {
+       "x": 2.5,
+       "z": 1.7
+      }
+     }
+    }
+   },
+   "beats": [
+    {
+     "id": "scene_2_b001",
+     "eventId": "ev_2_002",
+     "type": "gesture",
+     "action": "SIT",
+     "actorId": "the-blind-king",
+     "start": 30.981,
+     "end": 32.081,
+     "duration": 1.1,
+     "params": {
+      "clip": "sit",
+      "persistent": true,
+      "jump": false,
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_1_b015"
+     ],
+     "sourceText": "The Blind King sits."
+    },
+    {
+     "id": "scene_2_b002",
+     "eventId": "ev_2_004",
+     "type": "move",
+     "action": "ENTER",
+     "actorId": "tarin",
+     "start": 32.181,
+     "end": 35.547,
+     "duration": 3.366,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 2.5,
+       "z": 1.7,
+       "yaw": -138.24
+      },
+      "to": {
+       "x": 2.3,
+       "z": -2.2,
+       "yaw": -177.064
+      },
+      "moveYaw": -177.064,
+      "arrivalYaw": -177.064,
+      "moveDuration": 3.366,
+      "distance": 3.905,
+      "targetId": null,
+      "destKind": "enter",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": true,
+      "exit": false,
+      "dodge": false,
+      "reveal": "reveal",
+      "revealId": "tarin"
+     },
+     "dependsOn": [
+      "scene_2_b001"
+     ],
+     "sourceText": "Tarin enters the hall."
+    },
+    {
+     "id": "scene_2_b003",
+     "eventId": "ev_2_005",
+     "type": "move",
+     "action": "APPROACH",
+     "actorId": "tarin",
+     "start": 35.647,
+     "end": 37.474,
+     "duration": 1.827,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 2.3,
+       "z": -2.2,
+       "yaw": -177.064
+      },
+      "to": {
+       "x": 0.762,
+       "z": -3.658,
+       "yaw": -133.466
+      },
+      "moveYaw": -133.466,
+      "arrivalYaw": -133.466,
+      "moveDuration": 1.827,
+      "distance": 2.119,
+      "targetId": "the-blind-king",
+      "destKind": "character",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_2_b002"
+     ],
+     "sourceText": "Tarin approaches the Blind King."
+    },
+    {
+     "id": "scene_2_b004",
+     "eventId": "ev_2_006",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "the-blind-king",
+     "start": 37.574,
+     "end": 40.089,
+     "duration": 2.515,
+     "params": {
+      "text": "You walk like someone who still remembers the sun.",
+      "lineId": "ev_2_006",
+      "voice": "am_adam",
+      "speed": 1.04,
+      "listenerId": "tarin",
+      "expression": "serious",
+      "stance": "sit",
+      "face": {
+       "actor": {
+        "fromYaw": 0,
+        "toYaw": 46.544,
+        "dur": 0.3
+       }
+      },
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.84622641509434,
+      "speechDuration": 2.295
+     },
+     "dependsOn": [
+      "scene_2_b003"
+     ],
+     "sourceText": "The Blind King: \"You walk like someone who still remembers the sun.\""
+    },
+    {
+     "id": "scene_2_b005",
+     "eventId": "ev_2_007",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "tarin",
+     "start": 40.369,
+     "end": 41.778,
+     "duration": 1.409,
+     "params": {
+      "text": "Why is your kingdom dark?",
+      "lineId": "ev_2_007",
+      "voice": "am_puck",
+      "speed": 1.04,
+      "listenerId": "the-blind-king",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 2.336792452830189,
+      "speechDuration": 1.189
+     },
+     "dependsOn": [
+      "scene_2_b004"
+     ],
+     "sourceText": "Tarin: \"Why is your kingdom dark?\""
+    },
+    {
+     "id": "scene_2_b006",
+     "eventId": "ev_2_008",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "the-blind-king",
+     "start": 42.058,
+     "end": 45.132,
+     "duration": 3.074,
+     "params": {
+      "text": "A hundred years ago, the sun fell beneath this palace.",
+      "lineId": "ev_2_008",
+      "voice": "am_adam",
+      "speed": 1.04,
+      "listenerId": "tarin",
+      "expression": "serious",
+      "stance": "sit",
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 4.223584905660378,
+      "speechDuration": 2.854
+     },
+     "dependsOn": [
+      "scene_2_b005"
+     ],
+     "sourceText": "The Blind King: \"A hundred years ago, the sun fell beneath this palace.\""
+    },
+    {
+     "id": "scene_2_b007",
+     "eventId": "ev_2_009",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "the-blind-king",
+     "start": 45.412,
+     "end": 47.952,
+     "duration": 2.54,
+     "params": {
+      "text": "My people swore an oath never to speak of it.",
+      "lineId": "ev_2_009",
+      "voice": "am_adam",
+      "speed": 1.04,
+      "listenerId": "tarin",
+      "expression": "serious",
+      "stance": "sit",
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 4.223584905660378,
+      "speechDuration": 2.32
+     },
+     "dependsOn": [
+      "scene_2_b006"
+     ],
+     "sourceText": "The Blind King: \"My people swore an oath never to speak of it.\""
+    },
+    {
+     "id": "scene_2_b008",
+     "eventId": "ev_2_010",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "tarin",
+     "start": 48.232,
+     "end": 49.397,
+     "duration": 1.165,
+     "params": {
+      "text": "What are they hiding?",
+      "lineId": "ev_2_010",
+      "voice": "am_puck",
+      "speed": 1.04,
+      "listenerId": "the-blind-king",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 1.959433962264151,
+      "speechDuration": 0.945
+     },
+     "dependsOn": [
+      "scene_2_b007"
+     ],
+     "sourceText": "Tarin: \"What are they hiding?\""
+    },
+    {
+     "id": "scene_2_b009",
+     "eventId": "ev_2_011",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "the-blind-king",
+     "start": 49.677,
+     "end": 52.303,
+     "duration": 2.626,
+     "params": {
+      "text": "Ask the Keeper. He guards the stair below.",
+      "lineId": "ev_2_011",
+      "voice": "am_adam",
+      "speed": 1.04,
+      "listenerId": "tarin",
+      "expression": "serious",
+      "stance": "sit",
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.4688679245283023,
+      "speechDuration": 2.406
+     },
+     "dependsOn": [
+      "scene_2_b008"
+     ],
+     "sourceText": "The Blind King: \"Ask the Keeper. He guards the stair below.\""
+    },
+    {
+     "id": "scene_2_b010",
+     "eventId": "ev_2_012",
+     "type": "state",
+     "action": "DRAMATIC_ENTRANCE",
+     "actorId": "the-keeper",
+     "start": 52.583,
+     "end": 54.383,
+     "duration": 1.8,
+     "params": {
+      "reveal": "entrance",
+      "at": {
+       "x": -2.45,
+       "z": -1.2
+      },
+      "anchorKey": "pillar",
+      "from": {
+       "x": -2.45,
+       "z": -1.2
+      },
+      "revealId": "the-keeper",
+      "cameraOverride": {
+       "directive": "reveal",
+       "subjectId": "the-keeper",
+       "slow": true,
+       "revealId": "the-keeper"
+      },
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_2_b009"
+     ],
+     "sourceText": "The Keeper emerges from behind the pillar."
+    },
+    {
+     "id": "scene_2_b011",
+     "eventId": "ev_2_013",
+     "type": "state",
+     "action": "LOOK_AT",
+     "actorId": "tarin",
+     "start": 54.483,
+     "end": 54.883,
+     "duration": 0.4,
+     "params": {
+      "turn": {
+       "fromYaw": -133.466,
+       "toYaw": -52.575,
+       "delta": 80.891,
+       "deltaDeg": 80.891,
+       "slow": false,
+       "lookTarget": "the-keeper",
+       "lookKind": "character"
+      },
+      "lookTarget": "the-keeper",
+      "lookKind": "character",
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_2_b010"
+     ],
+     "sourceText": "Tarin notices the Keeper."
+    },
+    {
+     "id": "scene_2_b012",
+     "eventId": "ev_2_014",
+     "type": "move",
+     "action": "APPROACH",
+     "actorId": "the-keeper",
+     "start": 54.983,
+     "end": 57.565,
+     "duration": 2.582,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": -2.45,
+       "z": -1.2,
+       "yaw": 87.663
+      },
+      "to": {
+       "x": -0.072,
+       "z": -3.02,
+       "yaw": 127.425
+      },
+      "moveYaw": 127.425,
+      "arrivalYaw": 127.425,
+      "moveDuration": 2.582,
+      "distance": 2.995,
+      "targetId": "tarin",
+      "destKind": "character",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_2_b011"
+     ],
+     "sourceText": "The Keeper approaches Tarin."
+    },
+    {
+     "id": "scene_2_b013",
+     "eventId": "ev_2_015",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "the-keeper",
+     "start": 57.665,
+     "end": 60.149,
+     "duration": 2.484,
+     "params": {
+      "text": "Traveller, the people swore silence.",
+      "lineId": "ev_2_015",
+      "voice": "am_onyx",
+      "speed": 1.04,
+      "listenerId": "tarin",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 2.336792452830189,
+      "speechDuration": 2.264
+     },
+     "dependsOn": [
+      "scene_2_b012"
+     ],
+     "sourceText": "The Keeper: \"Traveller, the people swore silence.\""
+    },
+    {
+     "id": "scene_2_b014",
+     "eventId": "ev_2_016",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "the-blind-king",
+     "start": 60.429,
+     "end": 63.18,
+     "duration": 2.751,
+     "params": {
+      "text": "Let him pass. He carries the sun in his voice.",
+      "lineId": "ev_2_016",
+      "voice": "am_adam",
+      "speed": 1.04,
+      "listenerId": "tarin",
+      "expression": "serious",
+      "stance": "sit",
+      "face": {
+       "listener": {
+        "id": "tarin",
+        "fromYaw": -52.575,
+        "toYaw": -133.456,
+        "dur": 0.35
+       }
+      },
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 4.223584905660378,
+      "speechDuration": 2.531
+     },
+     "dependsOn": [
+      "scene_2_b013"
+     ],
+     "sourceText": "The Blind King: \"Let him pass. He carries the sun in his voice.\""
+    },
+    {
+     "id": "scene_2_b015",
+     "eventId": "ev_2_017",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "the-blind-king",
+     "start": 63.46,
+     "end": 66.348,
+     "duration": 2.888,
+     "params": {
+      "text": "Behind my throne, the old stair opens. Take it.",
+      "lineId": "ev_2_017",
+      "voice": "am_adam",
+      "speed": 1.04,
+      "listenerId": "tarin",
+      "expression": "serious",
+      "stance": "sit",
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.84622641509434,
+      "speechDuration": 2.668
+     },
+     "dependsOn": [
+      "scene_2_b014"
+     ],
+     "sourceText": "The Blind King: \"Behind my throne, the old stair opens. Take it.\""
+    },
+    {
+     "id": "scene_2_b016",
+     "eventId": "ev_2_018",
+     "type": "dialogue",
+     "action": "DIALOGUE",
+     "actorId": "tarin",
+     "start": 66.628,
+     "end": 68.064,
+     "duration": 1.436,
+     "params": {
+      "text": "Then I will find what you hid.",
+      "lineId": "ev_2_018",
+      "voice": "am_puck",
+      "speed": 1.04,
+      "listenerId": "the-blind-king",
+      "expression": "serious",
+      "stance": null,
+      "face": {},
+      "appearId": null,
+      "revealId": null,
+      "voiced": true,
+      "estimate": 3.0915094339622646,
+      "speechDuration": 1.216
+     },
+     "dependsOn": [
+      "scene_2_b015"
+     ],
+     "sourceText": "Tarin: \"Then I will find what you hid.\""
+    },
+    {
+     "id": "scene_2_b017",
+     "eventId": "ev_2_019",
+     "type": "state",
+     "action": "TURN",
+     "actorId": "tarin",
+     "start": 68.344,
+     "end": 69.294,
+     "duration": 0.95,
+     "params": {
+      "turn": {
+       "fromYaw": -133.456,
+       "toYaw": 13.792,
+       "delta": 147.248,
+       "deltaDeg": 147.248,
+       "slow": true,
+       "lookTarget": "entrance",
+       "lookKind": "anchor"
+      },
+      "slow": true,
+      "lookTarget": "entrance",
+      "lookKind": "anchor",
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_2_b016"
+     ],
+     "sourceText": "Tarin turns toward the entrance."
+    }
+   ],
+   "transitions": {
+    "in": {
+     "type": "fade",
+     "duration": 0.45,
+     "at": 30.731
+    },
+    "out": {
+     "type": "fadeOut",
+     "duration": 0.5,
+     "at": 69.294
+    }
+   },
+   "environmentRequest": {
+    "type": "throne_hall",
+    "time": "night",
+    "features": [
+     "stone_floor",
+     "pillars",
+     "tall_windows",
+     "throne",
+     "banners",
+     "candles",
+     "dust",
+     "moon",
+     "window"
+    ],
+    "atmosphere": [
+     "dust"
+    ],
+    "lighting": {
+     "mood": "ominous",
+     "primaryColor": "#6f9cff"
+    }
+   }
+  },
+  {
+   "id": "scene_3",
+   "index": 2,
+   "title": "The Chamber Below",
+   "environmentId": "env_3",
+   "envType": "underground_chamber",
+   "time": "night",
+   "start": 69.794,
+   "end": 87.449,
+   "duration": 17.655,
+   "characters": [
+    "tarin",
+    "the-sun-warden"
+   ],
+   "cameraCharacters": [
+    "the-sun-warden"
+   ],
+   "staging": {
+    "actors": {
+     "tarin": {
+      "slot": "slot0",
+      "hint": null,
+      "initial": {
+       "x": 0,
+       "z": 5,
+       "yaw": 180,
+       "visible": false,
+       "hidden": true
+      },
+      "spawn": {
+       "x": 0,
+       "z": 5
+      }
+     },
+     "the-sun-warden": {
+      "slot": "anchor",
+      "hint": "far end",
+      "initial": {
+       "x": 0,
+       "z": -3.5,
+       "yaw": 0,
+       "visible": false,
+       "hidden": true
+      },
+      "spawn": {
+       "x": 0,
+       "z": 5
+      }
+     }
+    }
+   },
+   "beats": [
+    {
+     "id": "scene_3_b001",
+     "eventId": "ev_3_001",
+     "type": "voiceover",
+     "action": "VOICEOVER",
+     "actorId": null,
+     "start": 69.794,
+     "end": 73.449,
+     "duration": 3.655,
+     "params": {
+      "text": "Below the palace, the old stair leads into the deep dark.",
+      "lineId": "ev_3_001",
+      "voice": "am_michael",
+      "speed": 1.04,
+      "voiced": true,
+      "speechDuration": 3.405
+     },
+     "dependsOn": [
+      "scene_2_b017"
+     ],
+     "sourceText": "Narrator: \"Below the palace, the old stair leads into the deep dark.\""
+    },
+    {
+     "id": "scene_3_b002",
+     "eventId": "ev_3_002",
+     "type": "move",
+     "action": "ENTER",
+     "actorId": "tarin",
+     "start": 73.729,
+     "end": 75.367,
+     "duration": 1.638,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 0,
+       "z": 5,
+       "yaw": 180
+      },
+      "to": {
+       "x": 0,
+       "z": 3.1,
+       "yaw": 180
+      },
+      "moveYaw": 180,
+      "arrivalYaw": 180,
+      "moveDuration": 1.638,
+      "distance": 1.9,
+      "targetId": null,
+      "destKind": "enter",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": true,
+      "exit": false,
+      "dodge": false,
+      "reveal": "reveal",
+      "revealId": "tarin"
+     },
+     "dependsOn": [
+      "scene_3_b001"
+     ],
+     "sourceText": "Tarin enters the chamber."
+    },
+    {
+     "id": "scene_3_b003",
+     "eventId": "ev_3_003",
+     "type": "move",
+     "action": "WALK",
+     "actorId": "tarin",
+     "start": 75.467,
+     "end": 77.062,
+     "duration": 1.595,
+     "params": {
+      "clip": "walk",
+      "speed": 1.16,
+      "speedScale": 1,
+      "from": {
+       "x": 0,
+       "z": 3.1,
+       "yaw": 180
+      },
+      "to": {
+       "x": 0,
+       "z": 1.25,
+       "yaw": 180
+      },
+      "moveYaw": 180,
+      "arrivalYaw": 180,
+      "moveDuration": 1.595,
+      "distance": 1.85,
+      "targetId": null,
+      "destKind": "slot",
+      "pace": "normal",
+      "followTarget": null,
+      "approachCamera": false,
+      "lean": false,
+      "enter": false,
+      "exit": false,
+      "dodge": false,
+      "reveal": null,
+      "revealId": null
+     },
+     "dependsOn": [
+      "scene_3_b002"
+     ],
+     "sourceText": "Tarin walks forward."
+    },
+    {
+     "id": "scene_3_b004",
+     "eventId": "ev_3_005",
+     "type": "sound",
+     "action": "SOUND_RUMBLE",
+     "actorId": "tarin",
+     "start": 77.162,
+     "end": 79.962,
+     "duration": 2.8,
+     "params": {
+      "soundKind": "rumble",
+      "fx": "rumble",
+      "gain": 0.52,
+      "listenerId": "tarin",
+      "origin": "through",
+      "originAnchor": null,
+      "label": "Low rumble",
+      "slow": false
+     },
+     "dependsOn": [
+      "scene_3_b003"
+     ],
+     "sourceText": "Tarin hears a low rumble echo through the chamber."
+    },
+    {
+     "id": "scene_3_b005",
+     "eventId": "ev_3_006",
+     "type": "camera",
+     "action": "CAMERA_REVEAL",
+     "actorId": "the-sun-warden",
+     "start": 80.082,
+     "end": 82.882,
+     "duration": 2.8,
+     "params": {
+      "directive": "reveal",
+      "subjectType": "character",
+      "subjectId": "the-sun-warden",
+      "propKind": null,
+      "anchorKey": null,
+      "subjectRef": "the Sun Warden.",
+      "slow": true,
+      "pace": "slow",
+      "revealId": "the-sun-warden"
+     },
+     "dependsOn": [
+      "scene_3_b004"
+     ],
+     "sourceText": "The camera slowly reveals the Sun Warden."
+    },
+    {
+     "id": "scene_3_b006",
+     "eventId": "ev_3_007",
+     "type": "voiceover",
+     "action": "VOICEOVER",
+     "actorId": null,
+     "start": 83.002,
+     "end": 86.419,
+     "duration": 3.417,
+     "params": {
+      "text": "A colossal guardian stands before the artificial sun.",
+      "lineId": "ev_3_007",
+      "voice": "am_michael",
+      "speed": 1.04,
+      "voiced": true,
+      "speechDuration": 3.167
+     },
+     "dependsOn": [
+      "scene_3_b005"
+     ],
+     "sourceText": "Narrator: \"A colossal guardian stands before the artificial sun.\""
+    },
+    {
+     "id": "scene_3_b007",
+     "eventId": "ev_3_008",
+     "type": "state",
+     "action": "OPEN_EYES",
+     "actorId": "the-sun-warden",
+     "start": 86.699,
+     "end": 87.449,
+     "duration": 0.75,
+     "params": {
+      "eyes": "open",
+      "revealId": null,
+      "stanceBefore": null
+     },
+     "dependsOn": [
+      "scene_3_b006"
+     ],
+     "sourceText": "The Sun Warden opens its eyes."
+    }
+   ],
+   "transitions": {
+    "in": {
+     "type": "fade",
+     "duration": 0.45,
+     "at": 69.544
+    },
+    "out": {
+     "type": "fadeOut",
+     "duration": 0.5,
+     "at": 87.449
+    }
+   },
+   "environmentRequest": {
+    "type": "underground_chamber",
+    "time": "night",
+    "features": [
+     "stone_floor",
+     "crystals",
+     "puddle",
+     "stalactites",
+     "mist",
+     "fog",
+     "artificial_sun",
+     "stone_stairs"
+    ],
+    "atmosphere": [
+     "mist",
+     "fog"
+    ],
+    "lighting": {
+     "mood": "ominous",
+     "primaryColor": "#ffb070"
+    }
+   }
+  }
+ ],
+ "dialogue": [
+  {
+   "eventId": "ev_1_001",
+   "lineId": "ev_1_001",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b001",
+   "actorId": null,
+   "who": "narrator",
+   "voice": "am_michael",
+   "text": "A hundred years ago, the sun vanished from this kingdom.",
+   "start": 0.55,
+   "speechEnd": 3.677,
+   "end": 3.927,
+   "duration": 3.127,
+   "estimate": 4.223584905660378,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_010",
+   "lineId": "ev_1_010",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b009",
+   "actorId": "tarin",
+   "who": "Tarin",
+   "voice": "am_puck",
+   "text": "Who are you?",
+   "start": 19.33,
+   "speechEnd": 20.039,
+   "end": 20.259,
+   "duration": 0.709,
+   "estimate": 1.5820754716981131,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_011",
+   "lineId": "ev_1_011",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b010",
+   "actorId": "the-keeper",
+   "who": "The Keeper",
+   "voice": "am_onyx",
+   "text": "Go back, outsider. The sun is gone.",
+   "start": 20.539,
+   "speechEnd": 22.811,
+   "end": 23.031,
+   "duration": 2.272,
+   "estimate": 3.0915094339622646,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_012",
+   "lineId": "ev_1_012",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b011",
+   "actorId": "tarin",
+   "who": "Tarin",
+   "voice": "am_puck",
+   "text": "Gone where?",
+   "start": 23.311,
+   "speechEnd": 23.97,
+   "end": 24.19,
+   "duration": 0.659,
+   "estimate": 1.2047169811320755,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_013",
+   "lineId": "ev_1_013",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b012",
+   "actorId": "the-keeper",
+   "who": "The Keeper",
+   "voice": "am_onyx",
+   "text": "Ask the blind king. He remembers the light.",
+   "start": 24.47,
+   "speechEnd": 26.92,
+   "end": 27.14,
+   "duration": 2.45,
+   "estimate": 3.4688679245283023,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_1_014",
+   "lineId": "ev_1_014",
+   "sceneId": "scene_1",
+   "beatId": "scene_1_b013",
+   "actorId": "tarin",
+   "who": "Tarin",
+   "voice": "am_puck",
+   "text": "Then I will find him.",
+   "start": 27.42,
+   "speechEnd": 28.423,
+   "end": 28.643,
+   "duration": 1.003,
+   "estimate": 2.336792452830189,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_2_006",
+   "lineId": "ev_2_006",
+   "sceneId": "scene_2",
+   "beatId": "scene_2_b004",
+   "actorId": "the-blind-king",
+   "who": "The Blind King",
+   "voice": "am_adam",
+   "text": "You walk like someone who still remembers the sun.",
+   "start": 37.574,
+   "speechEnd": 39.869,
+   "end": 40.089,
+   "duration": 2.295,
+   "estimate": 3.84622641509434,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_2_007",
+   "lineId": "ev_2_007",
+   "sceneId": "scene_2",
+   "beatId": "scene_2_b005",
+   "actorId": "tarin",
+   "who": "Tarin",
+   "voice": "am_puck",
+   "text": "Why is your kingdom dark?",
+   "start": 40.369,
+   "speechEnd": 41.558,
+   "end": 41.778,
+   "duration": 1.189,
+   "estimate": 2.336792452830189,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_2_008",
+   "lineId": "ev_2_008",
+   "sceneId": "scene_2",
+   "beatId": "scene_2_b006",
+   "actorId": "the-blind-king",
+   "who": "The Blind King",
+   "voice": "am_adam",
+   "text": "A hundred years ago, the sun fell beneath this palace.",
+   "start": 42.058,
+   "speechEnd": 44.912,
+   "end": 45.132,
+   "duration": 2.854,
+   "estimate": 4.223584905660378,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_2_009",
+   "lineId": "ev_2_009",
+   "sceneId": "scene_2",
+   "beatId": "scene_2_b007",
+   "actorId": "the-blind-king",
+   "who": "The Blind King",
+   "voice": "am_adam",
+   "text": "My people swore an oath never to speak of it.",
+   "start": 45.412,
+   "speechEnd": 47.732,
+   "end": 47.952,
+   "duration": 2.32,
+   "estimate": 4.223584905660378,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_2_010",
+   "lineId": "ev_2_010",
+   "sceneId": "scene_2",
+   "beatId": "scene_2_b008",
+   "actorId": "tarin",
+   "who": "Tarin",
+   "voice": "am_puck",
+   "text": "What are they hiding?",
+   "start": 48.232,
+   "speechEnd": 49.177,
+   "end": 49.397,
+   "duration": 0.945,
+   "estimate": 1.959433962264151,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_2_011",
+   "lineId": "ev_2_011",
+   "sceneId": "scene_2",
+   "beatId": "scene_2_b009",
+   "actorId": "the-blind-king",
+   "who": "The Blind King",
+   "voice": "am_adam",
+   "text": "Ask the Keeper. He guards the stair below.",
+   "start": 49.677,
+   "speechEnd": 52.083,
+   "end": 52.303,
+   "duration": 2.406,
+   "estimate": 3.4688679245283023,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_2_015",
+   "lineId": "ev_2_015",
+   "sceneId": "scene_2",
+   "beatId": "scene_2_b013",
+   "actorId": "the-keeper",
+   "who": "The Keeper",
+   "voice": "am_onyx",
+   "text": "Traveller, the people swore silence.",
+   "start": 57.665,
+   "speechEnd": 59.929,
+   "end": 60.149,
+   "duration": 2.264,
+   "estimate": 2.336792452830189,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_2_016",
+   "lineId": "ev_2_016",
+   "sceneId": "scene_2",
+   "beatId": "scene_2_b014",
+   "actorId": "the-blind-king",
+   "who": "The Blind King",
+   "voice": "am_adam",
+   "text": "Let him pass. He carries the sun in his voice.",
+   "start": 60.429,
+   "speechEnd": 62.96,
+   "end": 63.18,
+   "duration": 2.531,
+   "estimate": 4.223584905660378,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_2_017",
+   "lineId": "ev_2_017",
+   "sceneId": "scene_2",
+   "beatId": "scene_2_b015",
+   "actorId": "the-blind-king",
+   "who": "The Blind King",
+   "voice": "am_adam",
+   "text": "Behind my throne, the old stair opens. Take it.",
+   "start": 63.46,
+   "speechEnd": 66.128,
+   "end": 66.348,
+   "duration": 2.668,
+   "estimate": 3.84622641509434,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_2_018",
+   "lineId": "ev_2_018",
+   "sceneId": "scene_2",
+   "beatId": "scene_2_b016",
+   "actorId": "tarin",
+   "who": "Tarin",
+   "voice": "am_puck",
+   "text": "Then I will find what you hid.",
+   "start": 66.628,
+   "speechEnd": 67.844,
+   "end": 68.064,
+   "duration": 1.216,
+   "estimate": 3.0915094339622646,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_3_001",
+   "lineId": "ev_3_001",
+   "sceneId": "scene_3",
+   "beatId": "scene_3_b001",
+   "actorId": null,
+   "who": "narrator",
+   "voice": "am_michael",
+   "text": "Below the palace, the old stair leads into the deep dark.",
+   "start": 69.794,
+   "speechEnd": 73.199,
+   "end": 73.449,
+   "duration": 3.405,
+   "estimate": 4.600943396226415,
+   "voiced": true
+  },
+  {
+   "eventId": "ev_3_007",
+   "lineId": "ev_3_007",
+   "sceneId": "scene_3",
+   "beatId": "scene_3_b006",
+   "actorId": null,
+   "who": "narrator",
+   "voice": "am_michael",
+   "text": "A colossal guardian stands before the artificial sun.",
+   "start": 83.002,
+   "speechEnd": 86.169,
+   "end": 86.419,
+   "duration": 3.167,
+   "estimate": 3.4688679245283023,
+   "voiced": true
+  }
+ ],
+ "sfx": [
+  {
+   "type": "bell",
+   "at": 11.888,
+   "gain": 0.42,
+   "dur": 2.4,
+   "beatId": "scene_1_b005",
+   "kind": "bell",
+   "label": "Bell"
+  },
+  {
+   "type": "rumble",
+   "at": 77.162,
+   "gain": 0.52,
+   "dur": 2.8,
+   "beatId": "scene_3_b004",
+   "kind": "rumble",
+   "label": "Low rumble"
+  }
+ ],
+ "unsupported": [],
+ "diagnostics": []
+}

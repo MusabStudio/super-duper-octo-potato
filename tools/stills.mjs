@@ -17,7 +17,7 @@ if (!pos[0]) { console.log('Usage: node tools/stills.mjs <episodeDir> [--times 0
 const epRel = pos[0].replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
 const epAbs = path.join(ROOT, epRel);
 const epJson = JSON.parse(fs.readFileSync(path.join(epAbs, 'episode.json'), 'utf8').replace(/^\uFEFF/, ''));
-const pageName = epJson.mode === 'cinematic' ? 'engine/cinematic.html' : 'engine/index.html';
+const pageName = epJson.mode === 'cinematic' ? 'engine/cinematic.html' : epJson.mode === 'story' ? 'engine/story.html' : 'engine/index.html';
 const tl = JSON.parse(fs.readFileSync(path.join(epAbs, 'timeline.json'), 'utf8').replace(/^\uFEFF/, ''));
 const W = tl.width || 1080, H = tl.height || 1920;
 const scale = Number(flags.scale || 0.5);

@@ -1,0 +1,8 @@
+{
+  "id": "story-temple",
+  "title": "The Abandoned Temple",
+  "tag": "TEST A - THE ABANDONED TEMPLE",
+  "fps": 24,
+  "music": { "style": "tense", "gain": 0.24 },
+  "options": { "tail": 3.4 }
+}

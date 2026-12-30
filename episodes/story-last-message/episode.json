@@ -1,0 +1,103 @@
+{
+ "id": "story-last-message",
+ "mode": "story",
+ "title": "The Last Message",
+ "tag": "TEST B - THE LAST MESSAGE",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 45.041,
+ "tts": "kokoro",
+ "lang": "en-us",
+ "voice": "am_michael",
+ "voiceSpeed": 1.04,
+ "music": {
+  "style": "soft",
+  "gain": 0.2
+ },
+ "lines": [
+  {
+   "id": "ev_1_005",
+   "who": "Kira",
+   "text": "You came back sooner than I expected.",
+   "at": 5.091,
+   "voice": "af_nicole",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_006",
+   "who": "Elian",
+   "text": "You have been crying.",
+   "at": 8.15,
+   "voice": "am_michael",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_007",
+   "who": "Kira",
+   "text": "It is nothing. It is only the evening light.",
+   "at": 9.733,
+   "voice": "af_nicole",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_008",
+   "who": "Elian",
+   "text": "You always say that when you hide something.",
+   "at": 13.571,
+   "voice": "am_michael",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_010",
+   "who": "Kira",
+   "text": "I did not want you to find out this way.",
+   "at": 17.45,
+   "voice": "af_nicole",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_013",
+   "who": "Elian",
+   "text": "This letter has your name on it.",
+   "at": 23.052,
+   "voice": "am_michael",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_014",
+   "who": "Elian",
+   "text": "You were going to leave without a word.",
+   "at": 25.303,
+   "voice": "am_michael",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_015",
+   "who": "Kira",
+   "text": "I wrote it three times. I could not send a single one.",
+   "at": 27.741,
+   "voice": "af_nicole",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_016",
+   "who": "Elian",
+   "text": "Then read it to me. Now.",
+   "at": 32.625,
+   "voice": "am_michael",
+   "speed": 1.04
+  },
+  {
+   "id": "ev_1_018",
+   "who": "Kira",
+   "text": "By the time you hear this, I will already be gone.",
+   "at": 37.731,
+   "voice": "af_nicole",
+   "speed": 1.04
+  }
+ ],
+ "fx": []
+}

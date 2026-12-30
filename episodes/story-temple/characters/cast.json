@@ -1,0 +1,151 @@
+{
+ "cast": [
+  {
+   "id": "kael",
+   "name": "Kael",
+   "presetId": "kael",
+   "generated": false,
+   "voice": "am_fenrir",
+   "personality": "brave",
+   "defaultExpression": "serious",
+   "scale": 1,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "def": {
+    "name": "kael",
+    "skin": "#e6c3a1",
+    "face": {
+     "jawTaper": 0.58,
+     "jawDepth": 0.41,
+     "chinPush": 0.012,
+     "cheek": 0.001
+    },
+    "eyes": {
+     "preset": "sharp",
+     "color": "#f0a43a",
+     "glow": 0.38
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#2a1c16",
+     "streak": "#c98d4e",
+     "streakSide": 1,
+     "length": "short"
+    },
+    "browThickness": 0.0038,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#5a2b24",
+     "pauldrons": true,
+     "palette": {
+      "coat": "#4a3324",
+      "lapel": "#b58a4c",
+      "shirt": "#e2d5ba",
+      "trousers": "#2a2830",
+      "boots": "#4a3324",
+      "sole": "#14110f",
+      "gloves": "#2d2119",
+      "belt": "#3a2a1e",
+      "silver": "#e0bc6e"
+     }
+    },
+    "scale": 1
+   }
+  },
+  {
+   "id": "the-hollow-guardian",
+   "name": "The Hollow Guardian",
+   "presetId": "creature",
+   "generated": false,
+   "voice": "am_onyx",
+   "personality": "ancient",
+   "defaultExpression": "serious",
+   "scale": 1.7,
+   "capabilities": [
+    "idle",
+    "walk",
+    "run",
+    "watch",
+    "lookup",
+    "alert",
+    "rootMovement",
+    "orientation",
+    "look",
+    "expression",
+    "blink",
+    "gaze",
+    "lipsync",
+    "secondaryMotion",
+    "eyeGlow",
+    "groundPlacement",
+    "positionTarget",
+    "facingTarget"
+   ],
+   "def": {
+    "name": "the-hollow-guardian",
+    "skin": "#9fb0a2",
+    "face": {
+     "jawTaper": 0.48,
+     "jawDepth": 0.46,
+     "chinPush": 0.016,
+     "cheek": -0.004
+    },
+    "eyes": {
+     "preset": "aggressive",
+     "color": "#67ffd6",
+     "glow": 0.5,
+     "overrides": {
+      "w": 0.05,
+      "top": 0.62,
+      "bot": 0.36,
+      "tilt": 0.16
+     }
+    },
+    "hair": {
+     "style": "spiked",
+     "color": "#101615",
+     "streak": "#2b3a33",
+     "streakSide": -1,
+     "length": "short"
+    },
+    "browThickness": 0.0048,
+    "outfit": {
+     "type": "long_coat",
+     "cape": "#1d2a24",
+     "pauldrons": true,
+     "hornColor": "#2a2f2a",
+     "palette": {
+      "coat": "#1d2a24",
+      "lapel": "#3c5a4a",
+      "shirt": "#101614",
+      "trousers": "#151d1a",
+      "boots": "#242e28",
+      "sole": "#0a0d0c",
+      "gloves": "#121815",
+      "belt": "#1a231f",
+      "silver": "#7d9c86"
+     }
+    },
+    "scale": 1.7
+   }
+  }
+ ]
+}
