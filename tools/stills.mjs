@@ -16,6 +16,8 @@ if (!pos[0]) { console.log('Usage: node tools/stills.mjs <episodeDir> [--times 0
 
 const epRel = pos[0].replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
 const epAbs = path.join(ROOT, epRel);
+const epJson = JSON.parse(fs.readFileSync(path.join(epAbs, 'episode.json'), 'utf8').replace(/^\uFEFF/, ''));
+const pageName = epJson.mode === 'cinematic' ? 'engine/cinematic.html' : 'engine/index.html';
 const tl = JSON.parse(fs.readFileSync(path.join(epAbs, 'timeline.json'), 'utf8').replace(/^\uFEFF/, ''));
 const W = tl.width || 1080, H = tl.height || 1920;
 const scale = Number(flags.scale || 0.5);
@@ -31,7 +33,7 @@ const outDir = path.resolve(flags.out || path.join(epAbs, 'out', 'stills'));
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
-const eng = await launchEngine({ ep: epRel, width: vw, height: vh, swiftshader: !!flags.swiftshader });
+const eng = await launchEngine({ ep: epRel, width: vw, height: vh, swiftshader: !!flags.swiftshader, page: pageName });
 const files = [];
 for (let i = 0; i < times.length; i++) {
   await eng.page.evaluate((t) => window.__seek(t), times[i]);

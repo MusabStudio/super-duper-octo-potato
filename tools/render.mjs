@@ -31,6 +31,8 @@ if (flags.help || !_[0]) {
 
 const epRel = _[0].replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
 const epAbs = path.join(ROOT, epRel);
+const epJson = JSON.parse(fs.readFileSync(path.join(epAbs, 'episode.json'), 'utf8').replace(/^\uFEFF/, ''));
+const pageName = epJson.mode === 'cinematic' ? 'engine/cinematic.html' : 'engine/index.html';
 const tlPath = path.join(epAbs, 'timeline.json');
 if (!fs.existsSync(tlPath)) { console.error(`Missing ${tlPath}. Run: npm run voice -- ${epRel}`); process.exit(1); }
 const tl = JSON.parse(fs.readFileSync(tlPath, 'utf8').replace(/^\uFEFF/, ''));
@@ -66,7 +68,7 @@ const extra = [
   flags['no-bloom'] ? 'bloom=0' : '',
   flags['no-shadows'] ? 'shadows=0' : '',
 ].filter(Boolean).join('&');
-const eng = await launchEngine({ ep: epRel, width: vw, height: vh, swiftshader: !!flags.swiftshader, extra });
+const eng = await launchEngine({ ep: epRel, width: vw, height: vh, swiftshader: !!flags.swiftshader, extra, page: pageName });
 const dur = await eng.page.evaluate(() => window.__duration);
 console.log(`[engine] ${epRel} | ${vw}x${vh}@${fps} | timeline ${dur.toFixed(2)}s | rendering ${bench ? `${bench} bench frames` : `${totalFrames} frames (${from.toFixed(2)}s → ${to.toFixed(2)}s)`}`);
 

@@ -8,6 +8,7 @@
     "render": "node tools/render.mjs",
     "stills": "node tools/stills.mjs",
     "voice": "node tools/voice.mjs",
+    "film:voice": "node tools/film_voice.mjs",
     "new": "node tools/new-episode.mjs",
     "preview": "node tools/preview.mjs",
     "doctor": "node tools/doctor.mjs"

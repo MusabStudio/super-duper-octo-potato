@@ -89,6 +89,31 @@ def synth_music(style, duration, gain):
     if style in ("none", "", None):
         return L, R
 
+    # ---- "drone": cinematic ambient bed (no beat) for story films ----
+    if style == "drone":
+        chords = [(38, 45, 50, 57), (34, 41, 46, 53), (36, 43, 48, 55), (33, 40, 45, 52)]
+        seg = 5.0
+        k = 0
+        t0 = 0.0
+        while t0 < duration:
+            ch = chords[k % len(chords)]
+            add(L, R, t0, pad_chord(list(ch), seg + 1.4, 0.24), 0.0)
+            nn = int((seg + 0.5) * SR)
+            tt = np.arange(nn) / SR
+            subf = note_hz(ch[0] - 12 if ch[0] - 12 >= 24 else ch[0])
+            sub = np.sin(2 * np.pi * subf * tt) * 0.11
+            env = np.minimum(1.0, tt / 1.3) * np.minimum(1.0, (seg + 0.5 - tt) / 1.3)
+            add(L, R, t0, sub * env, 0.0)
+            for s_off, m, pan in ((1.2, ch[3] + 24, -0.45), (3.1, ch[2] + 24, 0.45)):
+                add(L, R, t0 + s_off, pluck(note_hz(m), 1.7, 0.045), pan)
+            t0 += seg
+            k += 1
+        fi = int(0.8 * SR)
+        fo = int(min(2.5, max(0.8, duration * 0.12)) * SR)
+        L[:fi] *= np.linspace(0, 1, fi); R[:fi] *= np.linspace(0, 1, fi)
+        L[-fo:] *= np.linspace(1, 0, fo); R[-fo:] *= np.linspace(1, 0, fo)
+        return L * gain, R * gain
+
     if style == "tense":
         bpm, chords, root_oct = 96, [(45, 48, 52), (41, 45, 48), (43, 47, 50), (40, 43, 47)], -12
     elif style == "uplift":
@@ -152,6 +177,139 @@ def synth_music(style, duration, gain):
     return L * gain, R * gain
 
 
+# ---------------------------------------------------------------------------
+# Sound-effect synth (all original, numpy only). Used by cinematic films.
+# ---------------------------------------------------------------------------
+def fx_tick(vol=0.55, deep=False):
+    dur = 0.55 if deep else 0.18
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 62.0 if deep else 94.0
+    body = np.sin(2 * np.pi * f * t + 1.6 * np.exp(-t * 42)) * np.exp(-t * (8.5 if deep else 24))
+    c = int(0.012 * SR)
+    click = np.zeros(n)
+    click[:c] = np.random.default_rng(7).standard_normal(c) * np.linspace(1, 0, c) * 0.55
+    return (body * 0.9 + click) * vol
+
+
+def fx_bell(vol=0.5, f0=164.0):
+    dur = 2.6
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    s = np.zeros(n)
+    for ratio, amp, dec in [(0.5, 0.5, 0.9), (1.0, 1.0, 1.6), (2.02, 0.55, 1.9), (2.76, 0.45, 2.6), (5.4, 0.3, 3.4), (8.93, 0.18, 5.0)]:
+        s += amp * np.sin(2 * np.pi * f0 * ratio * t + 0.3 * ratio) * np.exp(-t * dec)
+    strike = np.random.default_rng(3).standard_normal(n) * np.exp(-t * 90) * 0.5
+    out = (s * 0.3 + strike) * vol
+    res = np.zeros(int((dur + 1.8) * SR))
+    for delay, g in ((0.0, 1.0), (0.3, 0.42), (0.68, 0.2), (1.15, 0.09)):
+        s0 = int(delay * SR)
+        e = min(len(res), s0 + len(out))
+        res[s0:e] += out[: e - s0] * g
+    return res
+
+
+def fx_crack(vol=0.5):
+    res = np.zeros(int(1.9 * SR))
+    rng = np.random.default_rng(11)
+    for at, f, a in ((0.0, 2100.0, 1.0), (0.38, 1500.0, 0.7), (0.95, 2600.0, 0.85)):
+        n = int(0.22 * SR)
+        t = np.arange(n) / SR
+        burst = rng.standard_normal(n) * np.exp(-t * 55) * 0.5
+        burst = np.diff(burst, prepend=0)  # bright glassy crunch
+        ping = np.sin(2 * np.pi * f * t) * np.exp(-t * 26) * 0.25
+        s0 = int(at * SR)
+        res[s0:s0 + n] += (burst + ping) * a * vol
+    return res
+
+
+def fx_door(dur=3.8, vol=0.5):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(21)
+    noise = rng.standard_normal(n)
+    # heavy stone rumble: low-passed noise via repeated cumulative smoothing
+    lp = noise.copy()
+    for _ in range(3):
+        lp = np.convolve(lp, np.ones(48) / 48, mode="same")
+    rumble = lp * 3.2
+    # grinding mid layer
+    mid = np.convolve(rng.standard_normal(n), np.ones(9) / 9, mode="same") * 0.5
+    mid *= 0.55 + 0.45 * np.sin(2 * np.pi * 1.7 * t)
+    # low sub sweep
+    f = 52 - 18 * (t / dur)
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5
+    # creak: slow FM tone
+    creak = np.sin(2 * np.pi * np.cumsum(150 - 55 * (t / dur) + 12 * np.sin(2 * np.pi * 3.1 * t)) / SR) * 0.16
+    env = np.minimum(1.0, t / 0.5) * np.minimum(1.0, (dur - t) / 0.45)
+    return (rumble + mid + sub + creak) * env * vol
+
+
+def fx_boom(vol=0.8):
+    dur = 2.2
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 58 * np.exp(-t * 1.1) + 27
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.1)
+    thump = np.convolve(np.random.default_rng(5).standard_normal(n), np.ones(60) / 60, mode="same") * np.exp(-t * 9) * 2.2
+    return (sub + thump) * vol
+
+
+def fx_rain(dur, vol=0.14):
+    n = int(dur * SR)
+    rng = np.random.default_rng(31)
+    out = []
+    for ch in range(2):
+        w = rng.standard_normal(n)
+        h = np.diff(w, prepend=0) * 0.55 + w * 0.35          # bright hiss + body
+        h = np.convolve(h, np.ones(3) / 3, mode="same")
+        rumble = np.convolve(rng.standard_normal(n), np.ones(220) / 220, mode="same") * 2.0  # distant downpour body
+        out.append((h * 0.5 + rumble * 0.5) * vol)
+    fi = int(0.45 * SR)
+    fo = int(0.045 * SR)
+    for a in out:
+        a[:fi] *= np.linspace(0, 1, fi)
+        a[-fo:] *= np.linspace(1, 0, fo)
+    return out[0], out[1]
+
+
+def add_clip(bufL, bufR, start, sigL, sigR=None, pan=0.0):
+    sigR = sigL if sigR is None else sigR
+    s = int(round(start * SR))
+    if s >= len(bufL):
+        return
+    e = min(len(bufL), s + max(len(sigL), len(sigR)))
+    gl = np.cos((pan + 1) * np.pi / 4)
+    gr = np.sin((pan + 1) * np.pi / 4)
+    n1 = min(e - s, len(sigL))
+    n2 = min(e - s, len(sigR))
+    bufL[s:s + n1] += sigL[:n1] * gl
+    bufR[s:s + n2] += sigR[:n2] * gr
+
+
+def apply_fx(L, R, fx_list):
+    for f in fx_list or []:
+        typ = f.get("type", "")
+        at = float(f.get("at", 0.0))
+        vol = float(f.get("gain", 0.5))
+        if typ == "tick":
+            add_clip(L, R, at, fx_tick(vol, deep=bool(f.get("deep", False))), pan=0.0)
+        elif typ == "bell":
+            add_clip(L, R, at, fx_bell(vol, f0=float(f.get("f0", 164.0))), pan=float(f.get("pan", 0.1)))
+        elif typ == "crack":
+            add_clip(L, R, at, fx_crack(vol), pan=float(f.get("pan", -0.15)))
+        elif typ == "door":
+            add_clip(L, R, at, fx_door(float(f.get("dur", 3.8)), vol), pan=0.0)
+        elif typ == "boom":
+            add_clip(L, R, at, fx_boom(vol), pan=0.0)
+        elif typ == "rain":
+            dur = float(f.get("end", at + 5.0)) - at
+            rl, rr = fx_rain(max(0.1, dur), vol)
+            add_clip(L, R, at, rl, rr, pan=0.0)
+        else:
+            print(f"[mix] unknown fx type: {typ}", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--job", required=True)
@@ -169,7 +327,7 @@ def main():
             ["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
             check=True, capture_output=True,
         ).stdout
-        sig = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+        sig = np.frombuffer(raw, dtype=np.float32).astype(np.float64) * float(item.get("gain", 1.0))
         s = int(round(item["start"] * SR))
         e = min(n, s + len(sig))
         if e > s:
@@ -181,6 +339,8 @@ def main():
     e = min(n, len(mL))
     L[:e] += mL[:e]
     R[:e] += mR[:e]
+
+    apply_fx(L, R, job.get("fx", []))
 
     # gentle soft-clip + peak normalization
     mix = np.stack([L, R], axis=1)

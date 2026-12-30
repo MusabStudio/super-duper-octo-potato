@@ -4,7 +4,7 @@ import * as THREE from 'three';
 const INK = '#15151b';
 
 /** Draws a blocky-Roblox-style face onto a canvas. */
-export function drawFace(canvas, { emotion = 'neutral', mouth = 0, blink = false } = {}) {
+export function drawFace(canvas, { emotion = 'neutral', mouth = 0, blink = false, eyeColor = null, lookUp = false } = {}) {
   const g = canvas.getContext('2d');
   const S = canvas.width;
   g.clearRect(0, 0, S, S);
@@ -15,9 +15,12 @@ export function drawFace(canvas, { emotion = 'neutral', mouth = 0, blink = false
   g.lineCap = 'round';
   g.lineJoin = 'round';
 
-  const eyeY = 46;
+  const eyeY = 46 + (lookUp ? -2.5 : 0);
   const eyeLX = 43;
   const eyeRX = 85;
+  const alert = emotion === 'alert';
+  const calm = emotion === 'calm';
+  const alertEyes = alert && lookUp;
   const eyeMode =
     emotion === 'shocked' || emotion === 'scared' ? 'wide' :
     emotion === 'angry' ? 'angry' :
@@ -49,6 +52,12 @@ export function drawFace(canvas, { emotion = 'neutral', mouth = 0, blink = false
       g.beginPath();
       g.ellipse(x, eyeY + 3, 9, 9.5, 0, 0, Math.PI * 2);
       g.fill();
+      if (eyeColor) {
+        g.fillStyle = eyeColor;
+        g.beginPath(); g.arc(x, eyeY + 4, 3.4, 0, Math.PI * 2); g.fill();
+        g.fillStyle = INK;
+        g.beginPath(); g.arc(x, eyeY + 4, 1.5, 0, Math.PI * 2); g.fill();
+      }
       g.lineWidth = 5;
       g.beginPath();
       if (x < 64) { g.moveTo(x - 12, eyeY - 13); g.lineTo(x + 8, eyeY - 6); }
@@ -67,10 +76,33 @@ export function drawFace(canvas, { emotion = 'neutral', mouth = 0, blink = false
       g.stroke();
       return;
     }
-    // classic Roblox-ish oval eye
+    // classic Roblox-ish oval eye (optionally with a coloured iris; larger 'alert' + 'lookUp' variants)
+    const sx = alertEyes ? 7.6 : 6.5;
+    const sy = alertEyes ? 12.2 : (eyeColor ? 11.0 : 10.5);
+    g.fillStyle = INK;
     g.beginPath();
-    g.ellipse(x, eyeY, 6.5, 10.5, 0, 0, Math.PI * 2);
+    g.ellipse(x, eyeY, sx, sy, 0, 0, Math.PI * 2);
     g.fill();
+    if (eyeColor && !alertEyes) {
+      const iy = eyeY + (lookUp ? -2.2 : 0.8);
+      g.fillStyle = eyeColor;
+      g.beginPath(); g.ellipse(x, iy, 3.5, 4.2, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = INK;
+      g.beginPath(); g.ellipse(x, iy, 1.5, 2.1, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.85)';
+      g.beginPath(); g.arc(x - 1.2, iy - 1.6, 0.85, 0, Math.PI * 2); g.fill();
+      g.fillStyle = INK;
+    }
+    if (eyeColor && alertEyes) {
+      // narrowed, focused iris (a subtle change of expression, not a cartoon shock)
+      g.fillStyle = eyeColor;
+      g.beginPath(); g.ellipse(x, eyeY - 1.2, 3.4, 3.2, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = INK;
+      g.beginPath(); g.ellipse(x, eyeY - 1.2, 1.4, 1.5, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.85)';
+      g.beginPath(); g.arc(x - 1.1, eyeY - 2.2, 0.8, 0, Math.PI * 2); g.fill();
+      g.fillStyle = INK;
+    }
   };
 
   drawEye(eyeLX);
@@ -81,6 +113,17 @@ export function drawFace(canvas, { emotion = 'neutral', mouth = 0, blink = false
     g.lineWidth = 4;
     g.beginPath(); g.moveTo(eyeLX - 10, eyeY - 22); g.quadraticCurveTo(eyeLX, eyeY - 29, eyeLX + 10, eyeY - 22); g.stroke();
     g.beginPath(); g.moveTo(eyeRX - 10, eyeY - 22); g.quadraticCurveTo(eyeRX, eyeY - 29, eyeRX + 10, eyeY - 22); g.stroke();
+  }
+  if (!blink && calm) {
+    // subtle, lowered brows: quiet and calculating
+    g.lineWidth = 3.4;
+    g.beginPath(); g.moveTo(eyeLX - 10, eyeY - 19); g.lineTo(eyeLX + 10, eyeY - 15.5); g.stroke();
+    g.beginPath(); g.moveTo(eyeRX + 10, eyeY - 19); g.lineTo(eyeRX - 10, eyeY - 15.5); g.stroke();
+  }
+  if (!blink && alertEyes) {
+    g.lineWidth = 3.2;
+    g.beginPath(); g.moveTo(eyeLX - 10, eyeY - 20); g.quadraticCurveTo(eyeLX, eyeY - 25, eyeLX + 10, eyeY - 21); g.stroke();
+    g.beginPath(); g.moveTo(eyeRX - 10, eyeY - 21); g.quadraticCurveTo(eyeRX, eyeY - 25, eyeRX + 10, eyeY - 20); g.stroke();
   }
 
   // Mouth
@@ -95,6 +138,12 @@ export function drawFace(canvas, { emotion = 'neutral', mouth = 0, blink = false
     g.beginPath();
     g.ellipse(mx, my + 3, 7, 9, 0, 0, Math.PI * 2);
     g.fill();
+  } else if (emotion === 'alert') {
+    g.lineWidth = 5;
+    g.beginPath(); g.moveTo(mx - 8, my + 4); g.lineTo(mx + 8, my + 4); g.stroke();
+  } else if (emotion === 'calm') {
+    g.lineWidth = 5;
+    g.beginPath(); g.moveTo(mx - 8, my + 5); g.lineTo(mx + 8, my + 5); g.stroke();
   } else if (emotion === 'sad') {
     g.lineWidth = 5;
     g.beginPath(); g.arc(mx, my + 14, 15, Math.PI * 1.18, Math.PI * 1.82); g.stroke();

@@ -115,6 +115,20 @@ Target **60–90 s**, ~180–240 words, fast (1.05–1.15 speed). Structure:
 - Music is synthesized locally (original, license-free). TTS is local Kokoro (Apache-2.0) or Edge; don't clone real people's voices.
 - No reposting other people's animations. No misleading "earn money fast" claims in content or docs.
 
+## Cinematic films (`"mode": "cinematic"`)
+
+Series/short films with scripted cameras & set-pieces live in their own folder:
+`episodes/<series>/series.json` (bible: premise, characters, chapters) + `episodes/<series>/<epNN-slug>/`
+with `story.md`, `episode.json`, `timeline.json`, `audio/`, `out/`.
+
+- Runtime: `engine/cinematic.html` + `engine/cinematic.js` (auto-selected by `stills.mjs` / `render.mjs` / `preview.mjs` when `episode.json` has `"mode": "cinematic"`). Same `window.__seek(t)` contract, captions, bloom, plus `#fade` (cut to black) and `#endcard` overlays.
+- Film set & director: `engine/scene/cityfilm.js` → `createThirteenthMinute({episode, timeline, scene, camera, bloomPass, height})`. It owns the camera shots, Veyr (`BlockyCharacter` with coat/gloves/pocketWatch/ring/boots/eyeColor/hairStreak), clock state machine, doors, hand, water shader, rain shader, particles, lights-out, overrides `.tag`/captions/`#fade`/`#endcard` and bloom strength per frame.
+- episode.json (cinematic): top-level `mode`, `film`, `tag`, `fps`, `size`, `duration`, `voice`, `cast`, `lines:[{id,who,text,at,voice,speed,echo}]`, `cues:{...}`, `music:{style:'drone',gain}`, `fx:[{type:'rain|tick|bell|crack|door|boom', at, gain, ...}]`. `film_voice.mjs` turns this into `timeline.json` + `audio/mix.wav`; cues stay in sync between picture & sound because both read the same JSON.
+- Commands: `npm run film:voice -- <epDir>` (`--force` re-runs TTS), then `stills`/`render` as usual.
+- Audio fx synth lives in `tools/audio_mix.py` (`fx_tick`, `fx_bell`, `fx_crack`, `fx_door`, `fx_boom`, `fx_rain`, `drone` style) — numpy only.
+- Veyr's face: emotions `calm` (flat mouth + lowered brows) and `alert` (raised brows, larger eyes) plus `lookUp` (eyes shifted up) in `engine/scene/textures.js`; rig features in `characters.js` (`coat`, `gloves`, `pocketWatch`, `ring`, `boots`, `hairStreak`, `eyeColor`, poses `lookup`, `watch`).
+- `cityfilm.js` gotchas (learned the hard way): the clock block is 4 piers around a hole with a black chamber (no occluder disc in front of the swinging doors); keep water above the ground and don't lay sidewalk slabs across the street; `addBox(parent,w,h,d,colorOrMaterial,...)` accepts a Material; rain is frozen via `uTime = min(t, cues.freeze)`; lights-out uses the `L(t)` flicker schedule.
+
 ## Engine files (edit carefully; keep deterministic)
 - `engine/main.js` — loading, staging, per-frame state, `window.__seek`, preview mode, post chain (MSAA HDR target → UnrealBloomPass → OutputPass), URL tuning params (`msaa`, `bloom=0`, `shadows=0`, `shadowtype=pcfs`).
 - `engine/scene/characters.js` — R6 rig + `POSES` library (degrees).

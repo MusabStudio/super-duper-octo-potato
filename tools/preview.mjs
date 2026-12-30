@@ -1,12 +1,19 @@
 #!/usr/bin/env node
 // Opens a realtime preview (with audio) in your default browser.
 // Usage: node tools/preview.mjs episodes/demo01
+import fs from 'node:fs';
+import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { startServer } from './server.mjs';
+import { ROOT, startServer } from './server.mjs';
 
 const ep = (process.argv[2] || 'episodes/demo01').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+let page = 'engine/index.html';
+try {
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, ep, 'episode.json'), 'utf8').replace(/^\uFEFF/, ''));
+  if (m.mode === 'cinematic') page = 'engine/cinematic.html';
+} catch { /* ignore */ }
 const server = await startServer();
-const url = `${server.url}/engine/index.html?ep=${encodeURIComponent(ep)}&play=1`;
+const url = `${server.url}/${page}?ep=${encodeURIComponent(ep)}&play=1`;
 console.log(`[preview] ${url}`);
 console.log('[preview] click TAP TO PLAY in the browser. Press Ctrl+C here to stop the server.');
 try {

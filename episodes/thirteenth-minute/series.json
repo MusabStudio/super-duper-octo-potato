@@ -1,0 +1,40 @@
+{
+  "series": "THE THIRTEENTH MINUTE",
+  "genre": ["Dark fantasy", "Mystery", "Sci-fi", "Suspense"],
+  "format": "40–60 second episodes, vertical 9:16",
+  "premise": "There is a city where time stops every night at 11:59 PM. Nobody knows why. One mysterious man is the only person who can move freely when the clock stops. But he has no memory of what happens during the missing minute.",
+  "tag": "THE THIRTEENTH MINUTE",
+  "releaseOrder": ["ep01-the-city-stopped"],
+  "chapters": [
+    {
+      "id": "ep01-the-city-stopped",
+      "number": 1,
+      "title": "THE CITY STOPPED",
+      "duration": "50 seconds",
+      "logline": "At 11:59 PM the city freezes — rain, lights, everything. Veyr is the only one still moving, and tonight the clock face opens like a door.",
+      "cliffhanger": "Who is inside the clock?"
+    }
+  ],
+  "characters": {
+    "veyr": {
+      "name": "Veyr",
+      "age": 24,
+      "personality": "Quiet, calculating, fearless, observant. Never shouts. Never explains himself unnecessarily.",
+      "appearance": [
+        "Tall, athletic silhouette.",
+        "Messy black hair with one white streak.",
+        "Pale golden eyes.",
+        "Long black coat with a silver clasp.",
+        "Black gloves and a small silver pocket watch.",
+        "His expression remains calm even when the world is collapsing."
+      ],
+      "aura": "Whenever Veyr enters a scene, the wind stops, the rain slows, nearby lights flicker, and background sounds fade away.",
+      "voice": "Deep, calm, controlled. Very few words. (Kokoro voice: am_onyx, speed 0.90)"
+    },
+    "unknown_voice": {
+      "name": "Unknown voice (inside the clock)",
+      "voice": "Deep, echoing. (Kokoro voice: am_fenrir, speed 0.86, echo repeats)"
+    }
+  },
+  "next": "EP 02 — who (or what) is inside the clock, and why does it wear Veyr's ring?"
+}

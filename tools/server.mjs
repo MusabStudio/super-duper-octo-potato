@@ -101,7 +101,8 @@ export async function launchEngine(o) {
   page.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
   const extra = o.extra ? `&${o.extra.replace(/^&/, '')}` : '';
   const qs = `ep=${encodeURIComponent(o.ep)}&h=${o.height}${o.play ? '&play=1' : ''}${extra}`;
-  await page.goto(`${server.url}/engine/index.html?${qs}`, { waitUntil: 'load', timeout: 60000 });
+  const pageName = o.page || 'engine/index.html';
+  await page.goto(`${server.url}/${pageName}?${qs}`, { waitUntil: 'load', timeout: 60000 });
   try {
     await page.waitForFunction('window.__ready === true', null, { timeout: 60000 });
   } catch (e) {

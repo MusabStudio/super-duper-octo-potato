@@ -50,6 +50,27 @@ npm run render -- episodes/ep02-my-story
 | `tools/stills.mjs` | Preview stills + contact sheet (`out/stills/sheet.png`) |
 | `tools/new-episode.mjs`, `tools/preview.mjs`, `tools/doctor.mjs` | Scaffold / live preview / environment check |
 
+### Cinematic films (`mode: "cinematic"`)
+
+Scripted story films with their own set, cameras, set-pieces and synthesized sound design use a second runtime:
+
+| Path | What it does |
+|---|---|
+| `engine/cinematic.html`, `engine/cinematic.js` | Cinematic runtime: same `__seek(t)` contract + post chain, captions, fade-to-black overlay, end card, `?play=1` preview |
+| `engine/scene/cityfilm.js` | **THE THIRTEENTH MINUTE** film set: rainy midnight city + skyline facades, clock tower with 11:59 dial / ticking second hand / crack / opening dial-doors / emerging hand with silver ring, flooded street water shader (flowing ripple detail, lantern + dial reflections, footstep ripple rings), GPU rain that freezes mid-air and parts around Veyr, flickering lights-out, Veyr (coat, clasp, gloves, pocket watch, ring, hair streak, golden eyes, calm/alert faces) |
+| `tools/film_voice.mjs` | Cinematic audio builder: TTS for sparse dialogue lines placed at fixed `at` times (Kokoro, echo repeats for the unknown voice) + timeline.json (cues, lines) + `audio/mix.wav` with fx (rain, ticking, bell, glass crack, stone door, boom) and `drone` music |
+| `episodes/thirteenth-minute/` | Series folder: `series.json` (bible), `ep01-the-city-stopped/` (story.md, episode.json, timeline.json, audio/, out/) |
+
+Commands for the film:
+
+```powershell
+npm run film:voice -- episodes/thirteenth-minute/ep01-the-city-stopped
+npm run stills     -- episodes/thirteenth-minute/ep01-the-city-stopped -- --times 1.5,6,9.2,11.8,14.7,21,26.5,32.2,35.6,38.9,45.6,49.6 --scale 0.5
+npm run render     -- episodes/thirteenth-minute/ep01-the-city-stopped
+```
+
+Timing lives in `episode.json` → `cues` (freeze, lightsOut, tickTimes, crackStart/End, doorStart/End, veyrLookStart/End, handStart/End, fadeOut, endCardAt/Text/Sub), `lines[].at`, and `fx[].at` — the film and the sound both read the same values (stills/render auto-pick `cinematic.html` when `mode === "cinematic"`).
+
 ## Episode JSON (short version)
 
 ```json
@@ -76,6 +97,15 @@ Line fields: `say`, `who` (cast id or `narrator`), `emotion` (`neutral happy sad
 `shot` (`auto wide mid closeup two low high orbit pushin pullout`),
 `action` (`walk:left|right`, `run:left|right`).
 Full reference and writing rules: **`AGENTS.md`**.
+
+## Episode 1 — THE THIRTEENTH MINUTE: "The City Stopped" (cinematic film)
+
+`episodes/thirteenth-minute/ep01-the-city-stopped/` — 50 s, 4 scenes per the brief in `story.md`:
+
+- 1200 frames @ 24 fps, 1080×1920, rendered in **133 s** (~111 ms/frame), H.264 + AAC, 25.7 MB
+- Output: `episodes/thirteenth-minute/ep01-the-city-stopped/out/ep01-the-city-stopped.mp4`
+- Audio: Kokoro voices (Veyr = `am_onyx` 0.9; Unknown voice = `am_fenrir` 0.86 with echo), 16 synthesized fx events (rain, 11 clock ticks, tower bell, glass crack, stone door, final boom), `drone` music bed; peak 0.86, mean −22 dB
+- Verified frames from the final MP4: aerial skyline → clock reads 11:59 with second-hand ticks → lights flicker out & rain freezes → flooded street with Veyr's boots, ripple rings & reflections → tilt up to Veyr → "Again." with pocket watch → tower bell shot → Veyr looks up → crack spreads → dial doors open into darkness → "You're early." → ringed hand emerges → "You finally remembered me." → cut to black + "WHO IS INSIDE THE CLOCK?" end card
 
 ## Verified demo (pipeline smoke test)
 
